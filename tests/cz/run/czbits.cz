@@ -1,0 +1,271 @@
+// Bit-fields (milestone 7). Checked against the host compiler: bit-field values are cast to int64 before
+// arithmetic, because C promotes a narrow bit-field to int and Cz keeps its declared type.
+struct A { int32 a : 3; uint32 b : 5; int32 c : 12; uint32 d : 12; };           // exactly one 32-bit unit
+struct B { int8 x : 3; int8 y : 5; int16 z : 9; uint16 w : 7; uint8 v : 8; };   // units of different sizes
+struct C { uint32 p : 20; uint32 q : 20; uint32 r : 20; };                       // crossing units start new ones
+struct D { uint64 lo : 40; int64 hi : 24; uint64 full : 64; };                   // 64-bit units
+struct E { uint32 a : 4; uint32 : 0; uint32 b : 4; uint32 : 3; uint32 c : 5; };  // zero-width and unnamed
+struct F { bool f : 1; bool g : 1; int32 n : 6; bool h : 1; };
+union U { struct { uint32 lo : 16; uint32 hi : 16; } s; uint32 whole; };
+struct M { int32 id; struct A a; int8 tail; struct B b[3]; };                    // nested, in arrays
+
+struct A ga = { -3, 31, -2048, 4095 };
+struct B gb = { .y = -16, .z = 255, .w = 127, .v = 200, .x = 3 };
+struct D gd = { 0xFFFFFFFFFF, -8388608, 0xFFFFFFFFFFFFFFFF };
+struct F gf = { true, false, -32, true };
+
+static int64 sum_a(struct A *p) { return (int64)p->a * 3 + (int64)p->b * 5 + (int64)p->c * 7 + (int64)p->d * 11; }
+static int64 sum_b(struct B *p) { return (int64)p->x * 3 + (int64)p->y * 5 + (int64)p->z * 7 + (int64)p->w * 11 + (int64)p->v * 13; }
+static int64 sum_d(struct D *p) { return (int64)p->lo * 3 + (int64)p->hi * 5 + (int64)(p->full >> 1) * 7; }
+
+[[export]] int64 t_read(int32 k) {
+    return sum_a(&ga) * 3 + sum_b(&gb) + sum_d(&gd) + gf.f + gf.g * 2 + (int64)gf.n * 4 + gf.h * 8 + sizeof(struct A) * 100 + sizeof(struct B) * 1000
+         + sizeof(struct C) * 10000 + sizeof(struct D) * 100000 + sizeof(struct E) * 1000000 + sizeof(struct F) + k;
+}
+
+[[export]] int64 t_write(int32 k) {
+    struct A a = { 0 };
+    struct B b = { 0 };
+    int64 r = 0;
+    a.a = k; r += sum_a(&a);
+    a.b = k * 7; r += sum_a(&a) * 2;
+    a.c = k * 1000; r += sum_a(&a) * 3;
+    a.d = (uint32)k * 100000; r += sum_a(&a) * 5;
+    a.a = -k; r += sum_a(&a) * 7;                      // neighbours must stay
+    b.x = k; b.y = k * 3; b.z = k * 77; b.w = (uint16)(k * 9); b.v = (uint8)(k * 13);
+    r += sum_b(&b);
+    b.z = -1; r += sum_b(&b) * 2;
+    b.y = 15; b.x = -4; r += sum_b(&b) * 3;
+    return r;
+}
+
+[[export]] int64 t_ops(int32 k) {
+    struct A a = { 1, 2, 3, 4 };
+    struct B b = { 1, 2, 3, 4, 5 };
+    int64 r = 0;
+    a.a += k; r += sum_a(&a);
+    a.b -= k; r += sum_a(&a) * 2;
+    a.c *= k; r += sum_a(&a) * 3;
+    a.d += 1000; a.d /= (uint32)((k % 5 + 5) % 5 + 1); r += sum_a(&a) * 5;
+    a.c %= 7; r += sum_a(&a) * 7;
+    a.b <<= 2; a.b >>= 1; r += sum_a(&a) * 11;
+    a.a &= 5; a.b |= 9; a.c ^= 0x55; r += sum_a(&a) * 13;
+    b.x += 5; b.y -= 9; b.z <<= 4; b.w >>= 1; b.v ^= 0xF0; r += sum_b(&b) * 17;
+    r += (int64)(a.a++) * 1000 + (int64)(++a.b) * 100 + (int64)(a.c--) * 10 + (int64)(--a.d);
+    r += sum_a(&a) * 19;
+    r += (int64)(b.x++) + (int64)(++b.y) * 3 + (int64)(b.z--) * 5 + (int64)(--b.w) * 7 + (int64)(b.v++) * 11;
+    r += sum_b(&b) * 23;
+    return r;
+}
+
+[[export]] int64 t_value(int32 k) {                      // the value of an assignment is the stored (cut) value
+    struct A a = { 0 };
+    struct B b = { 0 };
+    int64 r = (int64)(a.a = k * 5) * 1 + (int64)(a.b = k * 11) * 10 + (int64)(a.c = -k * 3000) * 100 + (int64)(a.d = (uint32)k * 70000) * 1000;
+    r += (int64)(b.x = (b.y = k * 9) + 3) + (int64)(b.z += k * 111) * 10 + (int64)(b.v = 300 + k);
+    int64 q = (a.a += 6);
+    r += q * 7 + sum_a(&a) + sum_b(&b);
+    return r;
+}
+
+[[export]] int64 t_pack(int32 k) {
+    struct C c = { 1000, 2000, 3000 };
+    struct D d = { 0, 0, 0 };
+    struct E e = { 5, 6, 7 };
+    c.q = (uint32)k * 123457; c.r += 12345; c.p = c.q - c.r;
+    d.lo = 0xFFFFFFFFFF; d.lo += (uint64)k; d.hi = -k * 1000; d.hi--; d.full = (uint64)k * 0x123456789ABCDEF; d.full ^= 0xFFFF;
+    e.a = (uint32)k; e.b = (uint32)k * 3; e.c = (uint32)k * 5;
+    return (int64)c.p * 3 + (int64)c.q * 5 + (int64)c.r * 7 + (int64)d.lo + (int64)d.hi * 3 + (int64)(d.full & 0xFFFFFFFF) * 5 + e.a + e.b * 100 + e.c * 10000 + sizeof(e);
+}
+
+[[export]] int64 t_flags(int32 k) {
+    struct F f = { k & 1, (k >> 1) & 1, k - 16, (k >> 2) & 1 };
+    int64 r = 0;
+    if (f.f) r += 1;
+    if (!f.g) r += 2;
+    if (f.f && f.h) r += 4;
+    if (f.f || f.g) r += 8;
+    r += f.n * 16 + (f.g ? 100 : 200) + (f.h ? 1000 : 0);
+    f.f = !f.f; f.g = f.n; f.h = k;                    // a bool bit-field holds 0 or 1
+    r += f.f * 3 + f.g * 5 + f.h * 7 + (int64)f.n * 11;
+    f.n = 31 + k; r += (int64)f.n;
+    return r;
+}
+
+[[export]] int64 t_union(int32 k) {
+    union U u;
+    u.whole = (uint32)k * 0x01020304;
+    int64 r = u.s.lo + (int64)u.s.hi * 3;
+    u.s.hi = (uint32)k; u.s.lo = 0xFFFF; r += u.whole;
+    u.s.lo++; r += u.whole * 7;
+    return r;
+}
+
+[[export]] int64 t_nested(int32 k) {
+    struct M m;
+    m.id = k; m.a.a = k; m.a.b = k * 2; m.a.c = k * 3; m.a.d = (uint32)k * 4; m.tail = (int8)k;
+    for (int32 i = 0; i < 3; i++) {
+        m.b[i].x = i + k; m.b[i].y = i * k; m.b[i].z = (int16)(i * 100 - k); m.b[i].w = (uint16)(i + 100); m.b[i].v = (uint8)(k * i);
+    }
+    struct M n = m;
+    n.b[1].z += 5; n.a.c = -7;
+    struct M *p = &n;
+    p->b[2].y++; p->b[0].w--;
+    int64 r = sum_a(&m.a) * 3 + sum_a(&n.a) * 5 + m.tail;
+    for (int32 i = 0; i < 3; i++) r += sum_b(&m.b[i]) * (i + 1) + sum_b(&n.b[i]) * (i + 7);
+    return r;
+}
+
+static struct A mk(int32 k) { struct A a = { k, k + 1, k * 2, k * 3 }; return a; }
+static int64 take(struct A a, int32 x) { return sum_a(&a) + x; }
+static int64 idx(int64 *arr, struct A a) { return arr[a.b & 3] + a.c; }
+
+[[export]] int64 t_calls(int32 k) {
+    int64 arr[4] = { 10, 20, 30, 40 };
+    struct A a = mk(k);
+    float64 f = a.a;
+    f += a.b * 0.5;
+    a.c = f * 3.7;                                     // a float is stored as an integer
+    a.d += 2.9;
+    return take(a, a.b) + take(mk(a.a), (int32)a.c) + idx(arr, a) + (int64)f * 1000 + sum_a(&a);
+}
+
+static int64 loop(int32 n) {
+    struct A a = { 0, 0, 0, 0 };
+    int64 r = 0;
+    for (a.b = 0; a.b < n; a.b++) {                    // a bit-field as a loop variable
+        a.d += a.b;
+        a.c = a.c * 3 + a.b;
+        if (a.d & 1) a.a++;
+        r += (int64)a.a + a.c + a.d;
+    }
+    return r + (int64)a.b * 100000;
+}
+[[export]] int64 t_loop(int32 k) { return loop(k & 15); }
+
+static struct B sb = { 1, 2, 3, 4, 5 };
+[[export]] int64 t_static(int32 k) {
+    static struct A sa = { 1, 1, 1, 1 };
+    sa.a += k; sa.d += (uint32)k; sb.z -= k; sb.x++;
+    gf.n += k; gd.hi += k;
+    return sum_a(&sa) * 3 + sum_b(&sb) * 5 + gf.n + sum_d(&gd);
+}
+//! call t_read(0) => -9223368738352010969
+//! call t_read(1) => -9223368738352010968
+//! call t_read(2) => -9223368738352010967
+//! call t_read(3) => -9223368738352010966
+//! call t_read(5) => -9223368738352010964
+//! call t_read(-1) => -9223368738352010970
+//! call t_read(-4) => -9223368738352010973
+//! call t_read(7) => -9223368738352010962
+//! call t_read(13) => -9223368738352010956
+//! call t_read(31) => -9223368738352010938
+//! call t_read(100) => -9223368738352010869
+//! call t_write(0) => 154
+//! call t_write(1) => 331834
+//! call t_write(2) => 663514
+//! call t_write(3) => 24442
+//! call t_write(5) => 140658
+//! call t_write(-1) => 240282
+//! call t_write(-4) => 219410
+//! call t_write(7) => 373458
+//! call t_write(13) => 304970
+//! call t_write(31) => 280314
+//! call t_write(100) => 402154
+//! call t_ops(0) => 776584
+//! call t_ops(1) => 471428
+//! call t_ops(2) => 369932
+//! call t_ops(3) => 319110
+//! call t_ops(5) => 773680
+//! call t_ops(-1) => 247864
+//! call t_ops(-4) => 428040
+//! call t_ops(7) => 373312
+//! call t_ops(13) => 317702
+//! call t_ops(31) => 477832
+//! call t_ops(100) => 791760
+//! call t_value(0) => 608
+//! call t_value(1) => 492058
+//! call t_value(2) => 545036
+//! call t_value(3) => 1027254
+//! call t_value(5) => 2010146
+//! call t_value(-1) => 3650742
+//! call t_value(-4) => 2624056
+//! call t_value(7) => 2545422
+//! call t_value(13) => 904666
+//! call t_value(31) => 3379542
+//! call t_value(100) => 3969648
+//! call t_pack(0) => 1099515162563
+//! call t_pack(1) => 11549586662
+//! call t_pack(2) => 1624603145
+//! call t_pack(3) => 13174456108
+//! call t_pack(5) => 14799325554
+//! call t_pack(-1) => 1109445710576
+//! call t_pack(-4) => 1117745824647
+//! call t_pack(7) => 16423218040
+//! call t_pack(13) => 21288460810
+//! call t_pack(31) => 14417405872
+//! call t_pack(100) => 16709141135
+//! call t_flags(0) => -191
+//! call t_flags(1) => -214
+//! call t_flags(2) => -286
+//! call t_flags(3) => -260
+//! call t_flags(5) => 902
+//! call t_flags(-1) => 696
+//! call t_flags(-4) => 704
+//! call t_flags(7) => 856
+//! call t_flags(13) => 1126
+//! call t_flags(31) => 1528
+//! call t_flags(100) => 1760
+//! call t_union(0) => 65535
+//! call t_union(1) => 591369
+//! call t_union(2) => 1117203
+//! call t_union(3) => 1643037
+//! call t_union(5) => 2694705
+//! call t_union(-1) => 8589736434
+//! call t_union(-4) => 8588158932
+//! call t_union(7) => 3746373
+//! call t_union(13) => 6901377
+//! call t_union(31) => 16366389
+//! call t_union(100) => 52583402
+//! call t_nested(0) => 57279
+//! call t_nested(1) => 58291
+//! call t_nested(2) => 59015
+//! call t_nested(3) => 59787
+//! call t_nested(5) => 61427
+//! call t_nested(-1) => 491211
+//! call t_nested(-4) => 488175
+//! call t_nested(7) => 63451
+//! call t_nested(13) => 66691
+//! call t_nested(31) => 78283
+//! call t_nested(100) => 122623
+//! call t_calls(0) => 96
+//! call t_calls(1) => 2340
+//! call t_calls(2) => 3568
+//! call t_calls(3) => 5772
+//! call t_calls(5) => 45508
+//! call t_calls(-1) => 134052
+//! call t_calls(-4) => 145816
+//! call t_calls(7) => 48780
+//! call t_calls(13) => 50348
+//! call t_calls(31) => 46052
+//! call t_calls(100) => 50616
+//! call t_loop(0) => 0
+//! call t_loop(1) => 100000
+//! call t_loop(2) => 200003
+//! call t_loop(3) => 300013
+//! call t_loop(5) => 500109
+//! call t_loop(7) => 700866
+//! call t_loop(13) => 1304255
+//! call t_loop(31) => 1503276
+//! call t_loop(100) => 400039
+//! call t_static(0) => -9223368738361834754
+//! call t_static(1) => -9223368738361834726
+//! call t_static(2) => -9223368738361834877
+//! call t_static(3) => -9223368738361834823
+//! call t_static(5) => -9223368738361834815
+//! call t_static(-1) => -9223368738361834741
+//! call t_static(-4) => -9223368738361834778
+//! call t_static(7) => -9223368738361834744
+//! call t_static(13) => -9223368738361834632
+//! call t_static(31) => -9223368738361834502
+//! call t_static(100) => -9223368738361834371

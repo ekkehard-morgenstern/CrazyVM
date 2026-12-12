@@ -1,0 +1,59 @@
+tests/cz/lex/numbers.cz:7:20: warning: floating constant '1e-400' is too small for float64: it becomes 0
+tests/cz/lex/numbers.cz:10:1: warning: floating constant '1e-50f' is too small for float32: it becomes 0
+file tests/cz/lex/numbers.cz
+2:1 int 0 = 0
+2:3 int 7 = 7
+2:5 int 42 = 42
+2:8 int 0u = 0 unsigned
+2:11 int 42U = 42 unsigned
+2:15 int 007 = 7
+2:19 int 0755 = 493
+2:24 int 0x1F = 31
+2:29 int 0XffU = 255 unsigned
+2:35 int 0b1010 = 10
+2:42 int 0B1u = 1 unsigned
+3:1 int 2147483647 = 2147483647
+3:12 int 4294967295 = 4294967295
+3:23 int 9223372036854775807 = 9223372036854775807
+3:43 int 18446744073709551615 = 18446744073709551615
+4:1 int 0xFFFFFFFFFFFFFFFF = 18446744073709551615
+4:20 int 01777777777777777777777 = 18446744073709551615
+4:44 int 0b1111111111111111111111111111111111111111111111111111111111111111 = 18446744073709551615
+6:1 float 1.5 = 1.5
+6:5 float .25 = 0.25
+6:9 float 3. = 3
+6:12 float 1e10 = 1e+10
+6:17 float 1E-3 = 0.001
+6:22 float 2.5e+2 = 2.5e+02
+6:29 float 1.5f = 1.5 float32
+6:34 float .5F = 0.5 float32
+6:38 float 3.f = 3 float32
+6:42 float 1e3f = 1e+03 float32
+6:47 float 0.1 = 0.1
+6:51 float 1.7976931348623157e308 = 1.7976931348623157e+308
+6:74 float 3.4028234e38f = 3.4028234e+38 float32
+7:1 float 08.5 = 8.5
+7:6 float 1.e5 = 1e+05
+7:11 float 4.9e-324 = 5e-324
+7:20 float 1e-400 = 0
+9:1 ident a
+9:2 punct [
+9:3 int 1 = 1
+9:4 punct :
+9:5 int 2 = 2
+9:6 punct ]
+9:8 ident x
+9:9 punct +
+9:10 float 1.5 = 1.5
+9:13 punct -
+9:14 float .5 = 0.5
+9:17 punct -
+9:18 int 1 = 1
+9:20 ident i
+9:21 punct ++
+9:24 punct +
+9:25 int 1u = 1 unsigned
+10:1 float 1e-50f = 0 float32
+10:8 float 1.4e-45f = 1e-45 float32
+11:1 eof
+exit 0

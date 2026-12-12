@@ -1,0 +1,17 @@
+tests/cz/sema/err_attr.cz:2:1: error: unknown module setting 'cvm unknown' (profile, memory, stack or flags)
+tests/cz/sema/err_attr.cz:3:18: error: these attributes only apply to functions (a variable)
+tests/cz/sema/err_attr.cz:4:26: error: these attributes only apply to functions (a variable)
+tests/cz/sema/err_attr.cz:5:19: error: 'readonly' only applies to variables
+tests/cz/sema/err_attr.cz:6:9: error: an alignment must be a power of two up to 4096, not 3
+tests/cz/sema/err_attr.cz:7:3: error: attribute 'align' needs one argument
+tests/cz/sema/err_attr.cz:8:9: error: an alignment must be a power of two up to 4096, not 0
+tests/cz/sema/err_attr.cz:9:9: error: an alignment must be a power of two up to 4096, not 8192
+tests/cz/sema/err_attr.cz:10:3: error: attribute 'pure' takes no arguments
+tests/cz/sema/err_attr.cz:11:10: error: attribute 'export' needs a non-empty string
+tests/cz/sema/err_attr.cz:12:3: error: attribute 'export' takes at most one argument
+tests/cz/sema/err_attr.cz:13:10: error: attribute 'export' needs a non-empty string
+tests/cz/sema/err_attr.cz:15:30: error: a host import cannot be exported
+tests/cz/sema/err_attr.cz:17:16: error: a second entry function ('first_entry' is already one)
+tests/cz/sema/err_attr.cz:18:20: error: a 'readonly' object needs an initializer
+tests/cz/sema/err_attr.cz:20:3: warning: unknown attribute 'nonexistent' ignored
+exit 1

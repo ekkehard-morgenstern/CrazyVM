@@ -1,0 +1,15 @@
+// Vector types are predeclared type names: they begin declarations, casts and compound literals like any typedef name.
+int32x4 g = { 1, 2, 3, 4 };
+float32x4 (*fp)(float32x4, vec128);
+uint8x16 tab[2];
+struct S { int64x2 q; float64x2 d; };
+uint64 size = sizeof(int16x8) + sizeof(vec128);
+int32 f(int32x4 a, uint32x4 b) {
+    int32x4 x = (int32x4){ 1, 2, 3, 4 };
+    float32x4 y = (float32x4)x;
+    int32 lane = x[1] + (int32)y[0];
+    int16x8 z;
+    z = (int16x8)x * (int16x8)b;
+    int32x4 (*q)[3];
+    return lane;
+}

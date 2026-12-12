@@ -1,0 +1,79 @@
+struct point  size 8  align 4
+  +0    x : int32
+  +4    y : int32
+struct line  size 16  align 4
+  +0    a : struct point
+  +8    b : struct point
+struct mix  size 48  align 8
+  +0    tag : uint8
+  +8    name : string
+  +24   v : int32[3]
+  +36   p : struct point
+union num  size 8  align 8
+  +0    i : int32
+  +0    d : float64
+struct flags  size 8  align 4
+  +0    bit 0:3  a : uint32
+  +0    bit 3:5  b : uint32
+  +4    c : uint32
+struct anon  size 8  align 4
+  +0    k : int32
+  +4    <unnamed> : union <anonymous>
+union <anonymous>  size 4  align 4
+  +0    i : int32
+  +0    f : float32
+enum e : int32 { ONE = 1, TWO = 2 }
+var zero : int32
+var one : int32
+var braced : int32
+var f : float64
+var small : uint8
+var N : const uint64 = 3
+var sized : int32[3]
+var arr : int32[4]
+var partial : int32[5]
+var designated : int32[6]
+var grid : int32[2][3]
+var flat : int32[2][3]
+var mixed_grid : int32[4][2]
+var text : char[6]
+var fixed : char[8]
+var raw : uint8[4]
+var exact : char[3]
+var origin : struct point
+var named : struct point
+var ln : struct line
+var elided : struct line
+var pick : struct line
+var mixed_designators : struct line
+var m : struct mix
+var m2 : struct mix
+var m3 : struct mix
+var pts : struct point[5]
+var pts2 : struct point[2]
+var un : union num
+var un2 : union num
+var fl : struct flags
+var an : struct anon
+var an2 : struct anon
+var s0 : string
+var s1 : string
+var s2 : string
+var names : string[3]
+var cstrs : const char *[3]
+var nul : const char *
+var ptr_to : int32 *
+var elem : int32 *
+var decayed : int32 *
+var lit_ptr : const char *
+var fn_ptr : int32 (*)(int32)
+var vp : void *
+var offset : int32 *
+var addr_int : int64
+var enumv : int32
+var sz : uint64
+var fl32 : float32[2]
+var flags_b : bool[2]
+var runes : rune[2]
+func locals : void (int32, struct point)
+exit 0

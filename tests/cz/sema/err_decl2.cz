@@ -1,0 +1,12 @@
+// Declaration errors: functions and type specifiers
+int32 f1(int32);
+int64 f1(int32);
+void f2(void v);
+int32 f3(int32 a, int32 a) { return 0; }
+int32 f4(int32) { return 0; }
+unsigned float32 q1;
+long long q2;
+short short q3;
+signed unsigned q4;
+int32 int64 q5;
+struct undefined_t q6;

@@ -1,0 +1,161 @@
+/*
+    CrazyVM - A VM that doesn't want to be a VM
+    Copyright (C) 2026  Ekkehard Morgenstern
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+    CONTACT INFO:
+        E-Mail: ekkehard@ekkehardmorgenstern.de
+        Mail: Ekkehard Morgenstern, Mozartstr. 1, D-76744 Woerth am Rhein,
+              Germany, Europe
+*/
+
+// Strings. A string is { ptr, len }, binary-safe, never changed through the string (08 §4.5).
+// Nothing here allocates: results are views of the argument, or go into a buffer you pass.
+import "mem.cz";
+
+usize cstr_len(const char *p) {
+    usize n = 0;
+    while (p[n]) n++;
+    return n;
+}
+
+// A view of a NUL-terminated C string (without the NUL).
+string str_from_cstr(const char *p) { return (string){ p, cstr_len(p) }; }
+
+bool str_starts_with(string s, string prefix) { return s.len >= prefix.len && s[:prefix.len] == prefix; }
+bool str_ends_with(string s, string suffix) { return s.len >= suffix.len && s[s.len - suffix.len:] == suffix; }
+
+// The index of the first byte c, or -1.
+isize str_find_byte(string s, char c) {
+    for (usize i = 0; i < s.len; i++) {
+        if (s[i] == c) return (isize)i;
+    }
+    return -1;
+}
+
+// The index of the first occurrence of needle, or -1. An empty needle is found at 0.
+isize str_find(string s, string needle) {
+    if (needle.len == 0) return 0;
+    if (needle.len > s.len) return -1;
+    usize last = s.len - needle.len;
+    for (usize i = 0; i <= last; i++) {
+        if (s[i] == needle[0] && s[i:i + needle.len] == needle) return (isize)i;
+    }
+    return -1;
+}
+
+static bool is_space(char c) { return c == ' ' || (c >= '\t' && c <= '\r'); }
+
+// Without ASCII white space at both ends.
+string str_trim(string s) {
+    usize a = 0, b = s.len;
+    while (a < b && is_space(s[a])) a++;
+    while (b > a && is_space(s[b - 1])) b--;
+    return s[a:b];
+}
+
+// Split at the first byte c: *head gets what is before it, the result what is after. If c is missing,
+// *head is all of s and the result is empty.
+string str_split_byte(string s, char c, string *head) {
+    isize k = str_find_byte(s, c);
+    if (k < 0) { *head = s; return s[s.len:]; }
+    *head = s[:(usize)k];
+    return s[(usize)k + 1:];
+}
+
+// Copy s into buf (at most cap bytes). Returns the number of bytes copied.
+usize str_copy(char *buf, usize cap, string s) {
+    usize n = s.len < cap ? s.len : cap;
+    mem_copy(buf, s.ptr, n);
+    return n;
+}
+
+// Parse an integer in the given base (2..36) with an optional sign. The whole string must be digits.
+// Returns false (and leaves *out alone) if it is empty, has other bytes, or does not fit.
+bool str_to_i64(string s, uint32 base, int64 *out) {
+    usize i = 0;
+    bool neg = false;
+    if (s.len && (s[0] == '-' || s[0] == '+')) { neg = s[0] == '-'; i = 1; }
+    if (i >= s.len || base < 2 || base > 36) return false;
+    uint64 limit = neg ? 0x8000000000000000 : 0x7FFFFFFFFFFFFFFF;
+    uint64 v = 0;
+    for (; i < s.len; i++) {
+        char c = s[i];
+        uint32 d;
+        if (c >= '0' && c <= '9') d = (uint32)(c - '0');
+        else if (c >= 'a' && c <= 'z') d = (uint32)(c - 'a') + 10;
+        else if (c >= 'A' && c <= 'Z') d = (uint32)(c - 'A') + 10;
+        else return false;
+        if (d >= base) return false;
+        if (v > (limit - d) / base) return false;
+        v = v * base + d;
+    }
+    *out = neg ? (int64)(0 - v) : (int64)v;
+    return true;
+}
+
+// ── UTF-8 ───────────────────────────────────────────────────────────────────
+// Text is UTF-8 by convention. An invalid sequence (a stray continuation byte, a truncated or overlong
+// sequence, a surrogate, a value above U+10FFFF) decodes as U+FFFD and consumes one byte.
+
+// Decode the code point at *pos and advance *pos. At the end of s it returns -1 and does not advance.
+rune utf8_decode(string s, usize *pos) {
+    usize i = *pos;
+    if (i >= s.len) return -1;
+    uint32 c = (uint8)s[i];
+    if (c < 0x80) { *pos = i + 1; return (rune)c; }
+    usize need = 0;
+    uint32 cp = 0, min = 0;
+    if (c >= 0xC2 && c <= 0xDF) { need = 1; cp = c & 0x1F; min = 0x80; }
+    else if (c >= 0xE0 && c <= 0xEF) { need = 2; cp = c & 0x0F; min = 0x800; }
+    else if (c >= 0xF0 && c <= 0xF4) { need = 3; cp = c & 0x07; min = 0x10000; }
+    bool ok = need != 0 && i + need < s.len;
+    for (usize k = 1; ok && k <= need; k++) {
+        uint32 b = (uint8)s[i + k];
+        if ((b & 0xC0) != 0x80) ok = false;
+        else cp = (cp << 6) | (b & 0x3F);
+    }
+    if (ok && (cp < min || cp > 0x10FFFF || (cp >= 0xD800 && cp <= 0xDFFF))) ok = false;
+    if (!ok) { *pos = i + 1; return 0xFFFD; }
+    *pos = i + need + 1;
+    return (rune)cp;
+}
+
+// Write r as UTF-8 (1 to 4 bytes) to out, which must have room for 4. A value that is not a code point
+// is written as U+FFFD. Returns the number of bytes.
+usize utf8_encode(rune r, char *out) {
+    uint32 c = (uint32)r;
+    if (r < 0 || c > 0x10FFFF || (c >= 0xD800 && c <= 0xDFFF)) c = 0xFFFD;
+    if (c < 0x80) { out[0] = (char)c; return 1; }
+    if (c < 0x800) { out[0] = (char)(0xC0 | (c >> 6)); out[1] = (char)(0x80 | (c & 0x3F)); return 2; }
+    if (c < 0x10000) {
+        out[0] = (char)(0xE0 | (c >> 12));
+        out[1] = (char)(0x80 | ((c >> 6) & 0x3F));
+        out[2] = (char)(0x80 | (c & 0x3F));
+        return 3;
+    }
+    out[0] = (char)(0xF0 | (c >> 18));
+    out[1] = (char)(0x80 | ((c >> 12) & 0x3F));
+    out[2] = (char)(0x80 | ((c >> 6) & 0x3F));
+    out[3] = (char)(0x80 | (c & 0x3F));
+    return 4;
+}
+
+// The number of code points (an invalid byte counts as one).
+usize utf8_count(string s) {
+    usize pos = 0, n = 0;
+    while (utf8_decode(s, &pos) >= 0) n++;
+    return n;
+}

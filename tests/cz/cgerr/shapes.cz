@@ -1,0 +1,14 @@
+// The code generator's output for small functions, kept so that changes in the shape of the code show up in review.
+int32 fib(int32 n) { if (n < 2) return n; return fib(n - 1) + fib(n - 2); }
+int64 sum(int64 *a, int32 n) { int64 s = 0; for (int32 i = 0; i < n; i++) s += a[i]; return s; }
+uint8 lo(uint32 x) { return x & 0xFF; }
+int32 pick(int32 k) {
+    switch (k) { case 0: return 10; case 1: return 20; case 2: return 30; case 3: return 40; default: return 0; }
+}
+int32 many(int32 a, int32 b, int32 c, int32 d, int32 e, int32 f, int32 g, int32 h) { return a + b + c + d + e + f + g + h; }
+int32 call_many(int32 x) { return many(x, 1, 2, 3, 4, 5, 6, x + 7); }
+int32 counter;
+int32 next(void) { return ++counter; }
+const char *msg = "hi";
+int32 table[3] = { 1, 2, 3 };
+int32 *tp = &table[1];

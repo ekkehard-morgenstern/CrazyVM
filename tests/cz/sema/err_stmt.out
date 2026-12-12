@@ -1,0 +1,19 @@
+tests/cz/sema/err_stmt.cz:4:5: error: 'break' outside a loop or switch
+tests/cz/sema/err_stmt.cz:5:5: error: 'continue' outside a loop
+tests/cz/sema/err_stmt.cz:6:5: error: 'case' outside a switch
+tests/cz/sema/err_stmt.cz:7:5: error: 'default' outside a switch
+tests/cz/sema/err_stmt.cz:10:5: error: label 'again' defined twice
+tests/cz/sema/err_stmt.cz:11:9: error: a condition needs a number or a pointer, not 'struct point'
+tests/cz/sema/err_stmt.cz:12:12: error: a condition needs a number or a pointer, not 'string'
+tests/cz/sema/err_stmt.cz:14:19: error: a condition needs a number or a pointer, not 'struct point'
+tests/cz/sema/err_stmt.cz:15:13: error: a switch needs an integer, not 'float64'
+tests/cz/sema/err_stmt.cz:16:33: error: duplicate case value 1
+tests/cz/sema/err_stmt.cz:16:48: error: duplicate case value 1
+tests/cz/sema/err_stmt.cz:17:34: error: a second 'default' in one switch
+tests/cz/sema/err_stmt.cz:18:23: error: a case value is not a constant expression
+tests/cz/sema/err_stmt.cz:18:38: error: a case value must be an integer, not 'float64'
+tests/cz/sema/err_stmt.cz:19:13: error: a switch needs an integer, not 'string'
+tests/cz/sema/err_stmt.cz:22:21: error: the static_assert condition is not a constant expression
+tests/cz/sema/err_stmt.cz:23:11: error: redeclaration of 'a'
+tests/cz/sema/err_stmt.cz:8:10: error: label 'nowhere' is used but not defined
+exit 1

@@ -1,0 +1,13 @@
+tests/cz/sema/err_call.cz:16:8: error: too few arguments to 'two': expected 2, got 1
+tests/cz/sema/err_call.cz:17:8: error: too many arguments to 'two': expected 2, got 3
+tests/cz/sema/err_call.cz:18:9: error: incompatible types: cannot convert 'struct point' to 'int32' when passing argument 1
+tests/cz/sema/err_call.cz:19:15: error: cannot convert 'int32' to a pointer when passing argument 1 (use a cast, or 'null')
+tests/cz/sema/err_call.cz:20:15: error: cannot convert 'int64' to a pointer when passing argument 1 (use a cast, or 'null')
+tests/cz/sema/err_call.cz:21:15: error: converting 'const int32 *' to 'int32 *' discards a qualifier when passing argument 1
+tests/cz/sema/err_call.cz:22:15: error: incompatible pointer types: cannot convert 'float64 *' to 'int32 *' when passing argument 1
+tests/cz/sema/err_call.cz:25:16: error: cannot convert a string to 'const char *' when passing argument 1 (only literals convert; use '.ptr' for the bytes)
+tests/cz/sema/err_call.cz:26:19: error: converting a string literal to 'char *' discards 'const' when passing argument 1
+tests/cz/sema/err_call.cz:27:16: error: incompatible pointer types: cannot convert 'uint8 *' to 'const char *' when passing argument 1
+tests/cz/sema/err_call.cz:28:17: error: incompatible types: cannot convert 'int32' to 'struct point' when passing argument 1
+tests/cz/sema/err_call.cz:31:18: error: incompatible types: cannot convert 'char *' to 'string' when passing argument 1
+exit 1

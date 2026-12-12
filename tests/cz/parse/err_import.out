@@ -1,0 +1,17 @@
+tests/cz/parse/err_import.cz:1:8: error: cannot find the imported file "missing.cz"
+tests/cz/parse/err_import.cz:2:8: error: invalid file name in import
+tests/cz/parse/err_import.cz:3:8: error: expected a file name after 'import'
+UNIT tests/cz/parse/err_import.cz
+├── IMPORT "missing.cz" @1:1
+│   └── NONE
+├── IMPORT "" @2:1
+│   └── NONE
+├── IMPORT @3:1
+└── DECL @4:1
+    ├── NONE
+    ├── SPECS @4:1
+    │   └── SPEC int @4:1
+    └── INIT_DECL @4:5
+        ├── DECLARATOR after @4:5
+        └── INT 1 @4:13
+exit 1

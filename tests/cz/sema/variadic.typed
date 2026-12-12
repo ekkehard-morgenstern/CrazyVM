@@ -1,0 +1,166 @@
+UNIT tests/cz/sema/variadic.cz
+├── DECL @2:1
+│   ├── NONE
+│   └── SPECS @2:1
+│       └── STRUCT VArg {} @2:1
+│           ├── FIELDS @2:15
+│           │   ├── SPECS @2:15
+│           │   │   └── SPEC int64 @2:15
+│           │   └── FIELD @2:21
+│           │       ├── DECLARATOR kind @2:21
+│           │       └── NONE
+│           ├── FIELDS @2:27
+│           │   ├── SPECS @2:27
+│           │   │   └── SPEC uint64 @2:27
+│           │   └── FIELD @2:34
+│           │       ├── DECLARATOR a @2:34
+│           │       └── NONE
+│           └── FIELDS @2:37
+│               ├── SPECS @2:37
+│               │   └── SPEC uint64 @2:37
+│               └── FIELD @2:44
+│                   ├── DECLARATOR b @2:44
+│                   └── NONE
+├── DECL @3:1
+│   ├── NONE
+│   └── SPECS @3:1
+│       └── STRUCT VArgs {} @3:1
+│           ├── FIELDS @3:16
+│           │   ├── SPECS @3:16
+│           │   │   ├── SPEC const @3:16
+│           │   │   └── STRUCT VArg @3:22
+│           │   └── FIELD @3:34
+│           │       ├── DECLARATOR items @3:34
+│           │       │   └── PTR @3:34
+│           │       └── NONE
+│           └── FIELDS @3:42
+│               ├── SPECS @3:42
+│               │   └── SPEC int64 @3:42
+│               └── FIELD @3:48
+│                   ├── DECLARATOR count @3:48
+│                   └── NONE
+├── DECL @4:1
+│   ├── NONE
+│   ├── SPECS @4:1
+│   │   └── SPEC int64 @4:1
+│   └── INIT_DECL : int64 (int64, struct VArgs...) @4:7
+│       ├── DECLARATOR f : int64 (int64, struct VArgs...) @4:7
+│       │   └── FUNCTION @4:8
+│       │       ├── PARAM @4:9
+│       │       │   ├── NONE
+│       │       │   ├── SPECS @4:9
+│       │       │   │   └── SPEC int64 @4:9
+│       │       │   └── DECLARATOR n @4:15
+│       │       └── PARAM ... @4:18
+│       │           ├── NONE
+│       │           ├── SPECS @4:18
+│       │           │   └── STRUCT VArgs @4:18
+│       │           └── DECLARATOR xs @4:31
+│       └── NONE
+├── DECL @5:1
+│   ├── NONE
+│   ├── SPECS @5:1
+│   │   └── SPEC int64 @5:1
+│   └── INIT_DECL : int64 (struct VArgs...) @5:7
+│       ├── DECLARATOR g : int64 (struct VArgs...) @5:7
+│       │   └── FUNCTION @5:8
+│       │       └── PARAM ... @5:9
+│       │           ├── NONE
+│       │           ├── SPECS @5:9
+│       │           │   └── STRUCT VArgs @5:9
+│       │           └── DECLARATOR xs @5:22
+│       └── NONE
+├── DECL @6:1
+│   ├── NONE
+│   └── SPECS @6:1
+│       └── ENUM e {} @6:1
+│           └── ENUMERATOR A @6:10
+│               └── NONE
+├── FUNC : int64 (struct VArgs...) @7:1
+│   ├── NONE
+│   ├── SPECS @7:1
+│   │   └── SPEC int64 @7:1
+│   ├── DECLARATOR use : int64 (struct VArgs...) @7:7
+│   │   └── FUNCTION @7:10
+│   │       └── PARAM ... @7:11
+│   │           ├── NONE
+│   │           ├── SPECS @7:11
+│   │           │   └── STRUCT VArgs @7:11
+│   │           └── DECLARATOR fw : struct VArgs @7:24
+│   └── BLOCK @7:31
+│       ├── DECL @8:5
+│       │   ├── NONE
+│       │   ├── SPECS @8:5
+│       │   │   └── SPEC float32 @8:5
+│       │   └── INIT_DECL : float32 @8:13
+│       │       ├── DECLARATOR x : float32 @8:13
+│       │       └── FLOAT 1.0f : float32 = 1 @8:17
+│       ├── DECL @9:5
+│       │   ├── NONE
+│       │   ├── SPECS @9:5
+│       │   │   └── SPEC int32 @9:5
+│       │   └── INIT_DECL : int32 @9:11
+│       │       ├── DECLARATOR v : int32 @9:11
+│       │       └── NONE
+│       └── RETURN @10:5
+│           └── BINARY(+) : int64 @10:78
+│               ├── BINARY(+) : int64 @10:67
+│               │   ├── BINARY(+) : int64 @10:59
+│               │   │   ├── BINARY(+) : int64 @10:17
+│               │   │   │   ├── CALL : int64 @10:13
+│               │   │   │   │   ├── CONV : int64 (*)(int64, struct VArgs...) @10:12
+│               │   │   │   │   │   └── NAME f : int64 (int64, struct VArgs...) @10:12
+│               │   │   │   │   ├── CONV : int64 = 1 @10:14
+│               │   │   │   │   │   └── INT 1 : int32 = 1 @10:14
+│               │   │   │   │   └── VARARGS : struct VArgs @10:13
+│               │   │   │   └── CALL : int64 @10:20
+│               │   │   │       ├── CONV : int64 (*)(int64, struct VArgs...) @10:19
+│               │   │   │       │   └── NAME f : int64 (int64, struct VArgs...) @10:19
+│               │   │   │       ├── CONV : int64 = 1 @10:21
+│               │   │   │       │   └── INT 1 : int32 = 1 @10:21
+│               │   │   │       └── VARARGS : struct VArgs @10:24
+│               │   │   │           ├── INT 2 : int32 = 2 @10:24
+│               │   │   │           ├── CONV : float64 @10:27
+│               │   │   │           │   └── NAME x : float32 lv @10:27
+│               │   │   │           ├── STRING "s" : string @10:30
+│               │   │   │           ├── UNARY(&) : int32 * @10:35
+│               │   │   │           │   └── NAME v : int32 lv @10:36
+│               │   │   │           ├── NULL : null = 0 @10:39
+│               │   │   │           ├── NAME A : enum e = 0 @10:45
+│               │   │   │           ├── BOOL true : bool = true @10:48
+│               │   │   │           └── CHAR 'c' : rune = 99 @10:54
+│               │   │   └── CALL : int64 @10:62
+│               │   │       ├── CONV : int64 (*)(struct VArgs...) @10:61
+│               │   │       │   └── NAME g : int64 (struct VArgs...) @10:61
+│               │   │       └── NAME fw : struct VArgs lv @10:63
+│               │   └── CALL : int64 @10:70
+│               │       ├── CONV : int64 (*)(int64, struct VArgs...) @10:69
+│               │       │   └── NAME f : int64 (int64, struct VArgs...) @10:69
+│               │       ├── CONV : int64 = 2 @10:71
+│               │       │   └── INT 2 : int32 = 2 @10:71
+│               │       └── NAME fw : struct VArgs lv @10:74
+│               └── CALL : int64 @10:81
+│                   ├── CONV : int64 (*)(struct VArgs...) @10:80
+│                   │   └── NAME g : int64 (struct VArgs...) @10:80
+│                   └── VARARGS : struct VArgs @10:81
+└── DECL @12:1
+    ├── NONE
+    ├── SPECS @12:1
+    │   └── SPEC int64 @12:1
+    └── INIT_DECL : int64 (*)(int64, struct VArgs...) @12:7
+        ├── DECLARATOR fp : int64 (*)(int64, struct VArgs...) @12:7
+        │   ├── PTR @12:8
+        │   └── FUNCTION @12:12
+        │       ├── PARAM @12:13
+        │       │   ├── NONE
+        │       │   ├── SPECS @12:13
+        │       │   │   └── SPEC int64 @12:13
+        │       │   └── DECLARATOR @12:18
+        │       └── PARAM ... @12:20
+        │           ├── NONE
+        │           ├── SPECS @12:20
+        │           │   └── STRUCT VArgs @12:20
+        │           └── DECLARATOR @12:32
+        └── CONV : int64 (*)(int64, struct VArgs...) @12:39
+            └── NAME f : int64 (int64, struct VArgs...) @12:39
+exit 0

@@ -1,0 +1,67 @@
+// Checked arithmetic and atomics, single thread (VM only). Expectations are hand-computed.
+import "atomic.cz";
+
+int64 g64 = 5;
+uint32 g32 = 7;
+
+[[export]] int64 t_add(int64 a, int64 b) { return add_checked(a, b) * 2; }
+[[export]] int64 t_sub(int64 a, int64 b) { return sub_checked(a, b) * 2; }
+[[export]] int64 t_mul(int64 a, int64 b) { return mul_checked(a, b) + 1; }
+[[export]] int64 t_trap() { trap_overflow(); return 1; }
+[[export]] int64 t_sum(int64 n) { int64 s = 0; for (int64 i = 1; i <= n; i++) s = add_checked(s, mul_checked(i, i)); return s; }
+
+[[export]] int64 t_rmw64() {
+    int64 x = 10;
+    int64 r = atomic_add64(&x, 5) * 1000000;           // old 10, x 15
+    r += atomic_and64(&x, 12) * 10000;                 // old 15, x 12
+    r += atomic_or64(&x, 3) * 100;                     // old 12, x 15
+    r += atomic_xor64(&x, 5) * 1;                      // old 15, x 10
+    r += atomic_swap64(&x, 99) * 100000000;            // old 10, x 99
+    return r + x * 1000000000000;
+}
+[[export]] int64 t_cas64() {
+    int64 x = 7;
+    int64 a = atomic_cas64(&x, 7, 8);                  // succeeds, returns 7
+    int64 b = atomic_cas64(&x, 7, 9);                  // fails, returns 8
+    return a * 1000 + b * 100 + x;                     // 7*1000 + 8*100 + 8
+}
+[[export]] int64 t_rmw32() {
+    uint32 x = 0xFFFFFFFF;
+    uint32 a = atomic_add32(&x, 2);                    // old 0xFFFFFFFF, x 1 (wraps)
+    uint32 b = atomic_or32(&x, 0x80000000);
+    uint32 c = atomic_cas32(&x, 0x80000001, 5);
+    uint32 d = atomic_swap32(&x, 6);
+    uint32 e = atomic_xor32(&x, 3);
+    uint32 f = atomic_and32(&x, 6);
+    return (int64)a + (int64)b * 3 + (int64)c * 5 + d * 7 + e * 11 + f * 13 + x * 17;
+}
+[[export]] int64 t_ldst() {
+    int64 x = 0;
+    atomic_store64(&x, 41); atomic_store64_rel(&g64, atomic_load64(&x) + 1);
+    atomic_store32(&g32, 0x80000000);
+    fence();
+    return atomic_load64_acq(&g64) * 10 + (atomic_load32(&g32) >> 31);   // 42*10 + 1
+}
+[[export]] int64 t_wait() {
+    uint32 x = 5;
+    int32 a = futex_wait(&x, 6, -1);                   // value mismatch: 1
+    int32 b = futex_wait(&x, 5, 1000);                 // times out: 2
+    int32 c = futex_notify(&x, 1);                     // nobody waits: 0
+    return a * 100 + b * 10 + c;
+}
+//!v call t_add(3, 4) => 14
+//!v call t_add(9223372036854775806, 1) => -2
+//!v call t_add(9223372036854775807, 1) => trap OVERFLOW
+//!v call t_add(-9223372036854775807, -2) => trap OVERFLOW
+//!v call t_sub(3, 10) => -14
+//!v call t_sub(-9223372036854775807, 2) => trap OVERFLOW
+//!v call t_mul(-6, 7) => -41
+//!v call t_mul(4294967296, 4294967296) => trap OVERFLOW
+//!v call t_mul(3037000499, 3037000499) => 9223372030926249002
+//!v call t_trap() => trap OVERFLOW
+//!v call t_sum(10) => 385
+//!v call t_rmw64() => 99001010151215
+//!v call t_cas64() => 7808
+//!v call t_ldst() => 421
+//!v call t_wait() => 120
+//!v call t_rmw32() => 15032385777

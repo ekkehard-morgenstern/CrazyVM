@@ -1,0 +1,391 @@
+UNIT tests/cz/parse/exprs.cz
+├── DECL @2:1
+│   ├── NONE
+│   ├── SPECS @2:1
+│   │   ├── SPEC typedef @2:1
+│   │   └── SPEC int32 @2:9
+│   └── INIT_DECL @2:15
+│       ├── DECLARATOR T @2:15
+│       └── NONE
+├── DECL @3:1
+│   ├── NONE
+│   └── SPECS @3:1
+│       └── STRUCT s {} @3:1
+│           ├── FIELDS @3:12
+│           │   ├── SPECS @3:12
+│           │   │   └── SPEC int32 @3:12
+│           │   └── FIELD @3:18
+│           │       ├── DECLARATOR x @3:18
+│           │       └── NONE
+│           └── FIELDS @3:21
+│               ├── SPECS @3:21
+│               │   └── STRUCT s @3:21
+│               └── FIELD @3:30
+│                   ├── DECLARATOR next @3:30
+│                   │   └── PTR @3:30
+│                   └── NONE
+└── FUNC @5:1
+    ├── NONE
+    ├── SPECS @5:1
+    │   └── SPEC void @5:1
+    ├── DECLARATOR exprs @5:6
+    │   └── FUNCTION @5:11
+    │       ├── PARAM @5:12
+    │       │   ├── NONE
+    │       │   ├── SPECS @5:12
+    │       │   │   └── SPEC int @5:12
+    │       │   └── DECLARATOR a @5:16
+    │       ├── PARAM @5:19
+    │       │   ├── NONE
+    │       │   ├── SPECS @5:19
+    │       │   │   └── SPEC int @5:19
+    │       │   └── DECLARATOR b @5:23
+    │       ├── PARAM @5:26
+    │       │   ├── NONE
+    │       │   ├── SPECS @5:26
+    │       │   │   └── SPEC int @5:26
+    │       │   └── DECLARATOR p @5:30
+    │       │       └── PTR @5:30
+    │       ├── PARAM @5:34
+    │       │   ├── NONE
+    │       │   ├── SPECS @5:34
+    │       │   │   └── SPEC string @5:34
+    │       │   └── DECLARATOR s @5:41
+    │       ├── PARAM @5:44
+    │       │   ├── NONE
+    │       │   ├── SPECS @5:44
+    │       │   │   └── STRUCT s @5:44
+    │       │   └── DECLARATOR v @5:53
+    │       └── PARAM @5:56
+    │           ├── NONE
+    │           ├── SPECS @5:56
+    │           │   └── STRUCT s @5:56
+    │           └── DECLARATOR q @5:65
+    │               └── PTR @5:65
+    └── BLOCK @5:69
+        ├── ASSIGN(=) @6:7
+        │   ├── NAME a @6:5
+        │   └── ASSIGN(=) @6:11
+        │       ├── NAME b @6:9
+        │       └── INT 1 @6:13
+        ├── ASSIGN(+=) @7:7
+        │   ├── NAME a @7:5
+        │   └── INT 1 @7:10
+        ├── ASSIGN(-=) @7:15
+        │   ├── NAME a @7:13
+        │   └── INT 1 @7:18
+        ├── ASSIGN(*=) @7:23
+        │   ├── NAME a @7:21
+        │   └── INT 2 @7:26
+        ├── ASSIGN(/=) @7:31
+        │   ├── NAME a @7:29
+        │   └── INT 2 @7:34
+        ├── ASSIGN(%=) @7:39
+        │   ├── NAME a @7:37
+        │   └── INT 3 @7:42
+        ├── ASSIGN(<<=) @7:47
+        │   ├── NAME a @7:45
+        │   └── INT 1 @7:51
+        ├── ASSIGN(>>=) @7:56
+        │   ├── NAME a @7:54
+        │   └── INT 1 @7:60
+        ├── ASSIGN(&=) @7:65
+        │   ├── NAME a @7:63
+        │   └── INT 1 @7:68
+        ├── ASSIGN(^=) @7:73
+        │   ├── NAME a @7:71
+        │   └── INT 1 @7:76
+        ├── ASSIGN(|=) @7:81
+        │   ├── NAME a @7:79
+        │   └── INT 1 @7:84
+        ├── ASSIGN(=) @8:7
+        │   ├── NAME a @8:5
+        │   └── LOGICAL(||) @8:11
+        │       ├── NAME a @8:9
+        │       └── LOGICAL(&&) @8:16
+        │           ├── NAME b @8:14
+        │           └── BINARY(|) @8:21
+        │               ├── NAME a @8:19
+        │               └── BINARY(^) @8:25
+        │                   ├── NAME b @8:23
+        │                   └── BINARY(&) @8:29
+        │                       ├── NAME a @8:27
+        │                       └── BINARY(!=) @8:38
+        │                           ├── BINARY(==) @8:33
+        │                           │   ├── NAME b @8:31
+        │                           │   └── NAME a @8:36
+        │                           └── BINARY(>=) @8:56
+        │                               ├── BINARY(<=) @8:51
+        │                               │   ├── BINARY(>) @8:47
+        │                               │   │   ├── BINARY(<) @8:43
+        │                               │   │   │   ├── NAME b @8:41
+        │                               │   │   │   └── NAME a @8:45
+        │                               │   │   └── NAME b @8:49
+        │                               │   └── NAME a @8:54
+        │                               └── BINARY(>>) @8:66
+        │                                   ├── BINARY(<<) @8:61
+        │                                   │   ├── NAME b @8:59
+        │                                   │   └── NAME a @8:64
+        │                                   └── BINARY(-) @8:75
+        │                                       ├── BINARY(+) @8:71
+        │                                       │   ├── NAME b @8:69
+        │                                       │   └── NAME a @8:73
+        │                                       └── BINARY(%) @8:87
+        │                                           ├── BINARY(/) @8:83
+        │                                           │   ├── BINARY(*) @8:79
+        │                                           │   │   ├── NAME b @8:77
+        │                                           │   │   └── NAME a @8:81
+        │                                           │   └── NAME b @8:85
+        │                                           └── NAME a @8:89
+        ├── ASSIGN(=) @9:7
+        │   ├── NAME a @9:5
+        │   └── BINARY(-) @9:15
+        │       ├── BINARY(-) @9:11
+        │       │   ├── NAME a @9:9
+        │       │   └── NAME b @9:13
+        │       └── NAME a @9:17
+        ├── ASSIGN(=) @10:7
+        │   ├── NAME a @10:5
+        │   └── BINARY(*) @10:17
+        │       ├── BINARY(+) @10:12
+        │       │   ├── NAME a @10:10
+        │       │   └── NAME b @10:14
+        │       └── NAME a @10:19
+        ├── ASSIGN(=) @11:7
+        │   ├── NAME a @11:5
+        │   └── COND @11:11
+        │       ├── NAME a @11:9
+        │       ├── NAME b @11:13
+        │       └── COND @11:19
+        │           ├── NAME a @11:17
+        │           ├── INT 1 @11:21
+        │           └── INT 2 @11:25
+        ├── ASSIGN(=) @12:7
+        │   ├── NAME a @12:5
+        │   └── BINARY(,) @12:11
+        │       ├── NAME a @12:10
+        │       └── NAME b @12:13
+        ├── ASSIGN(=) @13:7
+        │   ├── NAME a @13:5
+        │   └── BINARY(+) @13:32
+        │       ├── BINARY(+) @13:27
+        │       │   ├── BINARY(+) @13:22
+        │       │   │   ├── BINARY(+) @13:17
+        │       │   │   │   ├── BINARY(+) @13:12
+        │       │   │   │   │   ├── UNARY(-) @13:9
+        │       │   │   │   │   │   └── NAME a @13:10
+        │       │   │   │   │   └── UNARY(+) @13:14
+        │       │   │   │   │       └── NAME a @13:15
+        │       │   │   │   └── UNARY(~) @13:19
+        │       │   │   │       └── NAME a @13:20
+        │       │   │   └── UNARY(!) @13:24
+        │       │   │       └── NAME a @13:25
+        │       │   └── UNARY(*) @13:29
+        │       │       └── NAME p @13:30
+        │       └── UNARY(*) @13:34
+        │           └── UNARY(&) @13:35
+        │               └── NAME a @13:36
+        ├── UNARY(++) @14:5
+        │   └── NAME a @14:7
+        ├── UNARY(--) @14:10
+        │   └── NAME a @14:12
+        ├── POSTFIX(++) @14:16
+        │   └── NAME a @14:15
+        ├── POSTFIX(--) @14:21
+        │   └── NAME a @14:20
+        ├── UNARY(-) @14:25
+        │   └── UNARY(-) @14:27
+        │       └── NAME a @14:28
+        ├── ASSIGN(=) @15:7
+        │   ├── NAME a @15:5
+        │   └── BINARY(+) @15:77
+        │       ├── BINARY(+) @15:58
+        │       │   ├── BINARY(+) @15:42
+        │       │   │   ├── BINARY(+) @15:30
+        │       │   │   │   ├── BINARY(+) @15:18
+        │       │   │   │   │   ├── SIZEOF @15:9
+        │       │   │   │   │   │   └── NAME a @15:16
+        │       │   │   │   │   └── SIZEOF @15:20
+        │       │   │   │   │       └── NAME a @15:27
+        │       │   │   │   └── SIZEOF @15:32
+        │       │   │   │       └── TYPE_NAME @15:39
+        │       │   │   │           ├── SPECS @15:39
+        │       │   │   │           │   └── TYPENAME T @15:39
+        │       │   │   │           └── DECLARATOR @15:40
+        │       │   │   └── SIZEOF @15:44
+        │       │   │       └── TYPE_NAME @15:51
+        │       │   │           ├── SPECS @15:51
+        │       │   │           │   └── SPEC int @15:51
+        │       │   │           └── DECLARATOR @15:55
+        │       │   │               └── PTR @15:55
+        │       │   └── SIZEOF @15:60
+        │       │       └── TYPE_NAME @15:67
+        │       │           ├── SPECS @15:67
+        │       │           │   └── STRUCT s @15:67
+        │       │           └── DECLARATOR @15:75
+        │       └── ALIGNOF @15:79
+        │           └── TYPE_NAME @15:87
+        │               ├── SPECS @15:87
+        │               │   └── SPEC int64 @15:87
+        │               └── DECLARATOR @15:92
+        ├── ASSIGN(=) @16:7
+        │   ├── NAME a @16:5
+        │   └── BINARY(+) @16:60
+        │       ├── BINARY(+) @16:42
+        │       │   ├── BINARY(+) @16:23
+        │       │   │   ├── BINARY(+) @16:16
+        │       │   │   │   ├── CAST @16:9
+        │       │   │   │   │   ├── TYPE_NAME @16:10
+        │       │   │   │   │   │   ├── SPECS @16:10
+        │       │   │   │   │   │   │   └── SPEC int @16:10
+        │       │   │   │   │   │   └── DECLARATOR @16:13
+        │       │   │   │   │   └── NAME a @16:14
+        │       │   │   │   └── CAST @16:18
+        │       │   │   │       ├── TYPE_NAME @16:19
+        │       │   │   │       │   ├── SPECS @16:19
+        │       │   │   │       │   │   └── TYPENAME T @16:19
+        │       │   │   │       │   └── DECLARATOR @16:20
+        │       │   │   │       └── NAME a @16:21
+        │       │   │   └── CAST @16:25
+        │       │   │       ├── TYPE_NAME @16:26
+        │       │   │       │   ├── SPECS @16:26
+        │       │   │       │   │   ├── SPEC const @16:26
+        │       │   │       │   │   └── SPEC uint8 @16:32
+        │       │   │       │   └── DECLARATOR @16:38
+        │       │   │       │       └── PTR @16:38
+        │       │   │       └── NAME p @16:40
+        │       │   └── CAST @16:44
+        │       │       ├── TYPE_NAME @16:45
+        │       │       │   ├── SPECS @16:45
+        │       │       │   │   └── SPEC int @16:45
+        │       │       │   └── DECLARATOR @16:49
+        │       │       │       ├── PTR @16:50
+        │       │       │       └── FUNCTION @16:52
+        │       │       │           └── PARAM @16:53
+        │       │       │               ├── NONE
+        │       │       │               ├── SPECS @16:53
+        │       │       │               │   └── SPEC int @16:53
+        │       │       │               └── DECLARATOR @16:56
+        │       │       └── INT 0 @16:58
+        │       └── CAST @16:62
+        │           ├── TYPE_NAME @16:63
+        │           │   ├── SPECS @16:63
+        │           │   │   └── TYPENAME T @16:63
+        │           │   └── DECLARATOR @16:64
+        │           └── NAME a @16:66
+        ├── ASSIGN(=) @17:7
+        │   ├── NAME v @17:5
+        │   └── COMPOUND_LIT @17:9
+        │       ├── TYPE_NAME @17:10
+        │       │   ├── SPECS @17:10
+        │       │   │   └── STRUCT s @17:10
+        │       │   └── DECLARATOR @17:18
+        │       └── INIT_LIST @17:19
+        │           └── DESIG_INIT @17:21
+        │               ├── DESIG_FIELD x @17:22
+        │               └── INT 1 @17:26
+        ├── ASSIGN(=) @18:7
+        │   ├── NAME a @18:5
+        │   └── MEMBER x @18:24
+        │       └── COMPOUND_LIT @18:9
+        │           ├── TYPE_NAME @18:10
+        │           │   ├── SPECS @18:10
+        │           │   │   └── STRUCT s @18:10
+        │           │   └── DECLARATOR @18:18
+        │           └── INIT_LIST @18:19
+        │               └── INT 1 @18:21
+        ├── ASSIGN(=) @19:7
+        │   ├── NAME a @19:5
+        │   └── SIZEOF @19:9
+        │       └── COMPOUND_LIT @19:16
+        │           ├── TYPE_NAME @19:17
+        │           │   ├── SPECS @19:17
+        │           │   │   └── SPEC int @19:17
+        │           │   └── DECLARATOR @19:20
+        │           │       └── ARRAY @19:20
+        │           │           └── INT 2 @19:21
+        │           └── INIT_LIST @19:24
+        │               ├── INT 1 @19:26
+        │               └── INT 2 @19:29
+        ├── ASSIGN(=) @20:16
+        │   ├── ARROW x @20:12
+        │   │   └── ARROW next @20:6
+        │   │       └── NAME q @20:5
+        │   └── ARROW x @20:24
+        │       └── MEMBER next @20:19
+        │           └── NAME v @20:18
+        ├── ASSIGN(=) @21:7
+        │   ├── NAME a @21:5
+        │   └── BINARY(+) @21:14
+        │       ├── INDEX @21:10
+        │       │   ├── NAME s @21:9
+        │       │   └── INT 0 @21:11
+        │       └── INDEX @21:22
+        │           ├── SLICE @21:17
+        │           │   ├── NAME s @21:16
+        │           │   ├── NAME a @21:18
+        │           │   └── NAME b @21:20
+        │           └── INT 0 @21:23
+        ├── ASSIGN(=) @22:7
+        │   ├── NAME s @22:5
+        │   └── SLICE @22:10
+        │       ├── NAME s @22:9
+        │       ├── INT 1 @22:11
+        │       └── NONE
+        ├── ASSIGN(=) @22:18
+        │   ├── NAME s @22:16
+        │   └── SLICE @22:21
+        │       ├── NAME s @22:20
+        │       ├── NONE
+        │       └── INT 2 @22:23
+        ├── ASSIGN(=) @22:29
+        │   ├── NAME s @22:27
+        │   └── SLICE @22:32
+        │       ├── NAME s @22:31
+        │       ├── NONE
+        │       └── NONE
+        ├── ASSIGN(=) @22:39
+        │   ├── NAME s @22:37
+        │   └── SLICE @22:42
+        │       ├── NAME s @22:41
+        │       ├── COND @22:45
+        │       │   ├── NAME a @22:43
+        │       │   ├── INT 1 @22:47
+        │       │   └── INT 2 @22:51
+        │       └── INT 3 @22:55
+        ├── CALL @23:10
+        │   ├── NAME exprs @23:5
+        │   ├── NAME a @23:11
+        │   ├── NAME b @23:14
+        │   ├── NAME p @23:17
+        │   ├── NAME s @23:20
+        │   ├── NAME v @23:23
+        │   └── NAME q @23:26
+        ├── CALL @24:10
+        │   └── NAME exprs @24:5
+        ├── ASSIGN(=) @25:10
+        │   ├── INDEX @25:6
+        │   │   ├── NAME p @25:5
+        │   │   └── NAME a @25:7
+        │   └── MEMBER x @25:16
+        │       └── UNARY(*) @25:13
+        │           └── NAME q @25:14
+        ├── ASSIGN(=) @26:7
+        │   ├── NAME a @26:5
+        │   └── BINARY(+) @26:19
+        │       ├── BINARY(+) @26:13
+        │       │   ├── CHAR 'x' @26:9
+        │       │   └── FLOAT 1.5 @26:15
+        │       └── INT 0x10u @26:21
+        ├── ASSIGN(=) @27:7
+        │   ├── NAME s @27:5
+        │   └── STRING "joined string" @27:9
+        ├── ASSIGN(=) @28:7
+        │   ├── NAME a @28:5
+        │   └── BINARY(+) @28:14
+        │       ├── BOOL true @28:9
+        │       └── BOOL false @28:16
+        └── ASSIGN(=) @29:7
+            ├── NAME p @29:5
+            └── NULL @29:9
+exit 0

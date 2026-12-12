@@ -1,0 +1,61 @@
+UNIT <stdin>
+├── DECL @tests/cz/parse/inc/cpp_defs.h:2:1
+│   ├── NONE
+│   ├── SPECS @2:1
+│   │   ├── SPEC typedef @2:1
+│   │   └── SPEC uint32 @2:9
+│   └── INIT_DECL @2:16
+│       ├── DECLARATOR u32 @2:16
+│       └── NONE
+├── DECL @tests/cz/parse/inc/cpp_defs.h:4:1
+│   ├── NONE
+│   ├── SPECS @4:1
+│   │   ├── SPEC static @4:1
+│   │   ├── SPEC const @4:8
+│   │   └── TYPENAME u32 @4:14
+│   └── INIT_DECL @4:18
+│       ├── DECLARATOR limit @4:18
+│       └── INT 100 @4:26
+├── DECL @tests/cz/parse/cpp.cz:5:1
+│   ├── NONE
+│   └── SPECS @5:1
+│       └── STRUCT record {} @5:1
+│           ├── FIELDS @5:17
+│           │   ├── SPECS @5:17
+│           │   │   └── TYPENAME u32 @5:17
+│           │   └── FIELD @5:21
+│           │       ├── DECLARATOR id @5:21
+│           │       └── NONE
+│           └── FIELDS @5:25
+│               ├── SPECS @5:25
+│               │   └── SPEC string @5:25
+│               └── FIELD @5:32
+│                   ├── DECLARATOR name @5:32
+│                   └── NONE
+└── FUNC @tests/cz/parse/cpp.cz:6:1
+    ├── NONE
+    ├── SPECS @6:1
+    │   ├── SPEC static @6:1
+    │   ├── SPEC inline @6:8
+    │   └── TYPENAME u32 @6:15
+    ├── DECLARATOR bigger @6:19
+    │   └── FUNCTION @6:25
+    │       ├── PARAM @6:26
+    │       │   ├── NONE
+    │       │   ├── SPECS @6:26
+    │       │   │   └── TYPENAME u32 @6:26
+    │       │   └── DECLARATOR x @6:30
+    │       └── PARAM @6:33
+    │           ├── NONE
+    │           ├── SPECS @6:33
+    │           │   └── TYPENAME u32 @6:33
+    │           └── DECLARATOR y @6:37
+    └── BLOCK @6:40
+        └── RETURN @6:42
+            └── COND @6:60
+                ├── BINARY(>) @6:54
+                │   ├── NAME x @6:51
+                │   └── NAME y @6:57
+                ├── NAME x @6:63
+                └── NAME y @6:69
+exit 0

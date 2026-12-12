@@ -1,0 +1,3 @@
+// What the code generator still does not do: each is reported with a position.
+[[builtin("nonesuch")]] int32 nonesuch(int32 x);
+int32 unknown_builtin(void) { return nonesuch(1); }

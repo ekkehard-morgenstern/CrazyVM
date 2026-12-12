@@ -1,0 +1,28 @@
+// More expression errors, one per line
+struct point { int32 x, y; };
+struct opaque;
+typedef int32 T;
+const int32 fixed = 1;
+void more_errors(int32 a, int32 *p, void *v, struct point pt, struct opaque *op, string s, float64 d, int32 arr[3]) {
+    int32 local[3];
+    local = p;
+    op->x;
+    p->x;
+    a[0];
+    p[1.5];
+    v[0];
+    a[s];
+    a[1:2];
+    p + p;
+    pt + 1;
+    d % 2;
+    d << 1;
+    !pt;
+    a ? pt : 1;
+    (struct point)a;
+    (int32)s;
+    sizeof(struct opaque);
+    sizeof(void);
+    sizeof(more_errors);
+    p < pt;
+}

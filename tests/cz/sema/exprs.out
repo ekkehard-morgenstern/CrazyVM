@@ -1,0 +1,13 @@
+tests/cz/sema/exprs.cz:85:61: warning: shift count 32 is out of range for 'int32' (it is masked to 32 bits)
+tests/cz/sema/exprs.cz:85:77: warning: shift count 33 is out of range for 'int32' (it is masked to 32 bits)
+tests/cz/sema/exprs.cz:86:71: warning: shift count 40 is out of range for 'int32' (it is masked to 32 bits)
+tests/cz/sema/exprs.cz:88:74: warning: division by zero (it traps at run time)
+tests/cz/sema/exprs.cz:89:67: warning: division by zero (it traps at run time)
+tests/cz/sema/exprs.cz:21:42: warning: shift count 33 is out of range for 'int32' (it is masked to 32 bits)
+tests/cz/sema/exprs.cz:56:9: warning: conversion from 'int32' to 'int8' may lose information
+tests/cz/sema/exprs.cz:56:30: warning: conversion from 'uint64' to 'int32' may lose information
+tests/cz/sema/exprs.cz:56:37: warning: conversion from 'float64' to 'float32' may lose precision
+tests/cz/sema/exprs.cz:56:58: warning: conversion from 'float32' to 'int32' discards the fraction
+tests/cz/sema/exprs.cz:56:88: warning: constant 200 does not fit in 'int8'
+tests/cz/sema/exprs.cz:58:31: warning: conversion from 'uint64' to 'int32' may lose information
+exit 0

@@ -1,0 +1,20 @@
+// Vector types: more of what is rejected.
+void bad(int32x4 a, int32x4 b, uint8x16 u, int8x16 c, int64x2 q, float32x4 f, float64x2 d, vec128 w, int16x8 h) {
+    int32 x20 = !a;
+    a++;
+    if (a) { }
+    int32 x21 = (int32)a;
+    int64 x22 = (int64x2)5.5;
+    int32x4 x23 = (int32x4)bad;
+    int32x4 x24 = (int32x4)"x";
+    int32x4 x25 = { 1, 2, 3, 4, 5 };
+    int32x4 x26 = a ? b : f;
+    float32x4 x27 = vsqrt(a);
+    int32x4 x28 = vmin(a);
+    int32x4 x29 = vmin(a, f);
+    int64x2 x30 = vmin(q, q);
+    uint8x16 x31 = vabs(u);
+    int32 x32 = vsum(w);
+    int32x4 x33 = vselect(a, a, f);
+    int32 x34 = vhmax(u);
+}

@@ -1,0 +1,111 @@
+// Generics (milestone 9). Hand-computed expectations (C has no equivalent).
+import "std.cz";
+
+generic[T] T twice(T x) { return x + x; }
+generic[T] T pick(bool first, T a, T b) { return first ? a : b; }
+generic[T] T sum_arr(const T *a, int32 n) { T s = 0; for (int32 i = 0; i < n; i++) s += a[i]; return s; }
+generic[T] T *last(T *a, int32 n) { return &a[n - 1]; }
+generic[T] int32 size_of_t(void) { return (int32)sizeof(T); }
+generic[T] int32 counter(void) { static int32 n; n += (int32)sizeof(T); return n; }       // one static per instance
+generic[T] T fact(T n) { return n <= 1 ? 1 : n * fact(n - 1); }                             // recursion inside an instance
+generic[T] T twice_twice(T x) { return twice(twice(x)); }                                   // an instance asks for another
+generic[A, B] B convert(A a, B scale) { return (B)a * scale; }
+
+generic[T, U] struct pair { T first; U second; };
+generic[T, U] struct pair[T, U] make_pair(T a, U b) { struct pair[T, U] p = { a, b }; return p; }
+generic[T, U] T first_of(struct pair[T, U] *p) { return p->first; }
+generic[T] struct node { T value; struct node[T] *next; };
+generic[T] T list_sum(struct node[T] *n) { T s = 0; while (n) { s += n->value; n = n->next; } return s; }
+generic[T] struct box { T items[3]; uint8 tag; };
+generic[T] union either { T as_t; uint64 raw; };
+typedef struct pair[int8, int64] small_pair;
+
+[[export]] int64 t_basic(int32 k) {
+    int8 a = 100;
+    return twice(k) * 1000000 + twice(2.5) * 1000 + twice(a) + twice[int64](3000000000) * 0;
+}
+[[export]] int64 t_twice_wraps() { int8 a = 100; return twice(a); }                           // int8 + int8 promotes: 200 stored in int8 -> -56
+[[export]] int64 t_pick() { return pick(true, 5, 6) * 100 + pick(false, 5, 6) * 10 + (int64)pick(true, 1.5, 2.5) * 1000; }
+[[export]] int64 t_arrays() {
+    int32 a[4] = { 1, 2, 3, 4 };
+    float64 f[2] = { 0.5, 0.25 };
+    int64 *p = (int64 *)null;
+    return sum_arr(a, 4) * 100 + (int64)(sum_arr(f, 2) * 100) + *last(a, 4) * 10000 + (p == null);
+}
+[[export]] int64 t_explicit() { return size_of_t[int8]() * 1000 + size_of_t[int64]() * 100 + size_of_t[struct pair[int8, int64]]() * 1 + size_of_t[string]() * 10000; }
+[[export]] int64 t_static() { counter[int8](); counter[int8](); counter[int64](); return counter[int8]() * 100 + counter[int64](); }   // 3 and 16
+[[export]] int64 t_recursion() { return fact(5) * 1000 + fact[int64](10) / 1000; }                                                     // 120*1000 + 3628
+[[export]] int64 t_transitive() { return twice_twice(3) * 100 + (int64)twice_twice(0.5) * 10; }
+[[export]] int64 t_two_params() { return convert(7, 2.5) * 10 + convert[int8, int32](3, 4); }                                       // 17.5*10 + 12 -> 175 + 12
+[[export]] int64 t_pair() {
+    struct pair[int32, float64] p = make_pair(7, 1.5);
+    small_pair q = make_pair((int8)-3, (int64)1 << 40);
+    return first_of(&p) * 1000 + (int64)(p.second * 10) + q.first * 100000 + (q.second >> 40) * 10000000 + sizeof(p) * 1000000000;
+}
+[[export]] int64 t_nested() {
+    struct pair[int8, struct pair[bool, char]] x = { 1, { true, 'z' } };
+    return x.first * 1000 + x.second.first * 100 + x.second.second + sizeof(x) * 100000;
+}
+[[export]] int64 t_list() {
+    struct node[int32] c = { 30, null }, b = { 20, &c }, a = { 10, &b };
+    struct node[float64] f2 = { 0.5, null }, f1 = { 1.5, &f2 };
+    return list_sum(&a) * 1000 + (int64)(list_sum(&f1) * 10);                              // 60*1000 + 20
+}
+[[export]] int64 t_box_union() {
+    struct box[int16] bx = { { 1, 2, 3 }, 9 };
+    union either[float32] u;
+    u.raw = 0;
+    u.as_t = 1.0f;
+    return bx.items[2] * 100 + bx.tag + sizeof(bx) * 10000 + (u.raw == 0x3F800000) * 1000000 + sizeof(union either[float32]) * 100000000;
+}
+[[export]] int64 t_lib() {                              // lib/generic.cz
+    int32 x = 5, y = 9;
+    swap(&x, &y);
+    float64 d = max(1.5, -2.0) + min(1.5, -2.0);
+    return x * 1000 + y * 100 + (int64)(d * 10) + clamp(15, 0, 10) * 10000 + max[int64](3, 7) * 100000 + min((uint8)3, (uint8)200) * 1000000;
+}
+[[export]] int64 t_vec() {                              // lib/vec.cz
+    char buf[4096];
+    struct Arena ar;
+    arena_init(&ar, buf, sizeof buf);
+    struct vec[int32] v;
+    struct vec[string] names;
+    vec_init(&v, &ar);
+    vec_init(&names, &ar);
+    int64 r = 0;
+    for (int32 i = 0; i < 20; i++) vec_push(&v, i * i);
+    vec_push(&names, "alpha");
+    vec_push(&names, "be");
+    int32 top;
+    vec_pop(&v, &top);
+    r += v.len * 1000000 + top * 1000 + *vec_at(&v, 5) + (vec_at(&v, 19) == null ? 100000 : 0) + (int64)vec_at(&names, 1)->len * 10000000;
+    r += (int64)(v.cap) * 100000000000;
+    return r;
+}
+[[export]] int64 t_strong() {                           // T comes from the vector, not from the literal 5 (an int32)
+    char buf[512];
+    struct Arena ar;
+    arena_init(&ar, buf, sizeof buf);
+    struct vec[int64] v;
+    vec_init(&v, &ar);
+    vec_push(&v, 5);
+    vec_push(&v, 1 << 20);
+    int64 *p = vec_at(&v, 1);
+    return v.len * 1000 + *p;
+}
+//!v call t_basic(21) => 42004944
+//!v call t_twice_wraps() => -56
+//!v call t_pick() => 1560
+//!v call t_arrays() => 41076
+//!v call t_explicit() => 161816
+//!v call t_static() => 316
+//!v call t_recursion() => 123628
+//!v call t_transitive() => 1220
+//!v call t_two_params() => 187
+//!v call t_pair() => 16009707015
+//!v call t_nested() => 301222
+//!v call t_list() => 60020
+//!v call t_box_union() => 801080309
+//!v call t_lib() => 3809495
+//!v call t_vec() => 3200039461025
+//!v call t_strong() => 1050576

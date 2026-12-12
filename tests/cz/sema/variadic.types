@@ -1,0 +1,13 @@
+struct VArg  size 24  align 8
+  +0    kind : int64
+  +8    a : uint64
+  +16   b : uint64
+struct VArgs  size 16  align 8
+  +0    items : const struct VArg *
+  +8    count : int64
+enum e : int32 { A = 0 }
+func f : int64 (int64, struct VArgs...) declared
+func g : int64 (struct VArgs...) declared
+func use : int64 (struct VArgs...)
+var fp : int64 (*)(int64, struct VArgs...)
+exit 0

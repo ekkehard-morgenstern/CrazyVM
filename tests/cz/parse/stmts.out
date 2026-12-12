@@ -1,0 +1,154 @@
+UNIT tests/cz/parse/stmts.cz
+├── DECL @2:1
+│   ├── NONE
+│   ├── SPECS @2:1
+│   │   ├── SPEC typedef @2:1
+│   │   └── SPEC int32 @2:9
+│   └── INIT_DECL @2:15
+│       ├── DECLARATOR T @2:15
+│       └── NONE
+├── FUNC @4:1
+│   ├── NONE
+│   ├── SPECS @4:1
+│   │   └── SPEC void @4:1
+│   ├── DECLARATOR loops @4:6
+│   │   └── FUNCTION @4:11
+│   │       └── PARAM @4:12
+│   │           ├── NONE
+│   │           ├── SPECS @4:12
+│   │           │   └── SPEC int @4:12
+│   │           └── DECLARATOR n @4:16
+│   └── BLOCK @4:19
+│       ├── DECL @5:5
+│       │   ├── NONE
+│       │   ├── SPECS @5:5
+│       │   │   └── SPEC int @5:5
+│       │   └── INIT_DECL @5:9
+│       │       ├── DECLARATOR i @5:9
+│       │       └── INT 0 @5:13
+│       ├── WHILE @6:5
+│       │   ├── BINARY(<) @6:14
+│       │   │   ├── NAME i @6:12
+│       │   │   └── NAME n @6:16
+│       │   └── POSTFIX(++) @6:20
+│       │       └── NAME i @6:19
+│       ├── DO @7:5
+│       │   ├── BLOCK @7:8
+│       │   │   └── POSTFIX(--) @7:11
+│       │   │       └── NAME i @7:10
+│       │   └── BINARY(>) @7:26
+│       │       ├── NAME i @7:24
+│       │       └── INT 0 @7:28
+│       ├── FOR @8:5
+│       │   ├── DECL @8:10
+│       │   │   ├── NONE
+│       │   │   ├── SPECS @8:10
+│       │   │   │   └── SPEC int @8:10
+│       │   │   ├── INIT_DECL @8:14
+│       │   │   │   ├── DECLARATOR k @8:14
+│       │   │   │   └── INT 0 @8:18
+│       │   │   └── INIT_DECL @8:21
+│       │   │       ├── DECLARATOR m @8:21
+│       │   │       └── INT 1 @8:25
+│       │   ├── BINARY(<) @8:30
+│       │   │   ├── NAME k @8:28
+│       │   │   └── NAME n @8:32
+│       │   ├── POSTFIX(++) @8:36
+│       │   │   └── NAME k @8:35
+│       │   └── BLOCK @8:40
+│       ├── FOR @9:5
+│       │   ├── ASSIGN(=) @9:12
+│       │   │   ├── NAME i @9:10
+│       │   │   └── INT 0 @9:14
+│       │   ├── BINARY(<) @9:19
+│       │   │   ├── NAME i @9:17
+│       │   │   └── NAME n @9:21
+│       │   ├── ASSIGN(+=) @9:26
+│       │   │   ├── NAME i @9:24
+│       │   │   └── INT 2 @9:29
+│       │   └── CONTINUE @9:32
+│       ├── FOR @10:5
+│       │   ├── NONE
+│       │   ├── NONE
+│       │   ├── NONE
+│       │   └── BREAK @10:14
+│       ├── FOR @11:5
+│       │   ├── NONE
+│       │   ├── NAME i @11:12
+│       │   ├── NONE
+│       │   └── EMPTY @11:16
+│       ├── IF @12:5
+│       │   ├── NAME n @12:9
+│       │   ├── ASSIGN(=) @12:14
+│       │   │   ├── NAME i @12:12
+│       │   │   └── INT 1 @12:16
+│       │   └── IF @12:24
+│       │       ├── BINARY(>) @12:30
+│       │       │   ├── NAME n @12:28
+│       │       │   └── INT 1 @12:32
+│       │       ├── ASSIGN(=) @12:37
+│       │       │   ├── NAME i @12:35
+│       │       │   └── INT 2 @12:39
+│       │       └── BLOCK @12:47
+│       │           └── ASSIGN(=) @12:51
+│       │               ├── NAME i @12:49
+│       │               └── INT 3 @12:53
+│       ├── IF @13:5
+│       │   ├── NAME n @13:9
+│       │   ├── IF @13:12
+│       │   │   ├── NAME i @13:16
+│       │   │   ├── ASSIGN(=) @13:21
+│       │   │   │   ├── NAME i @13:19
+│       │   │   │   └── INT 4 @13:23
+│       │   │   └── ASSIGN(=) @13:33
+│       │   │       ├── NAME i @13:31
+│       │   │       └── INT 5 @13:35
+│       │   └── NONE
+│       ├── SWITCH @14:5
+│       │   ├── NAME n @14:13
+│       │   └── BLOCK @14:16
+│       │       ├── CASE @15:5
+│       │       │   ├── INT 0 @15:10
+│       │       │   └── CASE @15:13
+│       │       │       ├── BINARY(+) @15:20
+│       │       │       │   ├── INT 1 @15:18
+│       │       │       │   └── INT 1 @15:22
+│       │       │       └── ASSIGN(=) @15:27
+│       │       │           ├── NAME i @15:25
+│       │       │           └── INT 0 @15:29
+│       │       ├── BREAK @15:32
+│       │       └── DEFAULT @16:5
+│       │           └── ASSIGN(=) @16:16
+│       │               ├── NAME i @16:14
+│       │               └── UNARY(-) @16:18
+│       │                   └── INT 1 @16:19
+│       ├── GOTO end @18:5
+│       ├── LABEL again @19:1
+│       │   └── EMPTY @20:5
+│       ├── LABEL T @21:1
+│       │   └── NAME i @22:5
+│       └── LABEL end @23:1
+│           └── RETURN @24:5
+│               └── NONE
+└── FUNC @27:1
+    ├── NONE
+    ├── SPECS @27:1
+    │   └── TYPENAME T @27:1
+    ├── DECLARATOR value @27:3
+    │   └── FUNCTION @27:8
+    └── BLOCK @27:15
+        ├── STATIC_ASSERT @28:5
+        │   ├── INT 1 @28:19
+        │   └── NONE
+        ├── DECL @29:5
+        │   ├── NONE
+        │   ├── SPECS @29:5
+        │   │   └── TYPENAME T @29:5
+        │   └── INIT_DECL @29:7
+        │       ├── DECLARATOR t @29:7
+        │       └── INT 1 @29:11
+        └── RETURN @30:5
+            └── BINARY(+) @30:14
+                ├── NAME t @30:12
+                └── INT 2 @30:16
+exit 0

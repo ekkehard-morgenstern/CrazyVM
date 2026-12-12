@@ -1,0 +1,421 @@
+file tests/cz/lex/basic.cz
+3:1 pragma "cvm profile sandbox"
+4:1 pragma "cvm stack 256"
+6:1 keyword import
+6:8 string "lib/mem.cz" (10 bytes)
+6:20 punct ;
+8:1 keyword typedef
+8:9 keyword struct
+8:16 ident node
+8:21 punct {
+9:5 keyword struct
+9:12 ident node
+9:17 punct *
+9:18 ident next
+9:22 punct ;
+10:5 keyword int64
+10:11 ident key
+10:14 punct ;
+11:5 keyword const
+11:11 keyword char
+11:16 punct *
+11:17 ident name
+11:21 punct ;
+12:5 keyword volatile
+12:14 keyword uint32
+12:21 ident hits
+12:25 punct ;
+13:1 punct }
+13:3 ident node
+13:7 punct ;
+15:1 keyword union
+15:7 ident bits
+15:12 punct {
+15:14 keyword float32
+15:22 ident f
+15:23 punct ;
+15:25 keyword uint32
+15:32 ident u
+15:33 punct ;
+15:35 keyword float
+15:41 ident float_
+15:47 punct ;
+15:49 keyword double
+15:56 ident d
+15:57 punct ;
+15:59 keyword float64
+15:67 ident g
+15:68 punct ;
+15:70 punct }
+15:71 punct ;
+16:1 keyword enum
+16:6 ident colour
+16:13 punct {
+16:15 ident RED
+16:18 punct ,
+16:20 ident GREEN
+16:26 punct =
+16:28 int 2 = 2
+16:29 punct ,
+16:31 ident BLUE
+16:36 punct }
+16:37 punct ;
+17:1 keyword static_assert
+17:14 punct (
+17:15 keyword sizeof
+17:21 punct (
+17:22 ident node
+17:26 punct )
+17:28 punct ==
+17:31 int 24 = 24
+17:33 punct ,
+17:35 string "layout" (6 bytes)
+17:43 punct )
+17:44 punct ;
+19:1 keyword extern
+19:8 string "env" (3 bytes)
+19:14 keyword int32
+19:20 ident puts
+19:24 punct (
+19:25 keyword string
+19:32 ident s
+19:33 punct )
+19:34 punct ;
+20:1 keyword static
+20:8 keyword inline
+20:15 keyword usize
+20:21 ident len
+20:24 punct (
+20:25 keyword restrict
+20:34 keyword const
+20:40 keyword char
+20:45 punct *
+20:46 ident p
+20:47 punct )
+20:48 punct ;
+22:1 keyword int
+22:5 ident main
+22:9 punct (
+22:10 keyword void
+22:14 punct )
+22:16 punct {
+23:5 keyword int8
+23:10 ident a
+23:12 punct =
+23:14 punct -
+23:15 int 1 = 1
+23:16 punct ;
+23:18 keyword int16
+23:24 ident b
+23:26 punct =
+23:28 int 2 = 2
+23:29 punct ;
+23:31 keyword int
+23:35 ident c
+23:37 punct =
+23:39 int 3 = 3
+23:40 punct ;
+23:42 keyword int32
+23:48 ident d
+23:50 punct =
+23:52 int 4 = 4
+23:53 punct ;
+23:55 keyword long
+23:60 ident e
+23:62 punct =
+23:64 int 5 = 5
+23:65 punct ;
+24:5 keyword uint8
+24:11 ident f
+24:13 punct =
+24:15 int 6 = 6
+24:16 punct ;
+24:18 keyword uint16
+24:25 ident g
+24:27 punct =
+24:29 int 7 = 7
+24:30 punct ;
+24:32 keyword uint64
+24:39 ident h
+24:41 punct =
+24:43 int 8 = 8
+24:44 punct ;
+24:46 keyword isize
+24:52 ident i
+24:54 punct =
+24:56 int 9 = 9
+24:57 punct ;
+24:59 keyword short
+24:65 ident j
+24:67 punct =
+24:69 int 10 = 10
+24:71 punct ;
+24:73 keyword signed
+24:80 ident k
+24:82 punct =
+24:84 int 11 = 11
+24:86 punct ;
+25:5 keyword unsigned
+25:14 ident l
+25:16 punct =
+25:18 int 12 = 12
+25:20 punct ;
+25:22 keyword bool
+25:27 ident m
+25:29 punct =
+25:31 keyword true
+25:36 punct ||
+25:39 keyword false
+25:44 punct ;
+25:46 keyword rune
+25:51 ident r
+25:53 punct =
+25:55 char 'x' = U+0078
+25:58 punct ;
+25:60 keyword void
+25:65 punct *
+25:66 ident p
+25:68 punct =
+25:70 keyword null
+25:74 punct ;
+26:5 ident node
+26:10 ident n
+26:11 punct ;
+26:13 ident node
+26:18 punct *
+26:19 ident q
+26:21 punct =
+26:23 punct &
+26:24 ident n
+26:25 punct ;
+27:5 ident q
+27:6 punct ->
+27:8 ident key
+27:12 punct =
+27:14 keyword alignof
+27:21 punct (
+27:22 ident node
+27:26 punct )
+27:27 punct ;
+28:5 ident a
+28:7 punct <<=
+28:11 int 1 = 1
+28:12 punct ;
+28:14 ident a
+28:16 punct >>=
+28:20 int 1 = 1
+28:21 punct ;
+28:23 ident a
+28:24 punct ++
+28:26 punct ;
+28:28 ident a
+28:29 punct --
+28:31 punct ;
+28:33 ident a
+28:35 punct =
+28:37 ident a
+28:39 punct <<
+28:42 int 1 = 1
+28:44 punct >>
+28:47 int 1 = 1
+28:48 punct ;
+29:5 keyword if
+29:8 punct (
+29:9 ident a
+29:11 punct <=
+29:14 ident b
+29:16 punct &&
+29:19 ident b
+29:21 punct >=
+29:24 ident c
+29:26 punct ||
+29:29 ident c
+29:31 punct ==
+29:34 ident d
+29:36 punct &&
+29:39 ident d
+29:41 punct !=
+29:44 ident e
+29:45 punct )
+29:47 ident a
+29:49 punct *=
+29:52 int 2 = 2
+29:53 punct ;
+29:55 keyword else
+29:60 ident a
+29:62 punct /=
+29:65 int 2 = 2
+29:66 punct ;
+30:5 ident a
+30:7 punct %=
+30:10 int 3 = 3
+30:11 punct ;
+30:13 ident a
+30:15 punct +=
+30:18 int 4 = 4
+30:19 punct ;
+30:21 ident a
+30:23 punct -=
+30:26 int 5 = 5
+30:27 punct ;
+30:29 ident a
+30:31 punct &=
+30:34 int 6 = 6
+30:35 punct ;
+30:37 ident a
+30:39 punct ^=
+30:42 int 7 = 7
+30:43 punct ;
+30:45 ident a
+30:47 punct |=
+30:50 int 8 = 8
+30:51 punct ;
+31:5 ident a
+31:7 punct =
+31:9 punct (
+31:10 ident a
+31:12 punct &
+31:14 ident b
+31:15 punct )
+31:17 punct |
+31:19 punct (
+31:20 ident c
+31:22 punct ^
+31:24 punct ~
+31:25 ident d
+31:26 punct )
+31:28 punct +
+31:30 punct !
+31:31 ident e
+31:33 punct -
+31:35 ident f
+31:37 punct *
+31:39 ident g
+31:41 punct /
+31:43 ident h
+31:45 punct %
+31:47 ident i
+31:48 punct ;
+32:5 ident a
+32:7 punct =
+32:9 ident a
+32:11 punct <
+32:13 ident b
+32:15 punct ?
+32:17 ident a
+32:19 punct :
+32:21 ident b
+32:23 punct >
+32:25 ident c
+32:27 punct ?
+32:29 ident b
+32:31 punct :
+32:33 ident c
+32:34 punct ;
+33:5 keyword int
+33:9 ident t
+33:10 punct [
+33:11 int 3 = 3
+33:12 punct ]
+33:14 punct =
+33:16 punct {
+33:18 punct [
+33:19 int 0 = 0
+33:20 punct ]
+33:22 punct =
+33:24 int 1 = 1
+33:25 punct ,
+33:27 punct [
+33:28 int 2 = 2
+33:29 punct ]
+33:31 punct =
+33:33 int 3 = 3
+33:35 punct }
+33:36 punct ;
+34:5 keyword string
+34:12 ident s
+34:14 punct =
+34:16 string "hello" (5 bytes)
+34:23 punct ,
+34:25 ident u
+34:27 punct =
+34:29 ident s
+34:30 punct [
+34:31 int 1 = 1
+34:32 punct :
+34:33 int 3 = 3
+34:34 punct ]
+34:35 punct ;
+35:5 keyword for
+35:9 punct (
+35:10 keyword int
+35:14 ident z
+35:16 punct =
+35:18 int 0 = 0
+35:19 punct ;
+35:21 ident z
+35:23 punct <
+35:25 int 3 = 3
+35:26 punct ;
+35:28 ident z
+35:29 punct ++
+35:31 punct )
+35:33 punct {
+35:35 keyword if
+35:38 punct (
+35:39 ident z
+35:41 punct ==
+35:44 int 1 = 1
+35:45 punct )
+35:47 keyword continue
+35:55 punct ;
+35:57 keyword if
+35:60 punct (
+35:61 ident z
+35:63 punct ==
+35:66 int 2 = 2
+35:67 punct )
+35:69 keyword break
+35:74 punct ;
+35:76 punct }
+36:5 keyword while
+36:11 punct (
+36:12 int 0 = 0
+36:13 punct )
+36:15 punct {
+36:16 punct }
+37:5 keyword do
+37:8 punct {
+37:10 keyword goto
+37:15 ident out
+37:18 punct ;
+37:20 punct }
+37:22 keyword while
+37:28 punct (
+37:29 int 1 = 1
+37:30 punct )
+37:31 punct ;
+38:1 ident out
+38:4 punct :
+39:5 keyword switch
+39:12 punct (
+39:13 ident c
+39:14 punct )
+39:16 punct {
+39:18 keyword case
+39:23 int 1 = 1
+39:24 punct :
+39:26 keyword return
+39:33 int 1 = 1
+39:34 punct ;
+39:36 keyword default
+39:43 punct :
+39:45 keyword return
+39:52 ident n
+39:53 punct .
+39:54 ident key
+39:57 punct ;
+39:59 punct }
+40:1 punct }
+41:1 eof
+exit 0

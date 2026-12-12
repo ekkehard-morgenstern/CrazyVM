@@ -1,0 +1,1161 @@
+UNIT tests/cz/sema/types.cz
+├── STATIC_ASSERT @2:1
+│   ├── LOGICAL(&&) : bool = true @2:54
+│   │   ├── LOGICAL(&&) : bool = true @2:33
+│   │   │   ├── BINARY(==) : bool = true @2:28
+│   │   │   │   ├── SIZEOF : uint64 = 1 @2:15
+│   │   │   │   │   └── TYPE_NAME : bool @2:22
+│   │   │   │   │       ├── SPECS @2:22
+│   │   │   │   │       │   └── SPEC bool @2:22
+│   │   │   │   │       └── DECLARATOR @2:26
+│   │   │   │   └── CONV : uint64 = 1 @2:31
+│   │   │   │       └── INT 1 : int32 = 1 @2:31
+│   │   │   └── BINARY(==) : bool = true @2:49
+│   │   │       ├── SIZEOF : uint64 = 1 @2:36
+│   │   │       │   └── TYPE_NAME : char @2:43
+│   │   │       │       ├── SPECS @2:43
+│   │   │       │       │   └── SPEC char @2:43
+│   │   │       │       └── DECLARATOR @2:47
+│   │   │       └── CONV : uint64 = 1 @2:52
+│   │   │           └── INT 1 : int32 = 1 @2:52
+│   │   └── BINARY(==) : bool = true @2:70
+│   │       ├── SIZEOF : uint64 = 4 @2:57
+│   │       │   └── TYPE_NAME : rune @2:64
+│   │       │       ├── SPECS @2:64
+│   │       │       │   └── SPEC rune @2:64
+│   │       │       └── DECLARATOR @2:68
+│   │       └── CONV : uint64 = 4 @2:73
+│   │           └── INT 4 : int32 = 4 @2:73
+│   └── NONE
+├── STATIC_ASSERT @3:1
+│   ├── LOGICAL(&&) : bool = true @3:77
+│   │   ├── LOGICAL(&&) : bool = true @3:55
+│   │   │   ├── LOGICAL(&&) : bool = true @3:33
+│   │   │   │   ├── BINARY(==) : bool = true @3:28
+│   │   │   │   │   ├── SIZEOF : uint64 = 1 @3:15
+│   │   │   │   │   │   └── TYPE_NAME : int8 @3:22
+│   │   │   │   │   │       ├── SPECS @3:22
+│   │   │   │   │   │       │   └── SPEC int8 @3:22
+│   │   │   │   │   │       └── DECLARATOR @3:26
+│   │   │   │   │   └── CONV : uint64 = 1 @3:31
+│   │   │   │   │       └── INT 1 : int32 = 1 @3:31
+│   │   │   │   └── BINARY(==) : bool = true @3:50
+│   │   │   │       ├── SIZEOF : uint64 = 2 @3:36
+│   │   │   │       │   └── TYPE_NAME : int16 @3:43
+│   │   │   │       │       ├── SPECS @3:43
+│   │   │   │       │       │   └── SPEC int16 @3:43
+│   │   │   │       │       └── DECLARATOR @3:48
+│   │   │   │       └── CONV : uint64 = 2 @3:53
+│   │   │   │           └── INT 2 : int32 = 2 @3:53
+│   │   │   └── BINARY(==) : bool = true @3:72
+│   │   │       ├── SIZEOF : uint64 = 4 @3:58
+│   │   │       │   └── TYPE_NAME : int32 @3:65
+│   │   │       │       ├── SPECS @3:65
+│   │   │       │       │   └── SPEC int32 @3:65
+│   │   │       │       └── DECLARATOR @3:70
+│   │   │       └── CONV : uint64 = 4 @3:75
+│   │   │           └── INT 4 : int32 = 4 @3:75
+│   │   └── BINARY(==) : bool = true @3:94
+│   │       ├── SIZEOF : uint64 = 8 @3:80
+│   │       │   └── TYPE_NAME : int64 @3:87
+│   │       │       ├── SPECS @3:87
+│   │       │       │   └── SPEC int64 @3:87
+│   │       │       └── DECLARATOR @3:92
+│   │       └── CONV : uint64 = 8 @3:97
+│   │           └── INT 8 : int32 = 8 @3:97
+│   └── NONE
+├── STATIC_ASSERT @4:1
+│   ├── LOGICAL(&&) : bool = true @4:80
+│   │   ├── LOGICAL(&&) : bool = true @4:57
+│   │   │   ├── LOGICAL(&&) : bool = true @4:34
+│   │   │   │   ├── BINARY(==) : bool = true @4:29
+│   │   │   │   │   ├── SIZEOF : uint64 = 1 @4:15
+│   │   │   │   │   │   └── TYPE_NAME : uint8 @4:22
+│   │   │   │   │   │       ├── SPECS @4:22
+│   │   │   │   │   │       │   └── SPEC uint8 @4:22
+│   │   │   │   │   │       └── DECLARATOR @4:27
+│   │   │   │   │   └── CONV : uint64 = 1 @4:32
+│   │   │   │   │       └── INT 1 : int32 = 1 @4:32
+│   │   │   │   └── BINARY(==) : bool = true @4:52
+│   │   │   │       ├── SIZEOF : uint64 = 2 @4:37
+│   │   │   │       │   └── TYPE_NAME : uint16 @4:44
+│   │   │   │       │       ├── SPECS @4:44
+│   │   │   │       │       │   └── SPEC uint16 @4:44
+│   │   │   │       │       └── DECLARATOR @4:50
+│   │   │   │       └── CONV : uint64 = 2 @4:55
+│   │   │   │           └── INT 2 : int32 = 2 @4:55
+│   │   │   └── BINARY(==) : bool = true @4:75
+│   │   │       ├── SIZEOF : uint64 = 4 @4:60
+│   │   │       │   └── TYPE_NAME : uint32 @4:67
+│   │   │       │       ├── SPECS @4:67
+│   │   │       │       │   └── SPEC uint32 @4:67
+│   │   │       │       └── DECLARATOR @4:73
+│   │   │       └── CONV : uint64 = 4 @4:78
+│   │   │           └── INT 4 : int32 = 4 @4:78
+│   │   └── BINARY(==) : bool = true @4:98
+│   │       ├── SIZEOF : uint64 = 8 @4:83
+│   │       │   └── TYPE_NAME : uint64 @4:90
+│   │       │       ├── SPECS @4:90
+│   │       │       │   └── SPEC uint64 @4:90
+│   │       │       └── DECLARATOR @4:96
+│   │       └── CONV : uint64 = 8 @4:101
+│   │           └── INT 8 : int32 = 8 @4:101
+│   └── NONE
+├── STATIC_ASSERT @5:1
+│   ├── LOGICAL(&&) : bool = true @5:80
+│   │   ├── LOGICAL(&&) : bool = true @5:56
+│   │   │   ├── LOGICAL(&&) : bool = true @5:34
+│   │   │   │   ├── BINARY(==) : bool = true @5:29
+│   │   │   │   │   ├── SIZEOF : uint64 = 8 @5:15
+│   │   │   │   │   │   └── TYPE_NAME : int64 @5:22
+│   │   │   │   │   │       ├── SPECS @5:22
+│   │   │   │   │   │       │   └── SPEC isize @5:22
+│   │   │   │   │   │       └── DECLARATOR @5:27
+│   │   │   │   │   └── CONV : uint64 = 8 @5:32
+│   │   │   │   │       └── INT 8 : int32 = 8 @5:32
+│   │   │   │   └── BINARY(==) : bool = true @5:51
+│   │   │   │       ├── SIZEOF : uint64 = 8 @5:37
+│   │   │   │       │   └── TYPE_NAME : uint64 @5:44
+│   │   │   │       │       ├── SPECS @5:44
+│   │   │   │       │       │   └── SPEC usize @5:44
+│   │   │   │       │       └── DECLARATOR @5:49
+│   │   │   │       └── CONV : uint64 = 8 @5:54
+│   │   │   │           └── INT 8 : int32 = 8 @5:54
+│   │   │   └── BINARY(==) : bool = true @5:75
+│   │   │       ├── SIZEOF : uint64 = 4 @5:59
+│   │   │       │   └── TYPE_NAME : float32 @5:66
+│   │   │       │       ├── SPECS @5:66
+│   │   │       │       │   └── SPEC float32 @5:66
+│   │   │       │       └── DECLARATOR @5:73
+│   │   │       └── CONV : uint64 = 4 @5:78
+│   │   │           └── INT 4 : int32 = 4 @5:78
+│   │   └── BINARY(==) : bool = true @5:99
+│   │       ├── SIZEOF : uint64 = 8 @5:83
+│   │       │   └── TYPE_NAME : float64 @5:90
+│   │       │       ├── SPECS @5:90
+│   │       │       │   └── SPEC float64 @5:90
+│   │       │       └── DECLARATOR @5:97
+│   │       └── CONV : uint64 = 8 @5:102
+│   │           └── INT 8 : int32 = 8 @5:102
+│   └── NONE
+├── STATIC_ASSERT @6:1
+│   ├── LOGICAL(&&) : bool = true @6:60
+│   │   ├── LOGICAL(&&) : bool = true @6:36
+│   │   │   ├── BINARY(==) : bool = true @6:30
+│   │   │   │   ├── SIZEOF : uint64 = 16 @6:15
+│   │   │   │   │   └── TYPE_NAME : string @6:22
+│   │   │   │   │       ├── SPECS @6:22
+│   │   │   │   │       │   └── SPEC string @6:22
+│   │   │   │   │       └── DECLARATOR @6:28
+│   │   │   │   └── CONV : uint64 = 16 @6:33
+│   │   │   │       └── INT 16 : int32 = 16 @6:33
+│   │   │   └── BINARY(==) : bool = true @6:55
+│   │   │       ├── ALIGNOF : uint64 = 8 @6:39
+│   │   │       │   └── TYPE_NAME : string @6:47
+│   │   │       │       ├── SPECS @6:47
+│   │   │       │       │   └── SPEC string @6:47
+│   │   │       │       └── DECLARATOR @6:53
+│   │   │       └── CONV : uint64 = 8 @6:58
+│   │   │           └── INT 8 : int32 = 8 @6:58
+│   │   └── BINARY(==) : bool = true @6:78
+│   │       ├── SIZEOF : uint64 = 8 @6:63
+│   │       │   └── TYPE_NAME : void * @6:70
+│   │       │       ├── SPECS @6:70
+│   │       │       │   └── SPEC void @6:70
+│   │       │       └── DECLARATOR @6:75
+│   │       │           └── PTR @6:75
+│   │       └── CONV : uint64 = 8 @6:81
+│   │           └── INT 8 : int32 = 8 @6:81
+│   └── NONE
+├── STATIC_ASSERT @7:1
+│   ├── LOGICAL(&&) : bool = true @7:75
+│   │   ├── LOGICAL(&&) : bool = true @7:54
+│   │   │   ├── LOGICAL(&&) : bool = true @7:32
+│   │   │   │   ├── BINARY(==) : bool = true @7:27
+│   │   │   │   │   ├── SIZEOF : uint64 = 4 @7:15
+│   │   │   │   │   │   └── TYPE_NAME : int32 @7:22
+│   │   │   │   │   │       ├── SPECS @7:22
+│   │   │   │   │   │       │   └── SPEC int @7:22
+│   │   │   │   │   │       └── DECLARATOR @7:25
+│   │   │   │   │   └── CONV : uint64 = 4 @7:30
+│   │   │   │   │       └── INT 4 : int32 = 4 @7:30
+│   │   │   │   └── BINARY(==) : bool = true @7:49
+│   │   │   │       ├── SIZEOF : uint64 = 2 @7:35
+│   │   │   │       │   └── TYPE_NAME : int16 @7:42
+│   │   │   │       │       ├── SPECS @7:42
+│   │   │   │       │       │   └── SPEC short @7:42
+│   │   │   │       │       └── DECLARATOR @7:47
+│   │   │   │       └── CONV : uint64 = 2 @7:52
+│   │   │   │           └── INT 2 : int32 = 2 @7:52
+│   │   │   └── BINARY(==) : bool = true @7:70
+│   │   │       ├── SIZEOF : uint64 = 8 @7:57
+│   │   │       │   └── TYPE_NAME : int64 @7:64
+│   │   │       │       ├── SPECS @7:64
+│   │   │       │       │   └── SPEC long @7:64
+│   │   │       │       └── DECLARATOR @7:68
+│   │   │       └── CONV : uint64 = 8 @7:73
+│   │   │           └── INT 8 : int32 = 8 @7:73
+│   │   └── BINARY(==) : bool = true @7:95
+│   │       ├── SIZEOF : uint64 = 4 @7:78
+│   │       │   └── TYPE_NAME : uint32 @7:85
+│   │       │       ├── SPECS @7:85
+│   │       │       │   └── SPEC unsigned @7:85
+│   │       │       └── DECLARATOR @7:93
+│   │       └── CONV : uint64 = 4 @7:98
+│   │           └── INT 4 : int32 = 4 @7:98
+│   └── NONE
+├── STATIC_ASSERT @8:1
+│   ├── LOGICAL(&&) : bool = true @8:57
+│   │   ├── LOGICAL(&&) : bool = true @8:34
+│   │   │   ├── BINARY(==) : bool = true @8:29
+│   │   │   │   ├── SIZEOF : uint64 = 4 @8:15
+│   │   │   │   │   └── TYPE_NAME : float32 @8:22
+│   │   │   │   │       ├── SPECS @8:22
+│   │   │   │   │       │   └── SPEC float @8:22
+│   │   │   │   │       └── DECLARATOR @8:27
+│   │   │   │   └── CONV : uint64 = 4 @8:32
+│   │   │   │       └── INT 4 : int32 = 4 @8:32
+│   │   │   └── BINARY(==) : bool = true @8:52
+│   │   │       ├── SIZEOF : uint64 = 8 @8:37
+│   │   │       │   └── TYPE_NAME : float64 @8:44
+│   │   │       │       ├── SPECS @8:44
+│   │   │       │       │   └── SPEC double @8:44
+│   │   │       │       └── DECLARATOR @8:50
+│   │   │       └── CONV : uint64 = 8 @8:55
+│   │   │           └── INT 8 : int32 = 8 @8:55
+│   │   └── BINARY(==) : bool = true @8:82
+│   │       ├── SIZEOF : uint64 = 1 @8:60
+│   │       │   └── TYPE_NAME : uint8 @8:67
+│   │       │       ├── SPECS @8:67
+│   │       │       │   ├── SPEC unsigned @8:67
+│   │       │       │   └── SPEC char @8:76
+│   │       │       └── DECLARATOR @8:80
+│   │       └── CONV : uint64 = 1 @8:85
+│   │           └── INT 1 : int32 = 1 @8:85
+│   └── NONE
+├── STATIC_ASSERT @9:1
+│   ├── LOGICAL(&&) : bool = true @9:71
+│   │   ├── LOGICAL(&&) : bool = true @9:40
+│   │   │   ├── BINARY(==) : bool = true @9:35
+│   │   │   │   ├── SIZEOF : uint64 = 1 @9:15
+│   │   │   │   │   └── TYPE_NAME : int8 @9:22
+│   │   │   │   │       ├── SPECS @9:22
+│   │   │   │   │       │   ├── SPEC signed @9:22
+│   │   │   │   │       │   └── SPEC char @9:29
+│   │   │   │   │       └── DECLARATOR @9:33
+│   │   │   │   └── CONV : uint64 = 1 @9:38
+│   │   │   │       └── INT 1 : int32 = 1 @9:38
+│   │   │   └── BINARY(==) : bool = true @9:66
+│   │   │       ├── SIZEOF : uint64 = 2 @9:43
+│   │   │       │   └── TYPE_NAME : uint16 @9:50
+│   │   │       │       ├── SPECS @9:50
+│   │   │       │       │   ├── SPEC unsigned @9:50
+│   │   │       │       │   └── SPEC short @9:59
+│   │   │       │       └── DECLARATOR @9:64
+│   │   │       └── CONV : uint64 = 2 @9:69
+│   │   │           └── INT 2 : int32 = 2 @9:69
+│   │   └── BINARY(==) : bool = true @9:96
+│   │       ├── SIZEOF : uint64 = 8 @9:74
+│   │       │   └── TYPE_NAME : uint64 @9:81
+│   │       │       ├── SPECS @9:81
+│   │       │       │   ├── SPEC unsigned @9:81
+│   │       │       │   └── SPEC long @9:90
+│   │       │       └── DECLARATOR @9:94
+│   │       └── CONV : uint64 = 8 @9:99
+│   │           └── INT 8 : int32 = 8 @9:99
+│   └── NONE
+├── DECL @11:1
+│   ├── NONE
+│   ├── SPECS @11:1
+│   │   ├── SPEC typedef @11:1
+│   │   └── SPEC int32 @11:9
+│   └── INIT_DECL : int32 @11:15
+│       ├── DECLARATOR T : int32 @11:15
+│       └── NONE
+├── DECL @12:1
+│   ├── NONE
+│   ├── SPECS @12:1
+│   │   ├── SPEC typedef @12:1
+│   │   └── STRUCT pair {} @12:9
+│   │       ├── FIELDS @12:23
+│   │       │   ├── SPECS @12:23
+│   │       │   │   └── TYPENAME T @12:23
+│   │       │   └── FIELD @12:25
+│   │       │       ├── DECLARATOR a @12:25
+│   │       │       └── NONE
+│   │       └── FIELDS @12:28
+│   │           ├── SPECS @12:28
+│   │           │   └── TYPENAME T @12:28
+│   │           └── FIELD @12:30
+│   │               ├── DECLARATOR b @12:30
+│   │               └── NONE
+│   └── INIT_DECL : struct pair @12:35
+│       ├── DECLARATOR pair : struct pair @12:35
+│       └── NONE
+├── DECL @13:1
+│   ├── NONE
+│   ├── SPECS @13:1
+│   │   ├── SPEC typedef @13:1
+│   │   └── STRUCT {} @13:9
+│   │       ├── FIELDS @13:18
+│   │       │   ├── SPECS @13:18
+│   │       │   │   └── SPEC uint8 @13:18
+│   │       │   └── FIELD @13:24
+│   │       │       ├── DECLARATOR tag @13:24
+│   │       │       └── NONE
+│   │       └── FIELDS @13:29
+│   │           ├── SPECS @13:29
+│   │           │   └── SPEC uint64 @13:29
+│   │           └── FIELD @13:36
+│   │               ├── DECLARATOR value @13:36
+│   │               └── NONE
+│   └── INIT_DECL : struct tagged @13:45
+│       ├── DECLARATOR tagged : struct tagged @13:45
+│       └── NONE
+├── DECL @14:1
+│   ├── NONE
+│   ├── SPECS @14:1
+│   │   ├── SPEC typedef @14:1
+│   │   └── UNION {} @14:9
+│   │       ├── FIELDS @14:17
+│   │       │   ├── SPECS @14:17
+│   │       │   │   └── SPEC uint8 @14:17
+│   │       │   └── FIELD @14:23
+│   │       │       ├── DECLARATOR bytes @14:23
+│   │       │       │   └── ARRAY @14:28
+│   │       │       │       └── INT 5 : int32 = 5 @14:29
+│   │       │       └── NONE
+│   │       ├── FIELDS @14:33
+│   │       │   ├── SPECS @14:33
+│   │       │   │   └── SPEC uint32 @14:33
+│   │       │   └── FIELD @14:40
+│   │       │       ├── DECLARATOR word @14:40
+│   │       │       └── NONE
+│   │       └── FIELDS @14:46
+│   │           ├── SPECS @14:46
+│   │           │   └── SPEC float32 @14:46
+│   │           └── FIELD @14:54
+│   │               ├── DECLARATOR f @14:54
+│   │               └── NONE
+│   └── INIT_DECL : union bits @14:59
+│       ├── DECLARATOR bits : union bits @14:59
+│       └── NONE
+├── DECL @16:1
+│   ├── NONE
+│   └── SPECS @16:1
+│       └── STRUCT mixed {} @16:1
+│           ├── FIELDS @16:16
+│           │   ├── SPECS @16:16
+│           │   │   └── SPEC char @16:16
+│           │   └── FIELD @16:21
+│           │       ├── DECLARATOR c @16:21
+│           │       └── NONE
+│           ├── FIELDS @16:24
+│           │   ├── SPECS @16:24
+│           │   │   └── SPEC int64 @16:24
+│           │   └── FIELD @16:30
+│           │       ├── DECLARATOR n @16:30
+│           │       └── NONE
+│           ├── FIELDS @16:33
+│           │   ├── SPECS @16:33
+│           │   │   └── SPEC uint16 @16:33
+│           │   └── FIELD @16:40
+│           │       ├── DECLARATOR h @16:40
+│           │       └── NONE
+│           ├── FIELDS @16:43
+│           │   ├── SPECS @16:43
+│           │   │   └── SPEC string @16:43
+│           │   └── FIELD @16:50
+│           │       ├── DECLARATOR s @16:50
+│           │       └── NONE
+│           └── FIELDS @16:53
+│               ├── SPECS @16:53
+│               │   └── TYPENAME pair @16:53
+│               └── FIELD @16:58
+│                   ├── DECLARATOR p @16:58
+│                   └── NONE
+├── DECL @17:1
+│   ├── NONE
+│   └── SPECS @17:1
+│       └── STRUCT tight {} @17:1
+│           ├── FIELDS @17:16
+│           │   ├── SPECS @17:16
+│           │   │   └── SPEC uint8 @17:16
+│           │   └── FIELD @17:22
+│           │       ├── DECLARATOR a @17:22
+│           │       └── NONE
+│           ├── FIELDS @17:25
+│           │   ├── SPECS @17:25
+│           │   │   └── SPEC uint8 @17:25
+│           │   └── FIELD @17:31
+│           │       ├── DECLARATOR b @17:31
+│           │       └── NONE
+│           ├── FIELDS @17:34
+│           │   ├── SPECS @17:34
+│           │   │   └── SPEC uint16 @17:34
+│           │   └── FIELD @17:41
+│           │       ├── DECLARATOR c @17:41
+│           │       └── NONE
+│           └── FIELDS @17:44
+│               ├── SPECS @17:44
+│               │   └── SPEC uint8 @17:44
+│               └── FIELD @17:50
+│                   ├── DECLARATOR d @17:50
+│                   └── NONE
+├── DECL @18:1
+│   ├── NONE
+│   └── SPECS @18:1
+│       └── STRUCT nested {} @18:1
+│           ├── FIELDS @18:17
+│           │   ├── SPECS @18:17
+│           │   │   └── STRUCT tight @18:17
+│           │   └── FIELD @18:30
+│           │       ├── DECLARATOR t @18:30
+│           │       └── NONE
+│           ├── FIELDS @18:33
+│           │   ├── SPECS @18:33
+│           │   │   └── SPEC uint8 @18:33
+│           │   └── FIELD @18:39
+│           │       ├── DECLARATOR e @18:39
+│           │       └── NONE
+│           └── FIELDS @18:42
+│               ├── SPECS @18:42
+│               │   └── STRUCT tight @18:42
+│               └── FIELD @18:55
+│                   ├── DECLARATOR u @18:55
+│                   │   └── ARRAY @18:56
+│                   │       └── INT 3 : int32 = 3 @18:57
+│                   └── NONE
+├── DECL @19:1
+│   ├── NONE
+│   └── SPECS @19:1
+│       └── STRUCT selfref {} @19:1
+│           ├── FIELDS @19:18
+│           │   ├── SPECS @19:18
+│           │   │   └── STRUCT selfref @19:18
+│           │   └── FIELD @19:33
+│           │       ├── DECLARATOR next @19:33
+│           │       │   └── PTR @19:33
+│           │       └── NONE
+│           └── FIELDS @19:40
+│               ├── SPECS @19:40
+│               │   └── SPEC int32 @19:40
+│               └── FIELD @19:46
+│                   ├── DECLARATOR v @19:46
+│                   └── NONE
+├── DECL @20:1
+│   ├── NONE
+│   └── SPECS @20:1
+│       └── STRUCT fam {} @20:1
+│           ├── FIELDS @20:14
+│           │   ├── SPECS @20:14
+│           │   │   └── SPEC int32 @20:14
+│           │   └── FIELD @20:20
+│           │       ├── DECLARATOR count @20:20
+│           │       └── NONE
+│           └── FIELDS @20:27
+│               ├── SPECS @20:27
+│               │   └── SPEC uint8 @20:27
+│               └── FIELD @20:33
+│                   ├── DECLARATOR data @20:33
+│                   │   └── ARRAY @20:37
+│                   │       └── NONE
+│                   └── NONE
+├── DECL @21:1
+│   ├── NONE
+│   └── SPECS @21:1
+│       └── STRUCT anon {} @21:1
+│           ├── FIELDS @21:15
+│           │   ├── SPECS @21:15
+│           │   │   └── SPEC int32 @21:15
+│           │   └── FIELD @21:21
+│           │       ├── DECLARATOR kind @21:21
+│           │       └── NONE
+│           ├── FIELDS @21:27
+│           │   └── SPECS @21:27
+│           │       └── UNION {} @21:27
+│           │           ├── FIELDS @21:35
+│           │           │   ├── SPECS @21:35
+│           │           │   │   └── SPEC int32 @21:35
+│           │           │   └── FIELD @21:41
+│           │           │       ├── DECLARATOR i @21:41
+│           │           │       └── NONE
+│           │           └── FIELDS @21:44
+│           │               ├── SPECS @21:44
+│           │               │   └── SPEC float64 @21:44
+│           │               └── FIELD @21:52
+│           │                   ├── DECLARATOR d @21:52
+│           │                   └── NONE
+│           └── FIELDS @21:58
+│               └── SPECS @21:58
+│                   └── STRUCT {} @21:58
+│                       └── FIELDS @21:67
+│                           ├── SPECS @21:67
+│                           │   └── SPEC uint8 @21:67
+│                           ├── FIELD @21:73
+│                           │   ├── DECLARATOR x @21:73
+│                           │   └── NONE
+│                           └── FIELD @21:76
+│                               ├── DECLARATOR y @21:76
+│                               └── NONE
+├── DECL @22:1
+│   ├── ATTRS @22:1
+│   │   └── ATTR align @22:3
+│   │       └── INT 32 : int32 = 32 @22:9
+│   └── SPECS @22:15
+│       └── STRUCT big_align {} @22:15
+│           └── FIELDS @22:34
+│               ├── SPECS @22:34
+│               │   └── SPEC uint8 @22:34
+│               └── FIELD @22:40
+│                   ├── DECLARATOR b @22:40
+│                   └── NONE
+├── DECL @23:1
+│   ├── ATTRS @23:1
+│   │   └── ATTR align @23:3
+│   │       └── INT 16 : int32 = 16 @23:9
+│   └── SPECS @23:15
+│       └── STRUCT aligned {} @23:15
+│           └── FIELDS @23:32
+│               ├── SPECS @23:32
+│               │   └── SPEC uint8 @23:32
+│               └── FIELD @23:38
+│                   ├── DECLARATOR b @23:38
+│                   └── NONE
+├── DECL @24:1
+│   ├── NONE
+│   └── SPECS @24:1
+│       └── STRUCT fn {} @24:1
+│           ├── FIELDS @24:13
+│           │   ├── SPECS @24:13
+│           │   │   └── SPEC void @24:13
+│           │   └── FIELD @24:18
+│           │       ├── DECLARATOR cb @24:18
+│           │       │   ├── PTR @24:19
+│           │       │   └── FUNCTION @24:23
+│           │       │       └── PARAM @24:24
+│           │       │           ├── NONE
+│           │       │           ├── SPECS @24:24
+│           │       │           │   └── SPEC int32 @24:24
+│           │       │           └── DECLARATOR @24:29
+│           │       └── NONE
+│           └── FIELDS @24:32
+│               ├── SPECS @24:32
+│               │   └── SPEC int32 @24:32
+│               └── FIELD @24:38
+│                   ├── DECLARATOR table @24:38
+│                   │   ├── ARRAY @24:45
+│                   │   │   └── INT 2 : int32 = 2 @24:46
+│                   │   ├── PTR @24:39
+│                   │   └── FUNCTION @24:49
+│                   └── NONE
+├── DECL @26:1
+│   ├── NONE
+│   └── SPECS @26:1
+│       └── STRUCT bits1 {} @26:1
+│           ├── FIELDS @26:16
+│           │   ├── SPECS @26:16
+│           │   │   └── SPEC uint32 @26:16
+│           │   ├── FIELD @26:23
+│           │   │   ├── DECLARATOR a @26:23
+│           │   │   └── INT 1 : int32 = 1 @26:27
+│           │   └── FIELD @26:30
+│           │       ├── DECLARATOR b @26:30
+│           │       └── INT 3 : int32 = 3 @26:34
+│           ├── FIELDS @26:37
+│           │   ├── SPECS @26:37
+│           │   │   └── SPEC uint32 @26:37
+│           │   └── FIELD @26:44
+│           │       ├── NONE
+│           │       └── INT 4 : int32 = 4 @26:46
+│           └── FIELDS @26:49
+│               ├── SPECS @26:49
+│               │   └── SPEC uint32 @26:49
+│               └── FIELD @26:56
+│                   ├── DECLARATOR c @26:56
+│                   └── INT 8 : int32 = 8 @26:60
+├── DECL @27:1
+│   ├── NONE
+│   └── SPECS @27:1
+│       └── STRUCT bits2 {} @27:1
+│           ├── FIELDS @27:16
+│           │   ├── SPECS @27:16
+│           │   │   └── SPEC uint8 @27:16
+│           │   └── FIELD @27:22
+│           │       ├── DECLARATOR a @27:22
+│           │       └── INT 3 : int32 = 3 @27:26
+│           ├── FIELDS @27:29
+│           │   ├── SPECS @27:29
+│           │   │   └── SPEC uint32 @27:29
+│           │   └── FIELD @27:36
+│           │       ├── DECLARATOR b @27:36
+│           │       └── INT 30 : int32 = 30 @27:40
+│           └── FIELDS @27:44
+│               ├── SPECS @27:44
+│               │   └── SPEC uint8 @27:44
+│               └── FIELD @27:50
+│                   ├── DECLARATOR c @27:50
+│                   └── NONE
+├── DECL @28:1
+│   ├── NONE
+│   └── SPECS @28:1
+│       └── STRUCT bits3 {} @28:1
+│           ├── FIELDS @28:16
+│           │   ├── SPECS @28:16
+│           │   │   └── SPEC uint16 @28:16
+│           │   └── FIELD @28:23
+│           │       ├── DECLARATOR a @28:23
+│           │       └── INT 4 : int32 = 4 @28:27
+│           ├── FIELDS @28:30
+│           │   ├── SPECS @28:30
+│           │   │   └── SPEC uint16 @28:30
+│           │   └── FIELD @28:37
+│           │       ├── NONE
+│           │       └── INT 0 : int32 = 0 @28:39
+│           └── FIELDS @28:42
+│               ├── SPECS @28:42
+│               │   └── SPEC uint16 @28:42
+│               └── FIELD @28:49
+│                   ├── DECLARATOR b @28:49
+│                   └── INT 4 : int32 = 4 @28:53
+├── DECL @29:1
+│   ├── NONE
+│   └── SPECS @29:1
+│       └── UNION bits4 {} @29:1
+│           ├── FIELDS @29:15
+│           │   ├── SPECS @29:15
+│           │   │   └── SPEC uint32 @29:15
+│           │   └── FIELD @29:22
+│           │       ├── DECLARATOR a @29:22
+│           │       └── INT 5 : int32 = 5 @29:26
+│           └── FIELDS @29:29
+│               ├── SPECS @29:29
+│               │   └── SPEC uint8 @29:29
+│               └── FIELD @29:35
+│                   ├── DECLARATOR b @29:35
+│                   └── NONE
+├── STATIC_ASSERT @31:1
+│   ├── LOGICAL(&&) : bool = true @31:33
+│   │   ├── BINARY(==) : bool = true @31:28
+│   │   │   ├── SIZEOF : uint64 = 8 @31:15
+│   │   │   │   └── TYPE_NAME : struct pair @31:22
+│   │   │   │       ├── SPECS @31:22
+│   │   │   │       │   └── TYPENAME pair @31:22
+│   │   │   │       └── DECLARATOR @31:26
+│   │   │   └── CONV : uint64 = 8 @31:31
+│   │   │       └── INT 8 : int32 = 8 @31:31
+│   │   └── BINARY(==) : bool = true @31:50
+│   │       ├── ALIGNOF : uint64 = 4 @31:36
+│   │       │   └── TYPE_NAME : struct pair @31:44
+│   │       │       ├── SPECS @31:44
+│   │       │       │   └── TYPENAME pair @31:44
+│   │       │       └── DECLARATOR @31:48
+│   │       └── CONV : uint64 = 4 @31:53
+│   │           └── INT 4 : int32 = 4 @31:53
+│   └── NONE
+├── STATIC_ASSERT @32:1
+│   ├── LOGICAL(&&) : bool = true @32:36
+│   │   ├── BINARY(==) : bool = true @32:30
+│   │   │   ├── SIZEOF : uint64 = 16 @32:15
+│   │   │   │   └── TYPE_NAME : struct tagged @32:22
+│   │   │   │       ├── SPECS @32:22
+│   │   │   │       │   └── TYPENAME tagged @32:22
+│   │   │   │       └── DECLARATOR @32:28
+│   │   │   └── CONV : uint64 = 16 @32:33
+│   │   │       └── INT 16 : int32 = 16 @32:33
+│   │   └── BINARY(==) : bool = true @32:55
+│   │       ├── ALIGNOF : uint64 = 8 @32:39
+│   │       │   └── TYPE_NAME : struct tagged @32:47
+│   │       │       ├── SPECS @32:47
+│   │       │       │   └── TYPENAME tagged @32:47
+│   │       │       └── DECLARATOR @32:53
+│   │       └── CONV : uint64 = 8 @32:58
+│   │           └── INT 8 : int32 = 8 @32:58
+│   └── NONE
+├── STATIC_ASSERT @33:1
+│   ├── LOGICAL(&&) : bool = true @33:33
+│   │   ├── BINARY(==) : bool = true @33:28
+│   │   │   ├── SIZEOF : uint64 = 8 @33:15
+│   │   │   │   └── TYPE_NAME : union bits @33:22
+│   │   │   │       ├── SPECS @33:22
+│   │   │   │       │   └── TYPENAME bits @33:22
+│   │   │   │       └── DECLARATOR @33:26
+│   │   │   └── CONV : uint64 = 8 @33:31
+│   │   │       └── INT 8 : int32 = 8 @33:31
+│   │   └── BINARY(==) : bool = true @33:50
+│   │       ├── ALIGNOF : uint64 = 4 @33:36
+│   │       │   └── TYPE_NAME : union bits @33:44
+│   │       │       ├── SPECS @33:44
+│   │       │       │   └── TYPENAME bits @33:44
+│   │       │       └── DECLARATOR @33:48
+│   │       └── CONV : uint64 = 4 @33:53
+│   │           └── INT 4 : int32 = 4 @33:53
+│   └── NONE
+├── STATIC_ASSERT @34:1
+│   ├── LOGICAL(&&) : bool = true @34:42
+│   │   ├── BINARY(==) : bool = true @34:36
+│   │   │   ├── SIZEOF : uint64 = 48 @34:15
+│   │   │   │   └── TYPE_NAME : struct mixed @34:22
+│   │   │   │       ├── SPECS @34:22
+│   │   │   │       │   └── STRUCT mixed @34:22
+│   │   │   │       └── DECLARATOR @34:34
+│   │   │   └── CONV : uint64 = 48 @34:39
+│   │   │       └── INT 48 : int32 = 48 @34:39
+│   │   └── BINARY(==) : bool = true @34:67
+│   │       ├── ALIGNOF : uint64 = 8 @34:45
+│   │       │   └── TYPE_NAME : struct mixed @34:53
+│   │       │       ├── SPECS @34:53
+│   │       │       │   └── STRUCT mixed @34:53
+│   │       │       └── DECLARATOR @34:65
+│   │       └── CONV : uint64 = 8 @34:70
+│   │           └── INT 8 : int32 = 8 @34:70
+│   └── NONE
+├── STATIC_ASSERT @35:1
+│   ├── LOGICAL(&&) : bool = true @35:41
+│   │   ├── BINARY(==) : bool = true @35:36
+│   │   │   ├── SIZEOF : uint64 = 6 @35:15
+│   │   │   │   └── TYPE_NAME : struct tight @35:22
+│   │   │   │       ├── SPECS @35:22
+│   │   │   │       │   └── STRUCT tight @35:22
+│   │   │   │       └── DECLARATOR @35:34
+│   │   │   └── CONV : uint64 = 6 @35:39
+│   │   │       └── INT 6 : int32 = 6 @35:39
+│   │   └── BINARY(==) : bool = true @35:66
+│   │       ├── ALIGNOF : uint64 = 2 @35:44
+│   │       │   └── TYPE_NAME : struct tight @35:52
+│   │       │       ├── SPECS @35:52
+│   │       │       │   └── STRUCT tight @35:52
+│   │       │       └── DECLARATOR @35:64
+│   │       └── CONV : uint64 = 2 @35:69
+│   │           └── INT 2 : int32 = 2 @35:69
+│   └── NONE
+├── STATIC_ASSERT @36:1
+│   ├── BINARY(==) : bool = true @36:37
+│   │   ├── SIZEOF : uint64 = 26 @36:15
+│   │   │   └── TYPE_NAME : struct nested @36:22
+│   │   │       ├── SPECS @36:22
+│   │   │       │   └── STRUCT nested @36:22
+│   │   │       └── DECLARATOR @36:35
+│   │   └── CONV : uint64 = 26 @36:40
+│   │       └── INT 26 : int32 = 26 @36:40
+│   └── NONE
+├── STATIC_ASSERT @37:1
+│   ├── BINARY(==) : bool = true @37:34
+│   │   ├── SIZEOF : uint64 = 4 @37:15
+│   │   │   └── TYPE_NAME : struct fam @37:22
+│   │   │       ├── SPECS @37:22
+│   │   │       │   └── STRUCT fam @37:22
+│   │   │       └── DECLARATOR @37:32
+│   │   └── CONV : uint64 = 4 @37:37
+│   │       └── INT 4 : int32 = 4 @37:37
+│   └── NONE
+├── STATIC_ASSERT @38:1
+│   ├── BINARY(==) : bool = true @38:35
+│   │   ├── SIZEOF : uint64 = 24 @38:15
+│   │   │   └── TYPE_NAME : struct anon @38:22
+│   │   │       ├── SPECS @38:22
+│   │   │       │   └── STRUCT anon @38:22
+│   │   │       └── DECLARATOR @38:33
+│   │   └── CONV : uint64 = 24 @38:38
+│   │       └── INT 24 : int32 = 24 @38:38
+│   └── NONE
+├── STATIC_ASSERT @39:1
+│   ├── LOGICAL(&&) : bool = true @39:46
+│   │   ├── BINARY(==) : bool = true @39:40
+│   │   │   ├── SIZEOF : uint64 = 32 @39:15
+│   │   │   │   └── TYPE_NAME : struct big_align @39:22
+│   │   │   │       ├── SPECS @39:22
+│   │   │   │       │   └── STRUCT big_align @39:22
+│   │   │   │       └── DECLARATOR @39:38
+│   │   │   └── CONV : uint64 = 32 @39:43
+│   │   │       └── INT 32 : int32 = 32 @39:43
+│   │   └── BINARY(==) : bool = true @39:75
+│   │       ├── ALIGNOF : uint64 = 32 @39:49
+│   │       │   └── TYPE_NAME : struct big_align @39:57
+│   │       │       ├── SPECS @39:57
+│   │       │       │   └── STRUCT big_align @39:57
+│   │       │       └── DECLARATOR @39:73
+│   │       └── CONV : uint64 = 32 @39:78
+│   │           └── INT 32 : int32 = 32 @39:78
+│   └── NONE
+├── STATIC_ASSERT @40:1
+│   ├── LOGICAL(&&) : bool = true @40:44
+│   │   ├── BINARY(==) : bool = true @40:38
+│   │   │   ├── SIZEOF : uint64 = 16 @40:15
+│   │   │   │   └── TYPE_NAME : struct aligned @40:22
+│   │   │   │       ├── SPECS @40:22
+│   │   │   │       │   └── STRUCT aligned @40:22
+│   │   │   │       └── DECLARATOR @40:36
+│   │   │   └── CONV : uint64 = 16 @40:41
+│   │   │       └── INT 16 : int32 = 16 @40:41
+│   │   └── BINARY(==) : bool = true @40:71
+│   │       ├── ALIGNOF : uint64 = 16 @40:47
+│   │       │   └── TYPE_NAME : struct aligned @40:55
+│   │       │       ├── SPECS @40:55
+│   │       │       │   └── STRUCT aligned @40:55
+│   │       │       └── DECLARATOR @40:69
+│   │       └── CONV : uint64 = 16 @40:74
+│   │           └── INT 16 : int32 = 16 @40:74
+│   └── NONE
+├── STATIC_ASSERT @41:1
+│   ├── BINARY(==) : bool = true @41:33
+│   │   ├── SIZEOF : uint64 = 24 @41:15
+│   │   │   └── TYPE_NAME : struct fn @41:22
+│   │   │       ├── SPECS @41:22
+│   │   │       │   └── STRUCT fn @41:22
+│   │   │       └── DECLARATOR @41:31
+│   │   └── CONV : uint64 = 24 @41:36
+│   │       └── INT 24 : int32 = 24 @41:36
+│   └── NONE
+├── STATIC_ASSERT @42:1
+│   ├── BINARY(==) : bool = true @42:36
+│   │   ├── SIZEOF : uint64 = 4 @42:15
+│   │   │   └── TYPE_NAME : struct bits1 @42:22
+│   │   │       ├── SPECS @42:22
+│   │   │       │   └── STRUCT bits1 @42:22
+│   │   │       └── DECLARATOR @42:34
+│   │   └── CONV : uint64 = 4 @42:39
+│   │       └── INT 4 : int32 = 4 @42:39
+│   └── NONE
+├── STATIC_ASSERT @43:1
+│   ├── BINARY(==) : bool = true @43:36
+│   │   ├── SIZEOF : uint64 = 12 @43:15
+│   │   │   └── TYPE_NAME : struct bits2 @43:22
+│   │   │       ├── SPECS @43:22
+│   │   │       │   └── STRUCT bits2 @43:22
+│   │   │       └── DECLARATOR @43:34
+│   │   └── CONV : uint64 = 12 @43:39
+│   │       └── INT 12 : int32 = 12 @43:39
+│   └── NONE
+├── STATIC_ASSERT @44:1
+│   ├── BINARY(==) : bool = true @44:36
+│   │   ├── SIZEOF : uint64 = 4 @44:15
+│   │   │   └── TYPE_NAME : struct bits3 @44:22
+│   │   │       ├── SPECS @44:22
+│   │   │       │   └── STRUCT bits3 @44:22
+│   │   │       └── DECLARATOR @44:34
+│   │   └── CONV : uint64 = 4 @44:39
+│   │       └── INT 4 : int32 = 4 @44:39
+│   └── NONE
+├── STATIC_ASSERT @45:1
+│   ├── BINARY(==) : bool = true @45:35
+│   │   ├── SIZEOF : uint64 = 4 @45:15
+│   │   │   └── TYPE_NAME : union bits4 @45:22
+│   │   │       ├── SPECS @45:22
+│   │   │       │   └── UNION bits4 @45:22
+│   │   │       └── DECLARATOR @45:33
+│   │   └── CONV : uint64 = 4 @45:38
+│   │       └── INT 4 : int32 = 4 @45:38
+│   └── NONE
+├── DECL @47:1
+│   ├── NONE
+│   └── SPECS @47:1
+│       └── ENUM colour {} @47:1
+│           ├── ENUMERATOR RED @47:15
+│           │   └── NONE
+│           ├── ENUMERATOR GREEN @47:20
+│           │   └── INT 5 : int32 = 5 @47:28
+│           └── ENUMERATOR BLUE @47:31
+│               └── NONE
+├── DECL @48:1
+│   ├── NONE
+│   └── SPECS @48:1
+│       └── ENUM wide {} @48:1
+│           ├── ENUMERATOR SMALL @48:13
+│           │   └── UNARY(-) : int32 = -1 @48:21
+│           │       └── INT 1 : int32 = 1 @48:22
+│           └── ENUMERATOR HUGE @48:25
+│               └── INT 0x100000000 : int64 = 4294967296 @48:32
+├── DECL @49:1
+│   ├── NONE
+│   └── SPECS @49:1
+│       └── ENUM {} @49:1
+│           ├── ENUMERATOR ANON_A @49:8
+│           │   └── BINARY(<<) : int32 = 16 @49:19
+│           │       ├── INT 1 : int32 = 1 @49:17
+│           │       └── INT 4 : int32 = 4 @49:22
+│           └── ENUMERATOR ANON_B @49:25
+│               └── BINARY(+) : int32 = 17 @49:41
+│                   ├── CONV : int32 = 16 @49:34
+│                   │   └── NAME ANON_A : enum <anonymous> = 16 @49:34
+│                   └── INT 1 : int32 = 1 @49:43
+├── STATIC_ASSERT @50:1
+│   ├── LOGICAL(&&) : bool = true @50:40
+│   │   ├── BINARY(==) : bool = true @50:35
+│   │   │   ├── SIZEOF : uint64 = 4 @50:15
+│   │   │   │   └── TYPE_NAME : enum colour @50:22
+│   │   │   │       ├── SPECS @50:22
+│   │   │   │       │   └── ENUM colour @50:22
+│   │   │   │       └── DECLARATOR @50:33
+│   │   │   └── CONV : uint64 = 4 @50:38
+│   │   │       └── INT 4 : int32 = 4 @50:38
+│   │   └── BINARY(==) : bool = true @50:61
+│   │       ├── SIZEOF : uint64 = 8 @50:43
+│   │       │   └── TYPE_NAME : enum wide @50:50
+│   │       │       ├── SPECS @50:50
+│   │       │       │   └── ENUM wide @50:50
+│   │       │       └── DECLARATOR @50:59
+│   │       └── CONV : uint64 = 8 @50:64
+│   │           └── INT 8 : int32 = 8 @50:64
+│   └── NONE
+├── STATIC_ASSERT @51:1
+│   ├── LOGICAL(&&) : bool = true @51:41
+│   │   ├── LOGICAL(&&) : bool = true @51:25
+│   │   │   ├── BINARY(==) : bool = true @51:20
+│   │   │   │   ├── CONV : int32 = 6 @51:15
+│   │   │   │   │   └── NAME BLUE : enum colour = 6 @51:15
+│   │   │   │   └── INT 6 : int32 = 6 @51:23
+│   │   │   └── BINARY(==) : bool = true @51:35
+│   │   │       ├── CONV : int32 = 17 @51:28
+│   │   │       │   └── NAME ANON_B : enum <anonymous> = 17 @51:28
+│   │   │       └── INT 17 : int32 = 17 @51:38
+│   │   └── BINARY(==) : bool = true @51:50
+│   │       ├── CONV : int64 = -1 @51:44
+│   │       │   └── NAME SMALL : enum wide = -1 @51:44
+│   │       └── CONV : int64 = -1 @51:53
+│   │           └── UNARY(-) : int32 = -1 @51:53
+│   │               └── INT 1 : int32 = 1 @51:54
+│   └── NONE
+├── DECL @53:1
+│   ├── NONE
+│   ├── SPECS @53:1
+│   │   └── SPEC int32 @53:1
+│   └── INIT_DECL : int32[10] @53:7
+│       ├── DECLARATOR plain : int32[10] @53:7
+│       │   └── ARRAY @53:12
+│       │       └── INT 10 : int32 = 10 @53:13
+│       └── NONE
+├── DECL @54:1
+│   ├── NONE
+│   ├── SPECS @54:1
+│   │   └── SPEC int32 @54:1
+│   └── INIT_DECL : int32[3][4] @54:7
+│       ├── DECLARATOR grid : int32[3][4] @54:7
+│       │   ├── ARRAY @54:11
+│       │   │   └── INT 3 : int32 = 3 @54:12
+│       │   └── ARRAY @54:14
+│       │       └── INT 4 : int32 = 4 @54:15
+│       └── NONE
+├── DECL @55:1
+│   ├── NONE
+│   ├── SPECS @55:1
+│   │   ├── SPEC const @55:1
+│   │   └── SPEC usize @55:7
+│   └── INIT_DECL : const uint64 @55:13
+│       ├── DECLARATOR COUNT : const uint64 @55:13
+│       └── CONV : uint64 = 3 @55:21
+│           └── INT 3 : int32 = 3 @55:21
+├── DECL @56:1
+│   ├── NONE
+│   ├── SPECS @56:1
+│   │   └── SPEC uint8 @56:1
+│   └── INIT_DECL : uint8[7] @56:7
+│       ├── DECLARATOR buffer : uint8[7] @56:7
+│       │   └── ARRAY @56:13
+│       │       └── BINARY(+) : uint64 = 7 @56:24
+│       │           ├── BINARY(*) : uint64 = 6 @56:20
+│       │           │   ├── NAME COUNT : const uint64 = 3 lv @56:14
+│       │           │   └── CONV : uint64 = 2 @56:22
+│       │           │       └── INT 2 : int32 = 2 @56:22
+│       │           └── CONV : uint64 = 1 @56:26
+│       │               └── INT 1 : int32 = 1 @56:26
+│       └── NONE
+├── DECL @57:1
+│   ├── NONE
+│   ├── SPECS @57:1
+│   │   └── SPEC char @57:1
+│   └── INIT_DECL : char *[4] @57:6
+│       ├── DECLARATOR names : char *[4] @57:6
+│       │   ├── ARRAY @57:12
+│       │   │   └── INT 4 : int32 = 4 @57:13
+│       │   └── PTR @57:6
+│       └── NONE
+├── DECL @58:1
+│   ├── NONE
+│   ├── SPECS @58:1
+│   │   └── SPEC int32 @58:1
+│   └── INIT_DECL : int32 (*)[4] @58:7
+│       ├── DECLARATOR matrix_ptr : int32 (*)[4] @58:7
+│       │   ├── PTR @58:8
+│       │   └── ARRAY @58:20
+│       │       └── INT 4 : int32 = 4 @58:21
+│       └── NONE
+├── DECL @59:1
+│   ├── NONE
+│   ├── SPECS @59:1
+│   │   └── SPEC int32 @59:1
+│   └── INIT_DECL : int32 (*[2])(int32, char *) @59:7
+│       ├── DECLARATOR handlers : int32 (*[2])(int32, char *) @59:7
+│       │   ├── ARRAY @59:17
+│       │   │   └── INT 2 : int32 = 2 @59:18
+│       │   ├── PTR @59:8
+│       │   └── FUNCTION @59:21
+│       │       ├── PARAM @59:22
+│       │       │   ├── NONE
+│       │       │   ├── SPECS @59:22
+│       │       │   │   └── SPEC int32 @59:22
+│       │       │   └── DECLARATOR @59:27
+│       │       └── PARAM @59:29
+│       │           ├── NONE
+│       │           ├── SPECS @59:29
+│       │           │   └── SPEC char @59:29
+│       │           └── DECLARATOR @59:34
+│       │               └── PTR @59:34
+│       └── NONE
+├── DECL @60:1
+│   ├── NONE
+│   ├── SPECS @60:1
+│   │   └── SPEC void @60:1
+│   └── INIT_DECL : void (*(int32, void (*)(int32)))(int32) @60:6
+│       ├── DECLARATOR signal_like : void (*(int32, void (*)(int32)))(int32) @60:6
+│       │   ├── FUNCTION @60:19
+│       │   │   ├── PARAM @60:20
+│       │   │   │   ├── NONE
+│       │   │   │   ├── SPECS @60:20
+│       │   │   │   │   └── SPEC int32 @60:20
+│       │   │   │   └── DECLARATOR sig @60:26
+│       │   │   └── PARAM @60:31
+│       │   │       ├── NONE
+│       │   │       ├── SPECS @60:31
+│       │   │       │   └── SPEC void @60:31
+│       │   │       └── DECLARATOR fn @60:36
+│       │   │           ├── PTR @60:37
+│       │   │           └── FUNCTION @60:41
+│       │   │               └── PARAM @60:42
+│       │   │                   ├── NONE
+│       │   │                   ├── SPECS @60:42
+│       │   │                   │   └── SPEC int32 @60:42
+│       │   │                   └── DECLARATOR @60:47
+│       │   ├── PTR @60:7
+│       │   └── FUNCTION @60:50
+│       │       └── PARAM @60:51
+│       │           ├── NONE
+│       │           ├── SPECS @60:51
+│       │           │   └── SPEC int32 @60:51
+│       │           └── DECLARATOR @60:56
+│       └── NONE
+├── STATIC_ASSERT @61:1
+│   ├── LOGICAL(&&) : bool = true @61:57
+│   │   ├── LOGICAL(&&) : bool = true @61:35
+│   │   │   ├── BINARY(==) : bool = true @61:29
+│   │   │   │   ├── SIZEOF : uint64 = 40 @61:15
+│   │   │   │   │   └── NAME plain : int32[10] lv @61:22
+│   │   │   │   └── CONV : uint64 = 40 @61:32
+│   │   │   │       └── INT 40 : int32 = 40 @61:32
+│   │   │   └── BINARY(==) : bool = true @61:51
+│   │   │       ├── SIZEOF : uint64 = 48 @61:38
+│   │   │       │   └── NAME grid : int32[3][4] lv @61:45
+│   │   │       └── CONV : uint64 = 48 @61:54
+│   │   │           └── INT 48 : int32 = 48 @61:54
+│   │   └── BINARY(==) : bool = true @61:75
+│   │       ├── SIZEOF : uint64 = 7 @61:60
+│   │       │   └── NAME buffer : uint8[7] lv @61:67
+│   │       └── CONV : uint64 = 7 @61:78
+│   │           └── INT 7 : int32 = 7 @61:78
+│   └── NONE
+├── STATIC_ASSERT @62:1
+│   ├── LOGICAL(&&) : bool = true @62:60
+│   │   ├── LOGICAL(&&) : bool = true @62:35
+│   │   │   ├── BINARY(==) : bool = true @62:29
+│   │   │   │   ├── SIZEOF : uint64 = 32 @62:15
+│   │   │   │   │   └── NAME names : char *[4] lv @62:22
+│   │   │   │   └── CONV : uint64 = 32 @62:32
+│   │   │   │       └── INT 32 : int32 = 32 @62:32
+│   │   │   └── BINARY(==) : bool = true @62:54
+│   │   │       ├── SIZEOF : uint64 = 16 @62:38
+│   │   │       │   └── INDEX : int32[4] lv @62:49
+│   │   │       │       ├── CONV : int32 (*)[4] @62:45
+│   │   │       │       │   └── NAME grid : int32[3][4] lv @62:45
+│   │   │       │       └── CONV : int64 = 1 @62:50
+│   │   │       │           └── INT 1 : int32 = 1 @62:50
+│   │   │       └── CONV : uint64 = 16 @62:57
+│   │   │           └── INT 16 : int32 = 16 @62:57
+│   │   └── BINARY(==) : bool = true @62:77
+│   │       ├── SIZEOF : uint64 = 16 @62:63
+│   │       │   └── UNARY(*) : int32[4] lv @62:70
+│   │       │       └── CONV : int32 (*)[4] @62:71
+│   │       │           └── NAME grid : int32[3][4] lv @62:71
+│   │       └── CONV : uint64 = 16 @62:80
+│   │           └── INT 16 : int32 = 16 @62:80
+│   └── NONE
+├── STATIC_ASSERT @63:1
+│   ├── BINARY(==) : bool = true @63:48
+│   │   ├── BINARY(/) : uint64 = 10 @63:29
+│   │   │   ├── SIZEOF : uint64 = 40 @63:15
+│   │   │   │   └── NAME plain : int32[10] lv @63:22
+│   │   │   └── SIZEOF : uint64 = 4 @63:31
+│   │   │       └── INDEX : int32 lv @63:43
+│   │   │           ├── CONV : int32 * @63:38
+│   │   │           │   └── NAME plain : int32[10] lv @63:38
+│   │   │           └── CONV : int64 = 0 @63:44
+│   │   │               └── INT 0 : int32 = 0 @63:44
+│   │   └── CONV : uint64 = 10 @63:51
+│   │       └── INT 10 : int32 = 10 @63:51
+│   └── NONE
+├── DECL @65:1
+│   ├── NONE
+│   ├── SPECS @65:1
+│   │   └── SPEC string @65:1
+│   └── INIT_DECL : string @65:8
+│       ├── DECLARATOR greeting : string @65:8
+│       └── STRING "hello" : string @65:19
+├── DECL @66:1
+│   ├── NONE
+│   ├── SPECS @66:1
+│   │   ├── SPEC const @66:1
+│   │   └── SPEC char @66:7
+│   └── INIT_DECL : const char * @66:12
+│       ├── DECLARATOR cstr : const char * @66:12
+│       │   └── PTR @66:12
+│       └── CONV : const char * @66:20
+│           └── STRING "world" : string @66:20
+├── DECL @67:1
+│   ├── NONE
+│   ├── SPECS @67:1
+│   │   └── TYPENAME T @67:1
+│   └── INIT_DECL : int32 @67:3
+│       ├── DECLARATOR counter : int32 @67:3
+│       └── NONE
+├── DECL @68:1
+│   ├── NONE
+│   ├── SPECS @68:1
+│   │   ├── SPEC static @68:1
+│   │   └── TYPENAME T @68:8
+│   └── INIT_DECL : int32 @68:10
+│       ├── DECLARATOR hidden : int32 @68:10
+│       └── INT 7 : int32 = 7 @68:19
+├── DECL @69:1
+│   ├── NONE
+│   ├── SPECS @69:1
+│   │   ├── SPEC extern @69:1
+│   │   └── TYPENAME T @69:8
+│   └── INIT_DECL : int32 @69:10
+│       ├── DECLARATOR external : int32 @69:10
+│       └── NONE
+└── DECL @70:1
+    ├── NONE
+    ├── SPECS @70:1
+    │   ├── SPEC extern "env" @70:1
+    │   └── SPEC int64 @70:14
+    └── INIT_DECL : int64 (int32, const char *, uint64) @70:20
+        ├── DECLARATOR host_write : int64 (int32, const char *, uint64) @70:20
+        │   └── FUNCTION @70:30
+        │       ├── PARAM @70:31
+        │       │   ├── NONE
+        │       │   ├── SPECS @70:31
+        │       │   │   └── SPEC int32 @70:31
+        │       │   └── DECLARATOR fd @70:37
+        │       ├── PARAM @70:41
+        │       │   ├── NONE
+        │       │   ├── SPECS @70:41
+        │       │   │   ├── SPEC const @70:41
+        │       │   │   └── SPEC char @70:47
+        │       │   └── DECLARATOR buf @70:52
+        │       │       └── PTR @70:52
+        │       └── PARAM @70:58
+        │           ├── NONE
+        │           ├── SPECS @70:58
+        │           │   └── SPEC usize @70:58
+        │           └── DECLARATOR n @70:64
+        └── NONE
+exit 0

@@ -1,0 +1,7 @@
+// A vector cannot cross the host boundary (imports and exports).
+extern "env" int32x4 hv(int32x4 a);
+extern "env" void hw(float64 d, float32x4 f);
+[[export]] int32x4 ex(int32 k) { int32x4 v = { k, k, k, k }; return v; }
+[[export]] int32 ex2(float32x4 f) { return (int32)f[0]; }
+[[entry]] void main(void) { }
+int32 ok(int32x4 a) { return hv(a)[0]; }

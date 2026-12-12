@@ -1,0 +1,40 @@
+/* A small program that uses every keyword and every punctuator.
+ * Comments: /* does not nest */
+#pragma cvm profile sandbox
+#pragma cvm stack 256             // KiB
+
+import "lib/mem.cz";
+
+typedef struct node {
+    struct node *next;
+    int64 key;
+    const char *name;
+    volatile uint32 hits;
+} node;
+
+union bits { float32 f; uint32 u; float float_; double d; float64 g; };
+enum colour { RED, GREEN = 2, BLUE };
+static_assert(sizeof(node) == 24, "layout");
+
+extern "env" int32 puts(string s);
+static inline usize len(restrict const char *p);
+
+int main(void) {
+    int8 a = -1; int16 b = 2; int c = 3; int32 d = 4; long e = 5;
+    uint8 f = 6; uint16 g = 7; uint64 h = 8; isize i = 9; short j = 10; signed k = 11;
+    unsigned l = 12; bool m = true || false; rune r = 'x'; void *p = null;
+    node n; node *q = &n;
+    q->key = alignof(node);
+    a <<= 1; a >>= 1; a++; a--; a = a << 1 >> 1;
+    if (a <= b && b >= c || c == d && d != e) a *= 2; else a /= 2;
+    a %= 3; a += 4; a -= 5; a &= 6; a ^= 7; a |= 8;
+    a = (a & b) | (c ^ ~d) + !e - f * g / h % i;
+    a = a < b ? a : b > c ? b : c;
+    int t[3] = { [0] = 1, [2] = 3 };
+    string s = "hello", u = s[1:3];
+    for (int z = 0; z < 3; z++) { if (z == 1) continue; if (z == 2) break; }
+    while (0) {}
+    do { goto out; } while (1);
+out:
+    switch (c) { case 1: return 1; default: return n.key; }
+}

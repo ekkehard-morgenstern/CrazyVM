@@ -1,0 +1,4 @@
+// Bit-fields have no address, and a static one needs a constant.
+struct S { int32 a : 3; int32 b : 5; };
+int32 f(struct S *s) { int32 *p = &s->a; return *p; }
+int32 g(int32 k) { static struct S t = { k, 2 }; return t.a; }

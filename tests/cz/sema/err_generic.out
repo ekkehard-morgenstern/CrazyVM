@@ -1,0 +1,19 @@
+tests/cz/sema/err_generic.cz:7:12: error: 'generic' must be followed by a function definition or by a struct or union with a name and a body
+tests/cz/sema/err_generic.cz:8:12: error: duplicate type parameter 'T'
+tests/cz/sema/err_generic.cz:8:15: error: 'generic' must be followed by a function definition or by a struct or union with a name and a body
+tests/cz/sema/err_generic.cz:9:12: error: 'generic' must be followed by a function definition or by a struct or union with a name and a body
+tests/cz/sema/err_generic.cz:12:18: error: 'max' is generic: call it, or write max[Type]
+tests/cz/sema/err_generic.cz:14:18: error: 'max' takes 1 type argument, not 2
+tests/cz/sema/err_generic.cz:15:22: error: conflicting types for 'T': 'int32' and 'float64'; write max[Type](...) to choose
+tests/cz/sema/err_generic.cz:16:19: error: cannot deduce the type parameter 'T' of 'zero'; write zero[Type](...)
+tests/cz/sema/err_generic.cz:17:19: error: 'void' cannot be a type argument
+tests/cz/sema/err_generic.cz:18:20: error: type arguments need the name of a generic function before '['
+tests/cz/sema/err_generic.cz:19:17: error: variable 'x' has incomplete type 'struct list'
+tests/cz/sema/err_generic.cz:20:5: error: 'pair' takes 2 type arguments, not 1
+tests/cz/sema/err_generic.cz:21:24: error: 'void' cannot be a type argument
+tests/cz/sema/err_generic.cz:22:5: error: 'nothere' is not a generic struct
+tests/cz/sema/err_generic.cz:6:40: error: '.' needs a struct or union, not 'int32'
+tests/cz/sema/err_generic.cz:23:25: error: ...while making 'bad_member<int32>' here
+tests/cz/sema/err_generic.cz:10:31: error: too many instances of generics (more than 2000) while making 'inf<int32 **************************************************...': a generic that instantiates itself with ever larger types?
+tests/cz/sema/err_generic.cz:10:31: error: ...while making 'inf<int32 **********************************************************************' here
+exit 1

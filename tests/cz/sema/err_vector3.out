@@ -1,0 +1,6 @@
+tests/cz/sema/err_vector3.cz:10:21: error: a static vector needs a braced initializer
+tests/cz/sema/err_vector3.cz:3:22: error: argument 1 of 'vsum' must be a vector, not 'int32'
+tests/cz/sema/err_vector3.cz:4:29: error: 'vtofloat' converts int32x4 or int64x2, not 'float32x4'
+tests/cz/sema/err_vector3.cz:5:25: error: 'vtoint' converts float32x4 or float64x2, not 'int32x4'
+tests/cz/sema/err_vector3.cz:7:22: error: 'vhmin' is not available for 64-bit unsigned lanes
+exit 1

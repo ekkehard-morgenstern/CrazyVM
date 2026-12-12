@@ -1,0 +1,32 @@
+// Call errors, one per line
+struct point { int32 x, y; };
+int32 two(int32 a, int32 b);
+void takes_ptr(int32 *p);
+void takes_cstr(const char *s);
+void takes_mutable(char *s);
+void takes_point(struct point p);
+void takes_string(string s);
+int32 (*fp)(int32);
+int32 *ip;
+const int32 *cip;
+void *vp;
+char *cp;
+uint8 *up;
+void calls(int32 a, int64 b, float64 d, string s, struct point pt) {
+    two(1);
+    two(1, 2, 3);
+    two(pt, 1);
+    takes_ptr(a);
+    takes_ptr(b);
+    takes_ptr(cip);
+    takes_ptr(&d);
+    takes_ptr(null);
+    takes_cstr("ok");
+    takes_cstr(s);
+    takes_mutable("literal");
+    takes_cstr(up);
+    takes_point(1);
+    takes_point(pt);
+    takes_string("literal");
+    takes_string(cp);
+}

@@ -1,0 +1,394 @@
+(* ===========================================================================
+   Cz — a C-like language for CVM-64: formal syntax (draft 1)
+   Companion to 08-language.md, which explains the design.
+
+   Notation
+     rule = expression ;      a production; every rule ends with ";"
+     "text"                    a terminal, written exactly as shown
+     /regex/                   a terminal matched by a POSIX extended regular
+                               expression (regcomp with REG_EXTENDED, C locale,
+                               so bracket expressions work on bytes); inside
+                               /.../ the sequences \n \t \r \f \v stand for the
+                               control characters and \/ for "/", all other text
+                               is passed to regcomp unchanged
+     a b                       sequence
+     a | b                     alternative
+     ( ... )                   grouping
+     [ ... ]                   optional: zero or one time
+     { ... }                   repetition: zero or more times
+     (* ... *)                 comment; comments nest
+
+   Rule names in UPPER CASE are tokens produced by the lexical analyzer
+   (part 1). Rule names in lower case are syntax rules (part 2). In part 2,
+   quoted terminals stand for the punctuator or keyword token of that text.
+
+   The grammar is written for a recursive descent parser with one token of
+   lookahead. The few places that need more, or need to know which
+   identifiers name types, are marked "(* decide: ... *)".
+   =========================================================================== *)
+
+
+(* ---------------------------------------------------------------------------
+   Part 1: lexical grammar
+   The lexer skips WHITESPACE and COMMENTs, takes the longest match among all
+   token rules at the current position (maximal munch), and turns an
+   IDENTIFIER spelled like a keyword into that keyword.
+   --------------------------------------------------------------------------- *)
+
+WHITESPACE          = /[ \t\r\n\f\v]+/ ;
+
+COMMENT             = /\/\/[^\n]*/                              (* to end of line *)
+                    | /\/\*([^*]|\*+[^*\/])*\*+\//              (* not nested     *)
+                    ;
+
+(* A line that starts with "#" (after optional blanks). Only the two forms
+   below are allowed: the line markers that cpp writes, and pragmas, which
+   cpp passes through unchanged. The match must reach the end of the line
+   ("#pragmatic" is not a pragma). Any other "#" line is an error: run cpp
+   first. *)
+LINE_MARKER         = /#[ \t]*(line[ \t]+)?[0-9]+([ \t]+"([^"\\\n]|\\.)*"([ \t]+[0-9]+)*)?[ \t]*/ ;
+PRAGMA              = /#[ \t]*pragma([ \t][^\n]*)?/ ;
+
+IDENTIFIER          = /[A-Za-z_][A-Za-z0-9_]*/ ;                (* and not a KEYWORD *)
+
+KEYWORD             = "alignof" | "bool" | "break" | "case" | "char" | "const"
+                    | "continue" | "default" | "do" | "double" | "else" | "enum"
+                    | "extern" | "false" | "float" | "float32" | "float64" | "for"
+                    | "generic" | "goto" | "if" | "import" | "inline" | "int" | "int8"
+                    | "int16" | "int32" | "int64" | "isize" | "long" | "null"
+                    | "restrict" | "return" | "rune" | "short" | "signed"
+                    | "sizeof" | "static" | "static_assert" | "string" | "struct"
+                    | "switch" | "true" | "typedef" | "uint8" | "uint16"
+                    | "uint32" | "uint64" | "union" | "unsigned" | "usize"
+                    | "void" | "volatile" | "while"
+                    ;
+(* Reserved for later versions; rejected as identifiers:
+   "defer", "auto", "register", "asm", "_Generic". *)
+
+INTEGER_CONSTANT    = /(0[xX][0-9A-Fa-f]+|0[bB][01]+|0[0-7]*|[1-9][0-9]*)[uU]?/ ;
+
+FLOATING_CONSTANT   = /([0-9]+\.[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?[fF]?/
+                    | /[0-9]+[eE][+-]?[0-9]+[fF]?/
+                    ;
+
+(* The text between the quotes is UTF-8. Escapes: \n \t \r \f \v \a \b \e
+   \0 \\ \' \" \xHH (one byte), \uHHHH and \UHHHHHHHH (a code point, stored
+   as UTF-8). The lexer checks escapes and UTF-8 after matching. With \0
+   and \xHH a string literal can hold any byte: strings are binary-safe. *)
+CHARACTER_CONSTANT  = /'([^'\\\n]|\\.)+'/ ;                     (* one code point *)
+STRING_LITERAL      = /"([^"\\\n]|\\.)*"/ ;
+
+PUNCTUATOR          = "..." | "<<=" | ">>=" | "->" | "++" | "--" | "<<" | ">>" | "<="
+                    | ">=" | "==" | "!=" | "&&" | "||" | "*=" | "/=" | "%="
+                    | "+=" | "-=" | "&=" | "^=" | "|=" | "[" | "]" | "(" | ")"
+                    | "{" | "}" | "." | "&" | "*" | "+" | "-" | "~" | "!" | "/"
+                    | "%" | "<" | ">" | "^" | "|" | "?" | ":" | ";" | "=" | ","
+                    ;
+
+
+(* ---------------------------------------------------------------------------
+   Part 2: syntax
+   --------------------------------------------------------------------------- *)
+
+(* ---- Translation unit ---------------------------------------------------- *)
+
+translation_unit    = { external_item } ;
+
+external_item       = import_declaration
+                    | PRAGMA
+                    | static_assertion
+                    | generic_declaration
+                    | external_declaration
+                    | ";"
+                    ;
+
+import_declaration  = "import" STRING_LITERAL ";" ;
+
+static_assertion    = "static_assert" "(" constant_expression [ "," STRING_LITERAL ] ")" ";" ;
+
+(* The names are types inside the declaration. It must be a function definition or a
+   struct or union declaration with a body and no declarator (see 8.8). *)
+generic_declaration = "generic" "[" IDENTIFIER { "," IDENTIFIER } "]" external_declaration ;
+
+(* A function definition when the declarator declares a function and a body
+   follows; otherwise a declaration. *)
+external_declaration = [ attributes ] declaration_specifiers
+                       ( ";"
+                       | declarator ( compound_statement | declaration_rest ) )
+                    ;
+
+declaration_rest    = [ "=" initializer ] { "," init_declarator } ";" ;
+
+
+(* ---- Attributes ---------------------------------------------------------- *)
+
+(* [[export]], [[export("name")]], [[entry]], [[pure]], [[may_trap]],
+   [[noalloc]], [[noreturn]], [[align(16)]], [[readonly]] *)
+attributes          = attribute_group { attribute_group } ;
+attribute_group     = "[" "[" [ attribute { "," attribute } ] "]" "]" ;
+attribute           = IDENTIFIER [ "(" [ attribute_argument { "," attribute_argument } ] ")" ] ;
+attribute_argument  = conditional_expression ;
+
+
+(* ---- Declarations -------------------------------------------------------- *)
+
+declaration         = [ attributes ] declaration_specifiers
+                      [ init_declarator { "," init_declarator } ] ";"
+                    ;
+
+init_declarator     = declarator [ "=" initializer ] ;
+
+(* Any order, as in C ("static const int32", "unsigned long"). Which
+   combinations are valid is checked after parsing. *)
+declaration_specifiers = declaration_specifier { declaration_specifier } ;
+
+declaration_specifier = storage_class_specifier
+                    | type_qualifier
+                    | function_specifier
+                    | type_specifier
+                    ;
+
+(* extern "module" declares a host import (HCALL), e.g.
+   extern "libc" int64 write(int32 fd, const char *buf, usize n); *)
+storage_class_specifier = "typedef"
+                    | "extern" [ STRING_LITERAL ]
+                    | "static"
+                    ;
+
+type_qualifier      = "const" | "volatile" | "restrict" ;
+
+function_specifier  = "inline" ;
+
+type_specifier      = basic_type
+                    | "signed" | "unsigned"
+                    | struct_or_union_specifier
+                    | enum_specifier
+                    | typedef_name
+                    ;
+
+basic_type          = "void" | "bool" | "char" | "rune" | "string"
+                    | "int8" | "int16" | "int32" | "int64"
+                    | "uint8" | "uint16" | "uint32" | "uint64"
+                    | "isize" | "usize" | "float32" | "float64"
+                    | "short" | "int" | "long" | "float" | "double"
+                    ;
+
+(* decide: an IDENTIFIER declared by "typedef" in an enclosing scope, and
+   only while no other type_specifier has been seen in the same
+   declaration_specifiers (so that "typedef int32 T; { T T; }" works). The
+   parser keeps its own scope stack of type names for this. *)
+typedef_name        = IDENTIFIER ;
+
+struct_or_union_specifier = ( "struct" | "union" )
+                      ( IDENTIFIER [ struct_body | type_arguments ] | struct_body )
+                    ;
+
+struct_body         = "{" { struct_member } "}" ;
+
+(* "[" followed by a type: the type arguments of a generic struct or function.
+   In an expression, "x[T]" is an index unless T starts a type (a type keyword or a
+   type name), which no index expression can. *)
+type_arguments      = "[" type_name { "," type_name } "]" ;
+
+(* Without a declarator: an anonymous struct or union member. *)
+struct_member       = specifier_qualifier_list
+                      [ struct_declarator { "," struct_declarator } ] ";"
+                    | static_assertion
+                    ;
+
+specifier_qualifier_list = ( type_specifier | type_qualifier )
+                      { type_specifier | type_qualifier }
+                    ;
+
+struct_declarator   = declarator [ ":" constant_expression ]
+                    | ":" constant_expression                   (* padding bit-field *)
+                    ;
+
+enum_specifier      = "enum" ( IDENTIFIER [ enum_body ] | enum_body ) ;
+
+(* A trailing comma is allowed: after ",", a "}" ends the list. *)
+enum_body           = "{" enumerator { "," enumerator } [ "," ] "}" ;
+
+enumerator          = IDENTIFIER [ "=" constant_expression ] ;
+
+
+(* ---- Declarators --------------------------------------------------------- *)
+
+declarator          = { pointer } direct_declarator ;
+
+pointer             = "*" { type_qualifier } ;
+
+direct_declarator   = ( IDENTIFIER | "(" declarator ")" ) { declarator_suffix } ;
+
+declarator_suffix   = "[" [ constant_expression ] "]"
+                    | "(" parameter_list ")"
+                    ;
+
+(* "( void )" alone means no parameters. A "..." after the last parameter makes the
+   function variadic: that parameter collects the extra arguments (see 8.7). *)
+parameter_list      = [ parameter_declaration { "," parameter_declaration } [ "..." ] ] ;
+
+parameter_declaration = [ attributes ] declaration_specifiers [ parameter_declarator ] ;
+
+(* A declarator whose name may be left out. decide: after "(", a nested
+   declarator follows if the next token is "*", "(", "[" or an IDENTIFIER
+   that is not a type name; otherwise (a type keyword, a type name, or ")")
+   the "(" opens a parameter list. *)
+parameter_declarator = { pointer } [ direct_parameter_declarator ] ;
+
+direct_parameter_declarator = ( IDENTIFIER | "(" parameter_declarator ")" ) { declarator_suffix }
+                    | declarator_suffix { declarator_suffix }
+                    ;
+
+type_name           = specifier_qualifier_list [ abstract_declarator ] ;
+
+abstract_declarator = { pointer } [ direct_abstract_declarator ] ;
+
+(* decide: as for parameter_declarator, "(" "*" or "(" "(" or "(" "["
+   starts a nested abstract declarator; anything else a parameter list. *)
+direct_abstract_declarator = ( "(" abstract_declarator ")" | declarator_suffix )
+                      { declarator_suffix }
+                    ;
+
+
+(* ---- Initializers -------------------------------------------------------- *)
+
+initializer         = assignment_expression
+                    | braced_initializer
+                    ;
+
+(* "{}" is allowed and zero-fills. A trailing comma is allowed. *)
+braced_initializer  = "{" [ designated_initializer { "," designated_initializer } [ "," ] ] "}" ;
+
+designated_initializer = [ designation "=" ] initializer ;
+
+designation         = designator { designator } ;
+
+designator          = "[" constant_expression "]"
+                    | "." IDENTIFIER
+                    ;
+
+
+(* ---- Statements ---------------------------------------------------------- *)
+
+compound_statement  = "{" { block_item } "}" ;
+
+(* decide: a declaration starts with "[", static_assert, a storage class,
+   type qualifier, function specifier, type keyword, "struct", "union",
+   "enum", or a type name that is not followed by ":". *)
+block_item          = declaration
+                    | static_assertion
+                    | statement
+                    ;
+
+statement           = labeled_statement
+                    | compound_statement
+                    | expression_statement
+                    | selection_statement
+                    | iteration_statement
+                    | jump_statement
+                    ;
+
+(* decide: IDENTIFIER followed by ":" is a label (two tokens of lookahead). *)
+labeled_statement   = IDENTIFIER ":" statement
+                    | "case" constant_expression ":" statement
+                    | "default" ":" statement
+                    ;
+
+expression_statement = [ expression ] ";" ;
+
+selection_statement = "if" "(" expression ")" statement [ "else" statement ]
+                    | "switch" "(" expression ")" statement
+                    ;
+
+iteration_statement = "while" "(" expression ")" statement
+                    | "do" statement "while" "(" expression ")" ";"
+                    | "for" "(" ( declaration | expression_statement )
+                      [ expression ] ";" [ expression ] ")" statement
+                    ;
+
+jump_statement      = "goto" IDENTIFIER ";"
+                    | "continue" ";"
+                    | "break" ";"
+                    | "return" [ expression ] ";"
+                    ;
+
+
+(* ---- Expressions, lowest precedence first --------------------------------- *)
+
+expression          = assignment_expression { "," assignment_expression } ;
+
+(* The left side must be an lvalue; that is checked after parsing. *)
+assignment_expression = conditional_expression
+                      [ assignment_operator assignment_expression ]
+                    ;
+
+assignment_operator = "=" | "*=" | "/=" | "%=" | "+=" | "-="
+                    | "<<=" | ">>=" | "&=" | "^=" | "|="
+                    ;
+
+conditional_expression = logical_or_expression
+                      [ "?" expression ":" conditional_expression ]
+                    ;
+
+constant_expression = conditional_expression ;
+
+logical_or_expression  = logical_and_expression { "||" logical_and_expression } ;
+logical_and_expression = inclusive_or_expression { "&&" inclusive_or_expression } ;
+inclusive_or_expression = exclusive_or_expression { "|" exclusive_or_expression } ;
+exclusive_or_expression = and_expression { "^" and_expression } ;
+and_expression      = equality_expression { "&" equality_expression } ;
+equality_expression = relational_expression { ( "==" | "!=" ) relational_expression } ;
+relational_expression = shift_expression { ( "<" | ">" | "<=" | ">=" ) shift_expression } ;
+shift_expression    = additive_expression { ( "<<" | ">>" ) additive_expression } ;
+additive_expression = multiplicative_expression { ( "+" | "-" ) multiplicative_expression } ;
+multiplicative_expression = cast_expression { ( "*" | "/" | "%" ) cast_expression } ;
+
+(* decide: "(" followed by a type keyword, "struct", "union", "enum", a type
+   qualifier or a type name starts a cast, or a compound literal if a "{"
+   follows the ")". *)
+cast_expression     = "(" type_name ")" ( cast_expression | compound_literal_rest )
+                    | unary_expression
+                    ;
+
+compound_literal_rest = braced_initializer { postfix_suffix } ;
+
+unary_expression    = postfix_expression
+                    | ( "++" | "--" ) unary_expression
+                    | unary_operator cast_expression
+                    | "sizeof" ( "(" type_name ")" | unary_expression )   (* decide: as for casts *)
+                    | "alignof" "(" type_name ")"
+                    ;
+
+unary_operator      = "&" | "*" | "+" | "-" | "~" | "!" ;
+
+postfix_expression  = primary_expression { postfix_suffix } ;
+
+postfix_suffix      = "[" subscript "]"
+                    | type_arguments
+                    | "(" [ argument_list ] ")"
+                    | "." IDENTIFIER
+                    | "->" IDENTIFIER
+                    | "++"
+                    | "--"
+                    ;
+
+(* "s[i]" indexes; "s[a:b]", "s[a:]", "s[:b]" and "s[:]" slice a string. *)
+subscript           = expression [ ":" [ expression ] ]
+                    | ":" [ expression ]
+                    ;
+
+argument_list       = assignment_expression { "," assignment_expression } ;
+
+(* Adjacent string literals are joined, as in C. *)
+primary_expression  = IDENTIFIER
+                    | constant
+                    | STRING_LITERAL { STRING_LITERAL }
+                    | "(" expression ")"
+                    ;
+
+constant            = INTEGER_CONSTANT
+                    | FLOATING_CONSTANT
+                    | CHARACTER_CONSTANT
+                    | "true" | "false" | "null"
+                    ;

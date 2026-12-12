@@ -1,0 +1,2 @@
+tests/cz/cgerr/err_frame.cz:2:7: error: the frame of 'big_local' needs 36000 bytes; code generation allows 32000 for now (use a static or a global for big arrays)
+exit 1

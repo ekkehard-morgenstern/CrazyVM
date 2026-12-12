@@ -1,0 +1,28 @@
+tests/cz/sema/stmts.cz:72:7: warning: control reaches the end of 'missing_else', which returns 'int32'
+tests/cz/sema/stmts.cz:73:7: warning: control reaches the end of 'missing_default', which returns 'int32'
+tests/cz/sema/stmts.cz:74:7: warning: control reaches the end of 'with_break', which returns 'int32'
+tests/cz/sema/stmts.cz:75:7: warning: control reaches the end of 'empty_body', which returns 'int32'
+struct point  size 8  align 4
+  +0    x : int32
+  +4    y : int32
+enum <anonymous> : int32 { LOW = 0, HIGH = 1 }
+var global : int32
+func scopes : int32 (int32)
+func loops : int32 (int32, int32 *)
+func switches : int32 (int32, uint8, int64, enum <anonymous>)
+func labels : int32 (int32)
+func nothing : void (void)
+func noreturn_call : int32 (void) declared
+func fatal : void (void) declared noreturn
+func uses_fatal : int32 (int32)
+func infinite : int32 (void)
+func loop_with_return : int32 (void)
+func all_paths : int32 (int32)
+func switch_all : int32 (int32)
+func dead_label : int32 (int32)
+func missing_else : int32 (int32)
+func missing_default : int32 (int32)
+func with_break : int32 (int32)
+func empty_body : int32 (void)
+func expressions : void (int32, int32 *, struct point)
+exit 0

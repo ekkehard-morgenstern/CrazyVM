@@ -1,0 +1,11 @@
+// Vector types: the vector functions and static initializers, rejected.
+void bad(int32x4 a, int32x4 b, uint8x16 u, int8x16 c, int64x2 q, float32x4 f, float64x2 d, vec128 w, int16x8 h) {
+    int32 x35 = vsum(1);
+    float32x4 x36 = vtofloat(f);
+    int32x4 x37 = vtoint(a);
+    uint64x2 x38 = { 1, 2 };
+    int32 x39 = vhmin((uint64x2)x38);
+}
+static float32x4 sv = { 1, 2, 3, 4 };
+float32x4 sg = vsqrt(sv);
+int32x4 h2;

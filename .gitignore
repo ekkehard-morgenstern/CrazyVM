@@ -1,0 +1,9 @@
+backup
+arc/
+build/
+build-asan/
+build-san/
+tmp
+.obsidian/
+head
+

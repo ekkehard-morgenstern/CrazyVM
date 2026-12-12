@@ -1,0 +1,67 @@
+tests/cz/lex/err_literals.cz:1:9: error: invalid numeric constant '1ul'
+tests/cz/lex/err_literals.cz:1:15: error: invalid numeric constant '0x'
+tests/cz/lex/err_literals.cz:1:20: error: invalid numeric constant '08'
+tests/cz/lex/err_literals.cz:1:25: error: invalid numeric constant '1.2.3'
+tests/cz/lex/err_literals.cz:1:33: error: invalid numeric constant '1e'
+tests/cz/lex/err_literals.cz:1:38: error: invalid numeric constant '0b2'
+tests/cz/lex/err_literals.cz:1:44: error: integer constant '18446744073709551616' does not fit in 64 bits
+tests/cz/lex/err_literals.cz:2:11: error: floating constant '1e999' is too large for float64
+tests/cz/lex/err_literals.cz:2:19: error: floating constant '3.5e38f' is too large for float32
+tests/cz/lex/err_literals.cz:3:10: error: empty character constant
+tests/cz/lex/err_literals.cz:3:15: error: a character constant holds one character; use a string literal for more
+tests/cz/lex/err_literals.cz:3:23: error: unknown escape sequence '\q'
+tests/cz/lex/err_literals.cz:3:30: error: \x must be followed by 2 hex digits
+tests/cz/lex/err_literals.cz:3:38: error: \u must be followed by 4 hex digits
+tests/cz/lex/err_literals.cz:3:47: error: \uD800 is not a Unicode code point
+tests/cz/lex/err_literals.cz:3:58: error: \U00110000 is not a Unicode code point
+tests/cz/lex/err_literals.cz:4:17: error: unknown escape sequence '\z'
+tests/cz/lex/err_literals.cz:4:29: error: octal escape sequences are not supported; use \xHH
+tests/cz/lex/err_literals.cz:4:42: error: unknown escape sequence '\' followed by U+00E9
+file tests/cz/lex/err_literals.cz
+1:1 keyword int
+1:5 ident x
+1:7 punct =
+1:9 int 1ul = 0
+1:13 punct +
+1:15 int 0x = 0
+1:18 punct +
+1:20 int 08 = 0
+1:23 punct +
+1:25 float 1.2.3 = 0
+1:31 punct +
+1:33 int 1e = 0
+1:36 punct +
+1:38 int 0b2 = 0
+1:42 punct +
+1:44 int 18446744073709551616 = 0
+1:64 punct ;
+2:1 keyword float
+2:7 ident y
+2:9 punct =
+2:11 float 1e999 = 0
+2:17 punct +
+2:19 float 3.5e38f = 0 float32
+2:26 punct ;
+3:1 keyword char
+3:6 ident a
+3:8 punct =
+3:13 punct +
+3:15 char 'ab' = U+0000
+3:20 punct +
+3:22 char '\q' = U+0000
+3:27 punct +
+3:29 char '\x4' = U+0000
+3:35 punct +
+3:37 char '\u12' = U+0000
+3:44 punct +
+3:46 char '\uD800' = U+0000
+3:55 punct +
+3:57 char '\U00110000' = U+0000
+3:69 punct ;
+4:1 keyword string
+4:8 ident s
+4:10 punct =
+4:12 string "bad  escape octal" (17 bytes)
+4:45 punct ;
+5:1 eof
+exit 1

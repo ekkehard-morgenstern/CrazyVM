@@ -1,0 +1,12 @@
+string t = "unterminated
+rune r = 'x
+int @ $ ` \ π = 5;
+defer; auto; register; asm; _Generic;
+x # y
+#define N 1
+#include "x.h"
+#pragmatic
+#
+# 12 "a" b
+ok_after_errors = 1;
+/* unterminated comment

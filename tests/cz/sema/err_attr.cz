@@ -1,0 +1,20 @@
+// Attribute and pragma errors, one per line
+#pragma cvm unknown 1
+[[export]] int32 var_export;
+[[entry]] [[pure]] int32 var_pure;
+[[readonly]] void fn_readonly(void);
+[[align(3)]] int32 bad_align;
+[[align]] int32 no_align;
+[[align(0)]] int32 zero_align;
+[[align(8192)]] int32 big_align;
+[[pure(1)]] void pure_args(void);
+[[export(1)]] void export_arg(void);
+[[export("a", "b")]] void export_two(void);
+[[export("")]] void export_empty(void);
+[[pure]] extern "env" void host(void);
+[[export]] extern "env" void exported_host(void);
+[[entry]] void first_entry(void) { }
+[[entry]] void second_entry(void) { }
+[[readonly]] int32 readonly_noinit;
+int32 first_decl(void);
+[[nonexistent]] void unknown_attr(void);

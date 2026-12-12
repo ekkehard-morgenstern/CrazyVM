@@ -1,0 +1,9 @@
+tests/cz/sema/cpp.cz:9:57: warning: conversion from 'uint64' to 'int32' may lose information
+struct record  size 24  align 8
+  +0    id : uint32
+  +8    name : string
+var limit : const uint32 = 100 static
+func bigger : uint32 (uint32, uint32) static inline
+var table : uint32[100]
+func use : int32 (struct record *)
+exit 0

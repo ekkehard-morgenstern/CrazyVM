@@ -1,0 +1,4 @@
+tests/cz/lex/utf8_trunc_err.cz:1:5: error: invalid UTF-8 (byte 0xE2)
+file tests/cz/lex/utf8_trunc_err.cz
+1:5 eof
+exit 1

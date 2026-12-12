@@ -1,0 +1,24 @@
+// Statement errors, one per line
+struct point { int32 x, y; };
+void statements(int32 a, float64 d, string s, struct point pt, int32 *p) {
+    break;
+    continue;
+    case 1: a = 1;
+    default: a = 2;
+    goto nowhere;
+    again: a = 1;
+    again: a = 2;
+    if (pt) a = 1;
+    while (s) a = 1;
+    for (; d; ) { }
+    do { } while (pt);
+    switch (d) { case 1: break; }
+    switch (a) { case 1: break; case 1: break; case 2 - 1: break; }
+    switch (a) { default: break; default: break; }
+    switch (a) { case a: break; case 1.5: break; }
+    switch (s) { }
+    while (1) { switch (a) { case 1: continue; } }
+    switch (a) { case 1: { break; } }
+    static_assert(a == 1);
+    int32 a;
+}

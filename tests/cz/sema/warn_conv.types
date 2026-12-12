@@ -1,0 +1,44 @@
+tests/cz/sema/warn_conv.cz:3:9: warning: conversion from 'int32' to 'int8' may lose information
+tests/cz/sema/warn_conv.cz:4:9: warning: conversion from 'uint32' to 'uint8' may lose information
+tests/cz/sema/warn_conv.cz:5:9: warning: conversion from 'int64' to 'int16' may lose information
+tests/cz/sema/warn_conv.cz:6:9: warning: conversion from 'uint64' to 'int32' may lose information
+tests/cz/sema/warn_conv.cz:7:9: warning: conversion from 'int64' to 'uint32' may lose information
+tests/cz/sema/warn_conv.cz:10:10: warning: conversion from 'rune' to 'char' may lose information
+tests/cz/sema/warn_conv.cz:12:9: warning: conversion from 'float64' to 'float32' may lose precision
+tests/cz/sema/warn_conv.cz:14:9: warning: conversion from 'float32' to 'int32' discards the fraction
+tests/cz/sema/warn_conv.cz:15:9: warning: conversion from 'float64' to 'int64' discards the fraction
+tests/cz/sema/warn_conv.cz:20:9: warning: constant 200 does not fit in 'int8'
+tests/cz/sema/warn_conv.cz:21:9: warning: constant -200 does not fit in 'int8'
+tests/cz/sema/warn_conv.cz:22:9: warning: negative constant -1 converted to 'uint8' changes its sign
+tests/cz/sema/warn_conv.cz:23:9: warning: constant 256 does not fit in 'uint8'
+tests/cz/sema/warn_conv.cz:24:9: warning: negative constant -1 converted to 'uint32' changes its sign
+tests/cz/sema/warn_conv.cz:25:9: warning: constant 40000 does not fit in 'int16'
+tests/cz/sema/warn_conv.cz:26:9: warning: constant 4294967295 does not fit in 'int32'
+tests/cz/sema/warn_conv.cz:27:9: warning: constant 2147483648 does not fit in 'int32'
+tests/cz/sema/warn_conv.cz:28:9: warning: constant 18446744073709551615 does not fit in 'int64'
+tests/cz/sema/warn_conv.cz:30:9: warning: conversion from 'float64' to 'float32' may lose precision
+tests/cz/sema/warn_conv.cz:32:9: warning: conversion from 'float64' to 'int32' discards the fraction
+tests/cz/sema/warn_conv.cz:33:9: warning: conversion from 'float64' to 'int32' discards the fraction
+tests/cz/sema/warn_conv.cz:36:10: warning: constant 8364 does not fit in 'char'
+tests/cz/sema/warn_conv.cz:41:11: warning: conversion from 'int32' to 'int8' may lose information
+tests/cz/sema/warn_conv.cz:42:11: warning: conversion from 'int32' to 'uint8' may lose information
+tests/cz/sema/warn_conv.cz:46:28: warning: conversion from 'int32' to 'int8' may lose information
+tests/cz/sema/warn_conv.cz:47:37: warning: conversion from 'int32' to 'int8' may lose information
+tests/cz/sema/warn_conv.cz:47:40: warning: conversion from 'int64' to 'uint8' may lose information
+tests/cz/sema/warn_conv.cz:47:52: warning: constant 300 does not fit in 'uint8'
+tests/cz/sema/warn_conv.cz:48:29: warning: shift count 40 is out of range for 'int32' (it is masked to 32 bits)
+tests/cz/sema/warn_conv.cz:48:38: warning: shift count -1 is out of range for 'int32' (it is masked to 32 bits)
+tests/cz/sema/warn_conv.cz:48:73: warning: shift count 32 is out of range for 'uint32' (it is masked to 32 bits)
+tests/cz/sema/warn_conv.cz:49:26: warning: the slice start 3 is after its end 1 (it traps at run time)
+tests/cz/sema/warn_conv.cz:50:48: warning: index 4 is outside 'int32[4]'
+tests/cz/sema/warn_conv.cz:50:56: warning: index -1 is outside 'int32[4]'
+tests/cz/sema/warn_conv.cz:51:36: warning: string literal contains a NUL byte: a C-style function will stop there
+func warnings : void (int8, uint8, int16, int32, uint32, int64, uint64, float32, float64, rune, char, bool)
+func args : void (int8, uint8) declared
+func ret : int8 (int32)
+func calls : void (int32, int64)
+func shifts : void (int32)
+func slices : void (string)
+func indexes : void (void)
+func literals : void (const char *)
+exit 0

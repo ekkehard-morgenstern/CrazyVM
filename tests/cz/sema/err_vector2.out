@@ -1,0 +1,18 @@
+tests/cz/sema/err_vector2.cz:3:17: error: '!' needs a number or a pointer, not 'int32x4'
+tests/cz/sema/err_vector2.cz:4:6: error: '++' needs a number or a pointer, not 'int32x4'
+tests/cz/sema/err_vector2.cz:5:9: error: a condition needs a number or a pointer, not 'int32x4'
+tests/cz/sema/err_vector2.cz:6:17: error: cannot cast the vector 'int32x4' to 'int32' (use v[i] for a lane)
+tests/cz/sema/err_vector2.cz:7:17: error: incompatible types: cannot convert 'int64x2' to 'int64' when initializing
+tests/cz/sema/err_vector2.cz:8:19: error: cannot cast 'void (*)(int32x4, int32x4, uint8x16, int8x16, int64x2, float32x4, float64x2, vec128, int16x8)' to 'int32x4'
+tests/cz/sema/err_vector2.cz:9:19: error: cannot cast 'string' to 'int32x4'
+tests/cz/sema/err_vector2.cz:10:33: error: too many initializers for 'int32x4'
+tests/cz/sema/err_vector2.cz:11:19: error: a condition needs a number or a pointer, not 'int32x4'
+tests/cz/sema/err_vector2.cz:12:26: error: 'vsqrt' needs a float vector, not 'int32x4'
+tests/cz/sema/err_vector2.cz:13:23: error: too few arguments to 'vmin': expected 2, got 1
+tests/cz/sema/err_vector2.cz:14:27: error: argument 2 of 'vmin' must be 'int32x4', not 'float32x4'
+tests/cz/sema/err_vector2.cz:15:23: error: 'vmin' is not available for 64-bit integer lanes
+tests/cz/sema/err_vector2.cz:16:24: error: 'vabs' needs a float or signed integer vector, not 'uint8x16'
+tests/cz/sema/err_vector2.cz:17:21: error: 'vsum' needs a vector with lanes, not vec128
+tests/cz/sema/err_vector2.cz:18:33: error: 'vselect' needs two vectors of the same type, not 'int32x4' and 'float32x4'
+tests/cz/sema/err_vector2.cz:19:22: error: 'vhmax' is not available for unsigned lanes
+exit 1

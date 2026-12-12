@@ -1,0 +1,70 @@
+/*
+    CrazyVM - A VM that doesn't want to be a VM
+    Copyright (C) 2026  Ekkehard Morgenstern
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+    CONTACT INFO:
+        E-Mail: ekkehard@ekkehardmorgenstern.de
+        Mail: Ekkehard Morgenstern, Mozartstr. 1, D-76744 Woerth am Rhein,
+              Germany, Europe
+*/
+
+// Sorting and searching arrays of any element type. cmp returns <0, 0 or >0.
+import "mem.cz";
+
+typedef int32 (*cmp_fn)(const void *, const void *);
+
+static void sift_down(char *base, usize size, usize start, usize end, cmp_fn cmp) {
+    usize root = start;
+    for (;;) {
+        usize child = 2 * root + 1;
+        if (child >= end) return;
+        if (child + 1 < end && cmp(base + child * size, base + (child + 1) * size) < 0) child++;
+        if (cmp(base + root * size, base + child * size) >= 0) return;
+        mem_swap(base + root * size, base + child * size, size);
+        root = child;
+    }
+}
+
+// Heapsort: O(n log n), no recursion, no extra memory. Not stable.
+void sort(void *base, usize n, usize size, cmp_fn cmp) {
+    char *p = (char *)base;
+    if (n < 2) return;
+    for (usize i = n / 2; i > 0; i--) sift_down(p, size, i - 1, n, cmp);
+    for (usize end = n - 1; end > 0; end--) {
+        mem_swap(p, p + end * size, size);
+        sift_down(p, size, 0, end, cmp);
+    }
+}
+
+// The index of an element equal to key in a sorted array, or -1.
+isize search(const void *key, const void *base, usize n, usize size, cmp_fn cmp) {
+    usize lo = 0, hi = n;
+    while (lo < hi) {
+        usize mid = lo + (hi - lo) / 2;
+        int32 c = cmp(key, (const char *)base + mid * size);
+        if (c == 0) return (isize)mid;
+        if (c < 0) hi = mid; else lo = mid + 1;
+    }
+    return -1;
+}
+
+static int32 cmp_i64(const void *a, const void *b) {
+    int64 x = *(const int64 *)a, y = *(const int64 *)b;
+    return x < y ? -1 : x > y ? 1 : 0;
+}
+
+void sort_i64(int64 *a, usize n) { sort(a, n, sizeof *a, cmp_i64); }
+isize search_i64(int64 key, const int64 *a, usize n) { return search(&key, a, n, sizeof *a, cmp_i64); }

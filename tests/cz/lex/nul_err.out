@@ -1,0 +1,4 @@
+tests/cz/lex/nul_err.cz:2:6: error: NUL character in source
+file tests/cz/lex/nul_err.cz
+2:6 eof
+exit 1

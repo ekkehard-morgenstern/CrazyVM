@@ -1,0 +1,521 @@
+// Vector types (milestone 10): operators, lanes, calls, memory. C-compatible: the host compiler (GCC vector
+// extensions) computes the expected results. Intrinsics and what C cannot express are in czvec2.cz.
+
+struct Pair { int32x4 a; float32x4 b; };
+struct Mixed { int32 n; int32x4 v; float64 d; };
+
+int32x4 g_i = { 1, 2, 3, 4 };
+float32x4 g_f = { 0.5, 1.5, 2.5, 3.5 };
+float64x2 g_d = { 10, 20 };
+int16x8 g_arr[3] = { { 1, 2, 3, 4, 5, 6, 7, 8 }, { 10, 20, 30, 40, 50, 60, 70, 80 } };
+struct Pair g_p = { { 5, 6, 7, 8 }, { 1, 2, 3, 4 } };
+
+// every lane folded into one number (a variable lane index: bounds-checked)
+static int64 c_i8(int8x16 v) { int64 s = 0; for (int32 i = 0; i < 16; i++) s = s * 31 + (int64)v[i]; return s; }
+static int64 c_i16(int16x8 v) { int64 s = 0; for (int32 i = 0; i < 8; i++) s = s * 31 + (int64)v[i]; return s; }
+static int64 c_i32(int32x4 v) { int64 s = 0; for (int32 i = 0; i < 4; i++) s = s * 31 + (int64)v[i]; return s; }
+static int64 c_i64(int64x2 v) { int64 s = 0; for (int32 i = 0; i < 2; i++) s = s * 31 + (int64)v[i]; return s; }
+static int64 c_u8(uint8x16 v) { int64 s = 0; for (int32 i = 0; i < 16; i++) s = s * 31 + (int64)v[i]; return s; }
+static int64 c_u16(uint16x8 v) { int64 s = 0; for (int32 i = 0; i < 8; i++) s = s * 31 + (int64)v[i]; return s; }
+static int64 c_u32(uint32x4 v) { int64 s = 0; for (int32 i = 0; i < 4; i++) s = s * 31 + (int64)v[i]; return s; }
+static int64 c_u64(uint64x2 v) { int64 s = 0; for (int32 i = 0; i < 2; i++) s = s * 31 + (int64)v[i]; return s; }
+static int64 c_f32(float32x4 v) { int64 s = 0; for (int32 i = 0; i < 4; i++) s = s * 31 + (int64)(v[i] * 64); return s; }
+static int64 c_f64(float64x2 v) { int64 s = 0; for (int32 i = 0; i < 2; i++) s = s * 31 + (int64)(v[i] * 64); return s; }
+
+[[export]] int64 ops_i8(int32 a, int32 b) {
+    int8x16 x = { (int8)(a + 0*3), (int8)(a + 1*3), (int8)(a + 2*3), (int8)(a + 3*3), (int8)(a + 4*3), (int8)(a + 5*3), (int8)(a + 6*3), (int8)(a + 7*3), (int8)(a + 8*3), (int8)(a + 9*3), (int8)(a + 10*3), (int8)(a + 11*3), (int8)(a + 12*3), (int8)(a + 13*3), (int8)(a + 14*3), (int8)(a + 15*3) };
+    int8x16 y = { (int8)(b - 0*5), (int8)(b - 1*5), (int8)(b - 2*5), (int8)(b - 3*5), (int8)(b - 4*5), (int8)(b - 5*5), (int8)(b - 6*5), (int8)(b - 7*5), (int8)(b - 8*5), (int8)(b - 9*5), (int8)(b - 10*5), (int8)(b - 11*5), (int8)(b - 12*5), (int8)(b - 13*5), (int8)(b - 14*5), (int8)(b - 15*5) };
+    int64 s = c_i8(x + y) * 3 + c_i8(x - y) + c_i8(x & y) * 5 + c_i8(x | y) + c_i8(x ^ y) * 7;
+    s += c_i8(-x) + c_i8(~y) * 11 + c_i8(x + 7) + c_i8(100 - y) * 13;
+    s += c_i8(x == y) * 2 + c_i8(x != y) + c_i8(x < y) * 3 + c_i8(x <= y) * 5 + c_i8(x > y) * 7 + c_i8(x >= y) * 11;
+    s += c_i8(x == x) + c_i8(x < 5) * 3 + c_i8(3 > y);
+    return s;
+}
+
+[[export]] int64 ops_i16(int32 a, int32 b) {
+    int16x8 x = { (int16)(a + 0*3), (int16)(a + 1*3), (int16)(a + 2*3), (int16)(a + 3*3), (int16)(a + 4*3), (int16)(a + 5*3), (int16)(a + 6*3), (int16)(a + 7*3) };
+    int16x8 y = { (int16)(b - 0*5), (int16)(b - 1*5), (int16)(b - 2*5), (int16)(b - 3*5), (int16)(b - 4*5), (int16)(b - 5*5), (int16)(b - 6*5), (int16)(b - 7*5) };
+    int64 s = c_i16(x + y) * 3 + c_i16(x - y) + c_i16(x & y) * 5 + c_i16(x | y) + c_i16(x ^ y) * 7;
+    s += c_i16(-x) + c_i16(~y) * 11 + c_i16(x + 7) + c_i16(100 - y) * 13;
+    s += c_i16(x * y) * 17 + c_i16(x * 3);
+    s += c_i16(x << 3) + c_i16(y >> 2) * 19 + c_i16(x >> 1);
+    s += c_i16(x == y) * 2 + c_i16(x != y) + c_i16(x < y) * 3 + c_i16(x <= y) * 5 + c_i16(x > y) * 7 + c_i16(x >= y) * 11;
+    s += c_i16(x == x) + c_i16(x < 5) * 3 + c_i16(3 > y);
+    return s;
+}
+
+[[export]] int64 ops_i32(int32 a, int32 b) {
+    int32x4 x = { (int32)(a + 0*3), (int32)(a + 1*3), (int32)(a + 2*3), (int32)(a + 3*3) };
+    int32x4 y = { (int32)(b - 0*5), (int32)(b - 1*5), (int32)(b - 2*5), (int32)(b - 3*5) };
+    int64 s = c_i32(x + y) * 3 + c_i32(x - y) + c_i32(x & y) * 5 + c_i32(x | y) + c_i32(x ^ y) * 7;
+    s += c_i32(-x) + c_i32(~y) * 11 + c_i32(x + 7) + c_i32(100 - y) * 13;
+    s += c_i32(x * y) * 17 + c_i32(x * 3);
+    s += c_i32(x << 3) + c_i32(y >> 2) * 19 + c_i32(x >> 1);
+    s += c_i32(x == y) * 2 + c_i32(x != y) + c_i32(x < y) * 3 + c_i32(x <= y) * 5 + c_i32(x > y) * 7 + c_i32(x >= y) * 11;
+    s += c_i32(x == x) + c_i32(x < 5) * 3 + c_i32(3 > y);
+    return s;
+}
+
+[[export]] int64 ops_i64(int32 a, int32 b) {
+    int64x2 x = { (int64)(a + 0*3), (int64)(a + 1*3) };
+    int64x2 y = { (int64)(b - 0*5), (int64)(b - 1*5) };
+    int64 s = c_i64(x + y) * 3 + c_i64(x - y) + c_i64(x & y) * 5 + c_i64(x | y) + c_i64(x ^ y) * 7;
+    s += c_i64(-x) + c_i64(~y) * 11 + c_i64(x + 7) + c_i64(100 - y) * 13;
+    s += c_i64(x << 3) + c_i64(y >> 2) * 19 + c_i64(x >> 1);
+    s += c_i64(x == y) * 2 + c_i64(x != y) + c_i64(x < y) * 3 + c_i64(x <= y) * 5 + c_i64(x > y) * 7 + c_i64(x >= y) * 11;
+    s += c_i64(x == x) + c_i64(x < 5) * 3 + c_i64(3 > y);
+    return s;
+}
+
+[[export]] int64 ops_u8(int32 a, int32 b) {
+    uint8x16 x = { (uint8)(a + 0*3), (uint8)(a + 1*3), (uint8)(a + 2*3), (uint8)(a + 3*3), (uint8)(a + 4*3), (uint8)(a + 5*3), (uint8)(a + 6*3), (uint8)(a + 7*3), (uint8)(a + 8*3), (uint8)(a + 9*3), (uint8)(a + 10*3), (uint8)(a + 11*3), (uint8)(a + 12*3), (uint8)(a + 13*3), (uint8)(a + 14*3), (uint8)(a + 15*3) };
+    uint8x16 y = { (uint8)(b - 0*5), (uint8)(b - 1*5), (uint8)(b - 2*5), (uint8)(b - 3*5), (uint8)(b - 4*5), (uint8)(b - 5*5), (uint8)(b - 6*5), (uint8)(b - 7*5), (uint8)(b - 8*5), (uint8)(b - 9*5), (uint8)(b - 10*5), (uint8)(b - 11*5), (uint8)(b - 12*5), (uint8)(b - 13*5), (uint8)(b - 14*5), (uint8)(b - 15*5) };
+    int64 s = c_u8(x + y) * 3 + c_u8(x - y) + c_u8(x & y) * 5 + c_u8(x | y) + c_u8(x ^ y) * 7;
+    s += c_u8(-x) + c_u8(~y) * 11 + c_u8(x + 7) + c_u8(100 - y) * 13;
+    s += c_u8((uint8x16)(x == y)) * 2 + c_u8((uint8x16)(x != y)) + c_u8((uint8x16)(x < y)) * 3 + c_u8((uint8x16)(x <= y)) * 5 + c_u8((uint8x16)(x > y)) * 7 + c_u8((uint8x16)(x >= y)) * 11;
+    s += c_u8((uint8x16)(x == x)) + c_u8((uint8x16)(x < 5)) * 3 + c_u8((uint8x16)(3 > y));
+    return s;
+}
+
+[[export]] int64 ops_u16(int32 a, int32 b) {
+    uint16x8 x = { (uint16)(a + 0*3), (uint16)(a + 1*3), (uint16)(a + 2*3), (uint16)(a + 3*3), (uint16)(a + 4*3), (uint16)(a + 5*3), (uint16)(a + 6*3), (uint16)(a + 7*3) };
+    uint16x8 y = { (uint16)(b - 0*5), (uint16)(b - 1*5), (uint16)(b - 2*5), (uint16)(b - 3*5), (uint16)(b - 4*5), (uint16)(b - 5*5), (uint16)(b - 6*5), (uint16)(b - 7*5) };
+    int64 s = c_u16(x + y) * 3 + c_u16(x - y) + c_u16(x & y) * 5 + c_u16(x | y) + c_u16(x ^ y) * 7;
+    s += c_u16(-x) + c_u16(~y) * 11 + c_u16(x + 7) + c_u16(100 - y) * 13;
+    s += c_u16(x * y) * 17 + c_u16(x * 3);
+    s += c_u16(x << 3) + c_u16(y >> 2) * 19 + c_u16(x >> 1);
+    s += c_u16((uint16x8)(x == y)) * 2 + c_u16((uint16x8)(x != y)) + c_u16((uint16x8)(x < y)) * 3 + c_u16((uint16x8)(x <= y)) * 5 + c_u16((uint16x8)(x > y)) * 7 + c_u16((uint16x8)(x >= y)) * 11;
+    s += c_u16((uint16x8)(x == x)) + c_u16((uint16x8)(x < 5)) * 3 + c_u16((uint16x8)(3 > y));
+    return s;
+}
+
+[[export]] int64 ops_u32(int32 a, int32 b) {
+    uint32x4 x = { (uint32)(a + 0*3), (uint32)(a + 1*3), (uint32)(a + 2*3), (uint32)(a + 3*3) };
+    uint32x4 y = { (uint32)(b - 0*5), (uint32)(b - 1*5), (uint32)(b - 2*5), (uint32)(b - 3*5) };
+    int64 s = c_u32(x + y) * 3 + c_u32(x - y) + c_u32(x & y) * 5 + c_u32(x | y) + c_u32(x ^ y) * 7;
+    s += c_u32(-x) + c_u32(~y) * 11 + c_u32(x + 7) + c_u32(100 - y) * 13;
+    s += c_u32(x * y) * 17 + c_u32(x * 3);
+    s += c_u32(x << 3) + c_u32(y >> 2) * 19 + c_u32(x >> 1);
+    s += c_u32((uint32x4)(x == y)) * 2 + c_u32((uint32x4)(x != y)) + c_u32((uint32x4)(x < y)) * 3 + c_u32((uint32x4)(x <= y)) * 5 + c_u32((uint32x4)(x > y)) * 7 + c_u32((uint32x4)(x >= y)) * 11;
+    s += c_u32((uint32x4)(x == x)) + c_u32((uint32x4)(x < 5)) * 3 + c_u32((uint32x4)(3 > y));
+    return s;
+}
+
+[[export]] int64 ops_u64(int32 a, int32 b) {
+    uint64x2 x = { (uint64)(a + 0*3), (uint64)(a + 1*3) };
+    uint64x2 y = { (uint64)(b - 0*5), (uint64)(b - 1*5) };
+    int64 s = c_u64(x + y) * 3 + c_u64(x - y) + c_u64(x & y) * 5 + c_u64(x | y) + c_u64(x ^ y) * 7;
+    s += c_u64(-x) + c_u64(~y) * 11 + c_u64(x + 7) + c_u64(100 - y) * 13;
+    s += c_u64(x << 3) + c_u64(y >> 2) * 19 + c_u64(x >> 1);
+    s += c_u64((uint64x2)(x == y)) * 2 + c_u64((uint64x2)(x != y)) + c_u64((uint64x2)(x < y)) * 3 + c_u64((uint64x2)(x <= y)) * 5 + c_u64((uint64x2)(x > y)) * 7 + c_u64((uint64x2)(x >= y)) * 11;
+    s += c_u64((uint64x2)(x == x)) + c_u64((uint64x2)(x < 5)) * 3 + c_u64((uint64x2)(3 > y));
+    return s;
+}
+
+[[export]] int64 asg_i8(int32 a, int32 b) {
+    int8x16 x = { (int8)(a + 0*3), (int8)(a + 1*3), (int8)(a + 2*3), (int8)(a + 3*3), (int8)(a + 4*3), (int8)(a + 5*3), (int8)(a + 6*3), (int8)(a + 7*3), (int8)(a + 8*3), (int8)(a + 9*3), (int8)(a + 10*3), (int8)(a + 11*3), (int8)(a + 12*3), (int8)(a + 13*3), (int8)(a + 14*3), (int8)(a + 15*3) };
+    int8x16 y = { (int8)(b - 0*5), (int8)(b - 1*5), (int8)(b - 2*5), (int8)(b - 3*5), (int8)(b - 4*5), (int8)(b - 5*5), (int8)(b - 6*5), (int8)(b - 7*5), (int8)(b - 8*5), (int8)(b - 9*5), (int8)(b - 10*5), (int8)(b - 11*5), (int8)(b - 12*5), (int8)(b - 13*5), (int8)(b - 14*5), (int8)(b - 15*5) };
+    int8x16 z = x;
+    z += y; z -= 3; z ^= x; z |= y; z &= (int8x16){ } + 127;
+    z[1] += 5;
+    z[15] = (int8)a;
+    int32 j = (a & 7) % 16;
+    z[j] ^= (int8)b;
+    int8x16 arr[2] = { x, y };
+    arr[1] += x;
+    arr[0][j] -= 1;
+    return c_i8(z) + c_i8(arr[0]) * 3 + c_i8(arr[1]) * 5;
+}
+
+[[export]] int64 asg_i16(int32 a, int32 b) {
+    int16x8 x = { (int16)(a + 0*3), (int16)(a + 1*3), (int16)(a + 2*3), (int16)(a + 3*3), (int16)(a + 4*3), (int16)(a + 5*3), (int16)(a + 6*3), (int16)(a + 7*3) };
+    int16x8 y = { (int16)(b - 0*5), (int16)(b - 1*5), (int16)(b - 2*5), (int16)(b - 3*5), (int16)(b - 4*5), (int16)(b - 5*5), (int16)(b - 6*5), (int16)(b - 7*5) };
+    int16x8 z = x;
+    z += y; z -= 3; z ^= x; z |= y; z &= (int16x8){ } + 127;
+    z *= y; z *= 2;
+    z <<= 2; z >>= 1;
+    z[1] += 5;
+    z[7] = (int16)a;
+    int32 j = (a & 7) % 8;
+    z[j] ^= (int16)b;
+    int16x8 arr[2] = { x, y };
+    arr[1] += x;
+    arr[0][j] -= 1;
+    return c_i16(z) + c_i16(arr[0]) * 3 + c_i16(arr[1]) * 5;
+}
+
+[[export]] int64 asg_i32(int32 a, int32 b) {
+    int32x4 x = { (int32)(a + 0*3), (int32)(a + 1*3), (int32)(a + 2*3), (int32)(a + 3*3) };
+    int32x4 y = { (int32)(b - 0*5), (int32)(b - 1*5), (int32)(b - 2*5), (int32)(b - 3*5) };
+    int32x4 z = x;
+    z += y; z -= 3; z ^= x; z |= y; z &= (int32x4){ } + 127;
+    z *= y; z *= 2;
+    z <<= 2; z >>= 1;
+    z[1] += 5;
+    z[3] = (int32)a;
+    int32 j = (a & 7) % 4;
+    z[j] ^= (int32)b;
+    int32x4 arr[2] = { x, y };
+    arr[1] += x;
+    arr[0][j] -= 1;
+    return c_i32(z) + c_i32(arr[0]) * 3 + c_i32(arr[1]) * 5;
+}
+
+[[export]] int64 asg_i64(int32 a, int32 b) {
+    int64x2 x = { (int64)(a + 0*3), (int64)(a + 1*3) };
+    int64x2 y = { (int64)(b - 0*5), (int64)(b - 1*5) };
+    int64x2 z = x;
+    z += y; z -= 3; z ^= x; z |= y; z &= (int64x2){ } + 127;
+    z <<= 2; z >>= 1;
+    z[1] += 5;
+    z[1] = (int64)a;
+    int32 j = (a & 7) % 2;
+    z[j] ^= (int64)b;
+    int64x2 arr[2] = { x, y };
+    arr[1] += x;
+    arr[0][j] -= 1;
+    return c_i64(z) + c_i64(arr[0]) * 3 + c_i64(arr[1]) * 5;
+}
+
+[[export]] int64 asg_u8(int32 a, int32 b) {
+    uint8x16 x = { (uint8)(a + 0*3), (uint8)(a + 1*3), (uint8)(a + 2*3), (uint8)(a + 3*3), (uint8)(a + 4*3), (uint8)(a + 5*3), (uint8)(a + 6*3), (uint8)(a + 7*3), (uint8)(a + 8*3), (uint8)(a + 9*3), (uint8)(a + 10*3), (uint8)(a + 11*3), (uint8)(a + 12*3), (uint8)(a + 13*3), (uint8)(a + 14*3), (uint8)(a + 15*3) };
+    uint8x16 y = { (uint8)(b - 0*5), (uint8)(b - 1*5), (uint8)(b - 2*5), (uint8)(b - 3*5), (uint8)(b - 4*5), (uint8)(b - 5*5), (uint8)(b - 6*5), (uint8)(b - 7*5), (uint8)(b - 8*5), (uint8)(b - 9*5), (uint8)(b - 10*5), (uint8)(b - 11*5), (uint8)(b - 12*5), (uint8)(b - 13*5), (uint8)(b - 14*5), (uint8)(b - 15*5) };
+    uint8x16 z = x;
+    z += y; z -= 3; z ^= x; z |= y; z &= (uint8x16){ } + 127;
+    z[1] += 5;
+    z[15] = (uint8)a;
+    int32 j = (a & 7) % 16;
+    z[j] ^= (uint8)b;
+    uint8x16 arr[2] = { x, y };
+    arr[1] += x;
+    arr[0][j] -= 1;
+    return c_u8(z) + c_u8(arr[0]) * 3 + c_u8(arr[1]) * 5;
+}
+
+[[export]] int64 asg_u16(int32 a, int32 b) {
+    uint16x8 x = { (uint16)(a + 0*3), (uint16)(a + 1*3), (uint16)(a + 2*3), (uint16)(a + 3*3), (uint16)(a + 4*3), (uint16)(a + 5*3), (uint16)(a + 6*3), (uint16)(a + 7*3) };
+    uint16x8 y = { (uint16)(b - 0*5), (uint16)(b - 1*5), (uint16)(b - 2*5), (uint16)(b - 3*5), (uint16)(b - 4*5), (uint16)(b - 5*5), (uint16)(b - 6*5), (uint16)(b - 7*5) };
+    uint16x8 z = x;
+    z += y; z -= 3; z ^= x; z |= y; z &= (uint16x8){ } + 127;
+    z *= y; z *= 2;
+    z <<= 2; z >>= 1;
+    z[1] += 5;
+    z[7] = (uint16)a;
+    int32 j = (a & 7) % 8;
+    z[j] ^= (uint16)b;
+    uint16x8 arr[2] = { x, y };
+    arr[1] += x;
+    arr[0][j] -= 1;
+    return c_u16(z) + c_u16(arr[0]) * 3 + c_u16(arr[1]) * 5;
+}
+
+[[export]] int64 asg_u32(int32 a, int32 b) {
+    uint32x4 x = { (uint32)(a + 0*3), (uint32)(a + 1*3), (uint32)(a + 2*3), (uint32)(a + 3*3) };
+    uint32x4 y = { (uint32)(b - 0*5), (uint32)(b - 1*5), (uint32)(b - 2*5), (uint32)(b - 3*5) };
+    uint32x4 z = x;
+    z += y; z -= 3; z ^= x; z |= y; z &= (uint32x4){ } + 127;
+    z *= y; z *= 2;
+    z <<= 2; z >>= 1;
+    z[1] += 5;
+    z[3] = (uint32)a;
+    int32 j = (a & 7) % 4;
+    z[j] ^= (uint32)b;
+    uint32x4 arr[2] = { x, y };
+    arr[1] += x;
+    arr[0][j] -= 1;
+    return c_u32(z) + c_u32(arr[0]) * 3 + c_u32(arr[1]) * 5;
+}
+
+[[export]] int64 asg_u64(int32 a, int32 b) {
+    uint64x2 x = { (uint64)(a + 0*3), (uint64)(a + 1*3) };
+    uint64x2 y = { (uint64)(b - 0*5), (uint64)(b - 1*5) };
+    uint64x2 z = x;
+    z += y; z -= 3; z ^= x; z |= y; z &= (uint64x2){ } + 127;
+    z <<= 2; z >>= 1;
+    z[1] += 5;
+    z[1] = (uint64)a;
+    int32 j = (a & 7) % 2;
+    z[j] ^= (uint64)b;
+    uint64x2 arr[2] = { x, y };
+    arr[1] += x;
+    arr[0][j] -= 1;
+    return c_u64(z) + c_u64(arr[0]) * 3 + c_u64(arr[1]) * 5;
+}
+
+[[export]] int64 ops_f32(int32 a, int32 b) {
+    float32x4 x = { (float32)a, (float32)(a * 2), (float32)(a - 3), 0.5 };
+    float32x4 y = { (float32)b, 4, (float32)(b + 1) * 0.25f, 8 };
+    int64 s = c_f32(x + y) + c_f32(x - y) * 3 + c_f32(x * y) * 5 + c_f32(x / (y + 100)) * 7 + c_f32(-x) * 11;
+    s += c_f32(x * 2) + c_f32(x + 1) * 3 + c_f32(1 - y) * 5 + c_f32(y / 4) * 7;
+    s += (int64)(x < y)[0] + (int64)(x <= y)[1] * 2 + (int64)(x > y)[2] * 3 + (int64)(x >= y)[3] * 5 + (int64)(x == y)[0] * 7 + (int64)(x != y)[1] * 11;
+    int32x4 m = (int32x4)(x < y);
+    s += m[0] + m[1] * 2 + m[2] * 3 + m[3] * 5;
+    float32x4 z = x;
+    z += y; z -= 1; z *= y; z /= 2; z[2] = 1.5; z[1] += 0.25;
+    return s + c_f32(z) * 13;
+}
+
+[[export]] int64 ops_f64(int32 a, int32 b) {
+    float64x2 x = { (float64)a, (float64)(a * 2) - 0.5 };
+    float64x2 y = { (float64)b + 0.25, 4 };
+    int64 s = c_f64(x + y) + c_f64(x - y) * 3 + c_f64(x * y) * 5 + c_f64(x / (y + 100)) * 7 + c_f64(-x) * 11;
+    s += c_f64(x * 2) + c_f64(x + 1) * 3 + c_f64(1 - y) * 5 + c_f64(y / 4) * 7;
+    int64x2 m = (int64x2)(x < y);
+    int64x2 n = (int64x2)(x >= y);
+    int64x2 e = (int64x2)(x != y);
+    s += m[0] + m[1] * 2 + n[0] * 3 + n[1] * 5 + e[0] * 7 + e[1] * 11;
+    float64x2 z = x;
+    z += y; z -= 1; z *= y; z /= 2; z[0] = 1.5; z[1] += 0.25;
+    return s + c_f64(z) * 13;
+}
+
+// bit patterns: casts between vector types and vec128
+[[export]] int64 cast(int32 a, int32 b) {
+    int32x4 x = { a, b, a + b, a - b };
+    float32x4 f = (float32x4)x;
+    uint8x16 u = (uint8x16)x;
+    vec128 w = (vec128)f;
+    vec128 v = (vec128)u ^ w;
+    int32x4 back = (int32x4)v;
+    int64 s = c_i32(back) + c_u8(u) * 3 + c_i32((int32x4)(w & (vec128)x)) * 5 + c_i32((int32x4)(~w)) * 7;
+    int16x8 h = (int16x8)x;
+    return s + c_i16(h) * 11 + c_u64((uint64x2)(w | v)) * 13;
+}
+
+static float32x4 addv(float32x4 p, float32x4 q) { return p + q; }
+static int32x4 mix(int32 n, int32x4 v, float64 d, int32x4 w, float32x4 f) {
+    return v * n + w + (int32x4)f + (int32)d;
+}
+static float32x4 many(float32x4 a0, float32x4 a1, float32x4 a2, float32x4 a3, float32x4 a4, float32x4 a5, float32x4 a6, float32x4 a7,
+                      float32x4 a8, float32x4 a9, int32 k) {
+    return a0 + a1 * 2 + a2 * 3 + a3 * 4 + a4 * 5 + a5 * 6 + a6 * 7 + a7 * 8 + a8 * 9 + a9 * (float32)k;
+}
+static struct Pair swap(struct Pair p) { struct Pair r = { (int32x4)p.b, (float32x4)p.a }; return r; }
+static struct Mixed bump(struct Mixed m) { m.v += m.n; m.d *= 2; m.n++; return m; }
+static int32x4 vfact(int32x4 v, int32 n) { return n <= 1 ? v : v * vfact(v, n - 1) + n; }
+
+[[export]] int64 calls(int32 a, int32 b) {
+    float32x4 x = { (float32)a, 1, 2, (float32)b };
+    float32x4 y = { 0.5, (float32)b, 3, 4 };
+    int64 s = c_f32(addv(x, y)) + c_f32(addv(addv(x, y), addv(y, x))) * 3;
+    int32x4 i = { a, b, 3, 4 };
+    s += c_i32(mix(a, i, 2.75, i + 1, x)) * 5;
+    float32x4 b0 = x, b1 = y, b2 = x + 1, b3 = y + 1, b4 = x * 2, b5 = y * 2, b6 = x - 1, b7 = y - 1, b8 = x + y, b9 = x - y;
+    s += c_f32(many(b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, a)) * 7;
+    float32x4 (*fp)(float32x4, float32x4) = addv;
+    s += c_f32(fp(x, fp(y, y))) * 11;
+    struct Pair p = { i, x };
+    struct Pair q = swap(p);
+    s += c_i32((int32x4)q.b) * 13 + c_f32((float32x4)q.a * 0) * 0 + c_i32(q.a) * 17 + c_i32(swap(q).a) * 19;
+    struct Mixed m = { b, i, 1.5 };
+    struct Mixed r = bump(bump(m));
+    s += r.n * 23 + c_i32(r.v) * 29 + (int64)(r.d * 8) * 31 + m.n * 37 + c_i32(m.v) * 41;
+    s += c_i32(vfact(i, 3)) * 43;
+    return s;
+}
+
+[[export]] int64 memory(int32 a, int32 b) {
+    int64 s = c_i32(g_i) + c_f32(g_f) * 3 + c_f64(g_d) * 5 + c_i16(g_arr[0]) * 7 + c_i16(g_arr[1]) * 11 + c_i16(g_arr[2]) * 13;
+    s += c_i32(g_p.a) * 17 + c_f32(g_p.b) * 19;
+    g_i += a;
+    g_f *= 2;
+    g_d[1] = b;
+    g_arr[2] = g_arr[1] + g_arr[0];
+    g_arr[2][3] = (int16)a;
+    g_p.a -= b;
+    g_p.b[0] = a;
+    s += c_i32(g_i) * 23 + c_f32(g_f) * 29 + c_f64(g_d) * 31 + c_i16(g_arr[2]) * 37 + c_i32(g_p.a) * 41 + c_f32(g_p.b) * 43;
+    int32x4 *pv = &g_i;
+    (*pv)[1] = 99;
+    int32x4 loc[3] = { g_i, g_i + 1 };
+    int32x4 *q = loc;
+    q[2] = q[1] * 2;
+    q += 1;
+    s += c_i32(*q) * 47 + c_i32(loc[2]) * 53 + c_i32(g_i) * 59;
+    return s;
+}
+
+[[export]] int64 select(int32 a, int32 b) {
+    int32x4 x = { a, b, 1, 2 };
+    int32x4 y = x * 2;
+    int32x4 z = a > b ? x : y;
+    int32x4 w = (a & 1) ? y + 1 : (b & 1) ? x - 1 : x;
+    return c_i32(z) * 3 + c_i32(w) + c_i32(a == b ? x : y) * 7;
+}
+
+[[export]] int64 literals(int32 a, int32 b) {
+    int32x4 x = (int32x4){ a, b };
+    int32x4 y = (int32x4){ a };
+    int64 s = c_i32(x) + c_i32(y) * 3 + c_i32((int32x4){ b, a, b, a } + x) * 5;
+    float32x4 f = (float32x4){ (float32)a, 2 };
+    return s + c_f32(f + (float32x4){ 1, 1, 1, 1 }) * 7;
+}
+
+// more live vectors than registers, and live across calls
+[[export]] int64 pressure(int32 a, int32 b) {
+    int32x4 p = { a, 1, 2, 3 }, q = { b, 4, 5, 6 }, r = { a + b, 7, 8, 9 }, t = { a - b, 1, 3, 5 };
+    int32x4 u = p * q + (q * r + (r * t + (t * p + (p * r + (q * t + (p * t + (q * p + (r * q + (t * r + (p + q + r + t))))))))));
+    int32x4 v = p + (q + (r + (t + (p + (q + (r + (t + (p + (q + (r + (t + p))))))))))) ;
+    float32x4 x = (float32x4)(u & 255), y = (float32x4)(v & 255);
+    float32x4 w = addv(x, y) + addv(y, x) * addv(x, x) - addv(y, y);
+    return c_i32(u) + c_i32(v) * 3 + c_f32(w) * 5;
+}
+
+// NaN lanes compare like C: everything but != is false
+[[export]] int64 nans(int32 a, int32 b) {
+    float32x4 z = { 0, 0, 0, 0 }, x = { (float32)a, (float32)b, 1, 2 };
+    float32x4 n = z / z;
+    float64x2 zd = { 0, 0 }, xd = { (float64)a, 1 };
+    float64x2 nd = zd / zd;
+    int32x4 m1 = n == x, m2 = n != x, m3 = n < x, m4 = n <= x, m5 = n > x, m6 = n >= x, m7 = n == n;
+    int64x2 d1 = nd == xd, d2 = nd != xd, d3 = nd >= xd;
+    return c_i32(m1) + c_i32(m2) * 3 + c_i32(m3) * 5 + c_i32(m4) * 7 + c_i32(m5) * 11 + c_i32(m6) * 13 + c_i32(m7) * 17
+         + c_i64(d1) * 19 + c_i64(d2) * 23 + c_i64(d3) * 29;
+}
+
+//! call ops_i8(3, 4) => -4561209609124392968
+//! call ops_i8(-5, 7) => -313760211864042817
+//! call ops_i8(100, -9) => -2428706428478549536
+//! call ops_i8(0, 0) => -3068735996829902113
+//! call ops_i8(17, 255) => -1796726045142623392
+//! call ops_i8(-129, 32) => -2435036593421008249
+//! call ops_i16(3, 4) => 42942298399050
+//! call ops_i16(-5, 7) => 13713243543107
+//! call ops_i16(100, -9) => -367001368174556
+//! call ops_i16(0, 0) => 36001334391585
+//! call ops_i16(17, 255) => 2081554623980444
+//! call ops_i16(-129, 32) => -2050266359270670
+//! call ops_i32(3, 4) => 46498533
+//! call ops_i32(-5, 7) => 14848873
+//! call ops_i32(100, -9) => -397391890
+//! call ops_i32(0, 0) => 38982776
+//! call ops_i32(17, 255) => 2253929318
+//! call ops_i32(-129, 32) => -2220053019
+//! call ops_i64(3, 4) => 41850
+//! call ops_i64(-5, 7) => 34394
+//! call ops_i64(100, -9) => 76740
+//! call ops_i64(0, 0) => 40798
+//! call ops_i64(17, 255) => -28965
+//! call ops_i64(-129, 32) => -62902
+//! call ops_u8(3, 4) => -4013012408485373853
+//! call ops_u8(-5, 7) => 5732332306708760959
+//! call ops_u8(100, -9) => -960333411110157248
+//! call ops_u8(0, 0) => -1773205138411940790
+//! call ops_u8(17, 255) => -830868527785481888
+//! call ops_u8(-129, 32) => -7510580998002821333
+//! call ops_u16(3, 4) => 49371857647954229
+//! call ops_u16(-5, 7) => 110905502303336835
+//! call ops_u16(100, -9) => 75557444073837988
+//! call ops_u16(0, 0) => 64144241050139404
+//! call ops_u16(17, 255) => 69155635059581852
+//! call ops_u16(-129, 32) => 116260759845339005
+//! call ops_u32(3, 4) => 3500530462993808
+//! call ops_u32(-5, 7) => 7869243389332457
+//! call ops_u32(100, -9) => 5387812737479342
+//! call ops_u32(0, 0) => 4549318519488291
+//! call ops_u32(17, 255) => 4759788090571622
+//! call ops_u32(-129, 32) => 8395731130475557
+//! call ops_u64(3, 4) => -4611686018427346043
+//! call ops_u64(-5, 7) => 34170
+//! call ops_u64(100, -9) => 77092
+//! call ops_u64(0, 0) => -4611686018427347095
+//! call ops_u64(17, 255) => -28965
+//! call ops_u64(-129, 32) => -63126
+//! call asg_i8(3, 4) => 3310528723505447578
+//! call asg_i8(-5, 7) => -1675645624431910243
+//! call asg_i8(100, -9) => 7010767063278148
+//! call asg_i8(0, 0) => 3246165398104256833
+//! call asg_i8(17, 255) => -8151263525846175531
+//! call asg_i8(-129, 32) => 400415387532035410
+//! call asg_i16(3, 4) => 3795374095649
+//! call asg_i16(-5, 7) => 5227605293744
+//! call asg_i16(100, -9) => -110322512175591
+//! call asg_i16(0, 0) => -2415090835976
+//! call asg_i16(17, 255) => -5673250962892
+//! call asg_i16(-129, 32) => 326520689391761
+//! call asg_i32(3, 4) => 4115171
+//! call asg_i32(-5, 7) => 5664708
+//! call asg_i32(100, -9) => 152604707
+//! call asg_i32(0, 0) => -2607134
+//! call asg_i32(17, 255) => 4028657854
+//! call asg_i32(-129, 32) => 353558363
+//! call asg_i64(3, 4) => 1845
+//! call asg_i64(-5, 7) => 266
+//! call asg_i64(100, -9) => 16509
+//! call asg_i64(0, 0) => 7656
+//! call asg_i64(17, 255) => 53260
+//! call asg_i64(-129, 32) => -21931
+//! call asg_u8(3, 4) => -5375091777250589798
+//! call asg_u8(-5, 7) => -7452583523591838819
+//! call asg_u8(100, -9) => 6511580875263009092
+//! call asg_u8(0, 0) => -281261812291292095
+//! call asg_u8(17, 255) => -8151262351974640171
+//! call asg_u8(-129, 32) => -7943133117565310894
+//! call asg_u16(3, 4) => 33856572669217
+//! call asg_u16(-5, 7) => 5599581261724336
+//! call asg_u16(100, -9) => 821261905780249
+//! call asg_u16(0, 0) => 5737347168624120
+//! call asg_u16(17, 255) => 925911199498804
+//! call asg_u16(-129, 32) => 15231871897368721
+//! call asg_u32(3, 4) => 2130307893987
+//! call asg_u32(-5, 7) => 396994570252228
+//! call asg_u32(100, -9) => 66106141741091
+//! call asg_u32(0, 0) => 407308925941730
+//! call asg_u32(17, 255) => 4028657854
+//! call asg_u32(-129, 32) => 1057734834446171
+//! call asg_u64(3, 4) => 1845
+//! call asg_u64(-5, 7) => 266
+//! call asg_u64(100, -9) => 16509
+//! call asg_u64(0, 0) => 7656
+//! call asg_u64(17, 255) => 53260
+//! call asg_u64(-129, 32) => -21931
+//! call ops_f32(3, 4) => 396333869
+//! call ops_f32(-5, 7) => -306048914
+//! call ops_f32(100, -9) => -18335505657
+//! call ops_f32(0, 0) => 19530813
+//! call ops_f32(17, 255) => 895251358527
+//! call ops_f32(-129, 32) => -78748785171
+//! call ops_f64(3, 4) => 144938
+//! call ops_f64(-5, 7) => -386413
+//! call ops_f64(100, -9) => -8348922
+//! call ops_f64(0, 0) => 54895
+//! call ops_f64(17, 255) => 40473251
+//! call ops_f64(-129, 32) => -41777320
+//! call cast(3, 4) => -9110063221107230850
+//! call cast(-5, 7) => 5379853884521247571
+//! call cast(100, -9) => 6939980660323274857
+//! call cast(0, 0) => -215488
+//! call cast(17, 255) => -3169022443931863732
+//! call cast(-129, 32) => 2907190232145195870
+//! call calls(3, 4) => 729762995084124
+//! call calls(-5, 7) => -673581875900387
+//! call calls(100, -9) => 759007167746314
+//! call calls(0, 0) => 23256162507510
+//! call calls(17, 255) => 744556692354109
+//! call calls(-129, 32) => -649999261221448
+//! call memory(3, 4) => 15392746612711
+//! call memory(-5, 7) => 19592380050778
+//! call memory(100, -9) => 19605029353351
+//! call memory(0, 0) => 19598740041672
+//! call memory(17, 255) => 19596202463317
+//! call memory(-129, 32) => 19580008286676
+//! call select(3, 4) => 2082284
+//! call select(-5, 7) => -3097506
+//! call select(100, -9) => 53437928
+//! call select(0, 0) => 462
+//! call select(17, 255) => 16564554
+//! call select(-129, 32) => -83838804
+//! call literals(3, 4) => 56129683
+//! call literals(-5, 7) => -52360065
+//! call literals(100, -9) => 1375188104
+//! call literals(0, 0) => 14652288
+//! call literals(17, 255) => 285673717
+//! call literals(-129, 32) => -1737280993
+//! call pressure(3, 4) => 6662367
+//! call pressure(-5, 7) => -4509258
+//! call pressure(100, -9) => 1475745950
+//! call pressure(0, 0) => 227511
+//! call pressure(17, 255) => -1284628528
+//! call pressure(-129, 32) => 1839285523
+//! call nans(1, 2) => -93088
+//! call nans(0, -3) => -93088

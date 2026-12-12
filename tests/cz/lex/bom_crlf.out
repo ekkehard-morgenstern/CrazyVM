@@ -1,0 +1,11 @@
+file tests/cz/lex/bom_crlf.cz
+1:1 keyword int
+1:5 ident bom
+1:8 punct ;
+2:1 pragma "crlf"
+3:1 keyword int
+3:5 ident b
+3:6 punct ;
+4:1 string "x" (1 byte)
+5:1 eof
+exit 0

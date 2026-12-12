@@ -1,0 +1,19 @@
+// Expression errors, one per line
+struct point { int32 x, y; };
+struct opaque;
+typedef int32 T;
+const int32 fixed = 1;
+void errors(int32 a, int32 *p, void *v, struct point pt, struct opaque *op, string s, float64 d, int32 arr[3]) {
+    missing;
+    *a;
+    *v;
+    &1;
+    &(a + 1);
+    fixed = 2;
+    a + 1 = 3;
+    arr = p;
+    pt++;
+    a(1);
+    pt.nothing;
+    a.x;
+}

@@ -1,0 +1,8 @@
+struct S  size 32  align 16
+  +0    b : int8x16
+  +16   d : float64x2
+var g : int32x4
+var fg : float32x4[2]
+func add : float32x4 (float32x4, float32x4)
+func use : void (int32x4, int32x4, uint8x16, float32x4, float64x2, vec128, int64x2, uint16x8)
+exit 0

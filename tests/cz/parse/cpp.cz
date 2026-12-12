@@ -1,0 +1,9 @@
+// cpp: run through "cpp -undef -nostdinc" first
+#include "inc/cpp_defs.h"
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define FIELD(t, n) t n;
+struct record { FIELD(u32, id) FIELD(string, name) };
+static inline u32 bigger(u32 x, u32 y) { return MAX(x, y); }
+#ifdef __CZ__
+this is not taken
+#endif

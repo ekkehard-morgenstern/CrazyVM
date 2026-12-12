@@ -1,0 +1,77 @@
+/*
+    CrazyVM - A VM that doesn't want to be a VM
+    Copyright (C) 2026  Ekkehard Morgenstern
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+    CONTACT INFO:
+        E-Mail: ekkehard@ekkehardmorgenstern.de
+        Mail: Ekkehard Morgenstern, Mozartstr. 1, D-76744 Woerth am Rhein,
+              Germany, Europe
+*/
+
+// An arena (bump) allocator over memory you provide, or over memory the host grants.
+import "mem.cz";
+
+struct Arena {
+    char *base;
+    usize cap;
+    usize used;
+};
+
+void arena_init(struct Arena *a, void *buf, usize cap) {
+    a->base = (char *)buf;
+    a->cap = cap;
+    a->used = 0;
+}
+
+// n bytes aligned to align (a power of two), or null if the arena is full. The memory is not cleared.
+void *arena_alloc(struct Arena *a, usize n, usize align) {
+    if (align == 0) align = 1;
+    usize start = ((usize)a->base + a->used + align - 1) & ~(align - 1);
+    usize off = start - (usize)a->base;
+    if (off > a->cap || n > a->cap - off) return null;
+    a->used = off + n;
+    return a->base + off;
+}
+
+void *arena_alloc_zero(struct Arena *a, usize n, usize align) {
+    void *p = arena_alloc(a, n, align);
+    if (p) mem_zero(p, n);
+    return p;
+}
+
+// A copy of s in the arena. If there is no room the result is the empty string.
+string arena_dup(struct Arena *a, string s) {
+    char *p = (char *)arena_alloc(a, s.len, 1);
+    if (!p) return "";
+    mem_copy(p, s.ptr, s.len);
+    return (string){ p, s.len };
+}
+
+// Everything allocated after a mark can be released at once.
+usize arena_mark(const struct Arena *a) { return a->used; }
+void arena_release(struct Arena *a, usize mark) { if (mark <= a->used) a->used = mark; }
+void arena_reset(struct Arena *a) { a->used = 0; }
+
+extern "cvm" int64 memory_grow(int64 pages);
+
+// An arena over `pages` new 64 KiB pages from the host (sandbox profile). Returns false if the host
+// refuses (it always does in the native profile).
+bool arena_init_heap(struct Arena *a, usize pages) {
+    int64 old = memory_grow((int64)pages);
+    if (old < 0) return false;
+    arena_init(a, (void *)((usize)old * 65536), pages * 65536);
+    return true;
+}

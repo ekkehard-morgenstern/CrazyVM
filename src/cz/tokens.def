@@ -1,0 +1,155 @@
+/*
+    CrazyVM - A VM that doesn't want to be a VM
+    Copyright (C) 2026  Ekkehard Morgenstern
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+    CONTACT INFO:
+        E-Mail: ekkehard@ekkehardmorgenstern.de
+        Mail: Ekkehard Morgenstern, Mozartstr. 1, D-76744 Woerth am Rhein,
+              Germany, Europe
+*/
+
+/* Cz keywords and punctuators (08-language.ebnf, part 1).
+ *
+ *   CZ_KW(ID, "spelling")       a keyword: token kind CZ_K_ID
+ *   CZ_RESERVED("spelling")     reserved for later versions, rejected as an identifier
+ *   CZ_PUNCT(ID, "spelling")    a punctuator: token kind CZ_P_ID
+ *
+ * Punctuators are listed longest first: the lexer takes the first one that
+ * matches. test_czlex checks all three lists against the grammar file.
+ * Define the macros you need before including this file; the others default
+ * to nothing, and all three are undefined at the end. */
+
+#ifndef CZ_KW
+#define CZ_KW(id, s)
+#endif
+#ifndef CZ_RESERVED
+#define CZ_RESERVED(s)
+#endif
+#ifndef CZ_PUNCT
+#define CZ_PUNCT(id, s)
+#endif
+
+CZ_KW(ALIGNOF,       "alignof")
+CZ_KW(BOOL,          "bool")
+CZ_KW(BREAK,         "break")
+CZ_KW(CASE,          "case")
+CZ_KW(CHAR,          "char")
+CZ_KW(CONST,         "const")
+CZ_KW(CONTINUE,      "continue")
+CZ_KW(DEFAULT,       "default")
+CZ_KW(DO,            "do")
+CZ_KW(DOUBLE,        "double")
+CZ_KW(ELSE,          "else")
+CZ_KW(ENUM,          "enum")
+CZ_KW(EXTERN,        "extern")
+CZ_KW(FALSE,         "false")
+CZ_KW(FLOAT,         "float")
+CZ_KW(FLOAT32,       "float32")
+CZ_KW(FLOAT64,       "float64")
+CZ_KW(FOR,           "for")
+CZ_KW(GENERIC,       "generic")
+CZ_KW(GOTO,          "goto")
+CZ_KW(IF,            "if")
+CZ_KW(IMPORT,        "import")
+CZ_KW(INLINE,        "inline")
+CZ_KW(INT,           "int")
+CZ_KW(INT8,          "int8")
+CZ_KW(INT16,         "int16")
+CZ_KW(INT32,         "int32")
+CZ_KW(INT64,         "int64")
+CZ_KW(ISIZE,         "isize")
+CZ_KW(LONG,          "long")
+CZ_KW(NULL,          "null")
+CZ_KW(RESTRICT,      "restrict")
+CZ_KW(RETURN,        "return")
+CZ_KW(RUNE,          "rune")
+CZ_KW(SHORT,         "short")
+CZ_KW(SIGNED,        "signed")
+CZ_KW(SIZEOF,        "sizeof")
+CZ_KW(STATIC,        "static")
+CZ_KW(STATIC_ASSERT, "static_assert")
+CZ_KW(STRING,        "string")
+CZ_KW(STRUCT,        "struct")
+CZ_KW(SWITCH,        "switch")
+CZ_KW(TRUE,          "true")
+CZ_KW(TYPEDEF,       "typedef")
+CZ_KW(UINT8,         "uint8")
+CZ_KW(UINT16,        "uint16")
+CZ_KW(UINT32,        "uint32")
+CZ_KW(UINT64,        "uint64")
+CZ_KW(UNION,         "union")
+CZ_KW(UNSIGNED,      "unsigned")
+CZ_KW(USIZE,         "usize")
+CZ_KW(VOID,          "void")
+CZ_KW(VOLATILE,      "volatile")
+CZ_KW(WHILE,         "while")
+
+CZ_RESERVED("defer")
+CZ_RESERVED("auto")
+CZ_RESERVED("register")
+CZ_RESERVED("asm")
+CZ_RESERVED("_Generic")
+
+CZ_PUNCT(ELLIPSIS,   "...")
+CZ_PUNCT(SHL_ASSIGN, "<<=")
+CZ_PUNCT(SHR_ASSIGN, ">>=")
+CZ_PUNCT(ARROW,      "->")
+CZ_PUNCT(INC,        "++")
+CZ_PUNCT(DEC,        "--")
+CZ_PUNCT(SHL,        "<<")
+CZ_PUNCT(SHR,        ">>")
+CZ_PUNCT(LE,         "<=")
+CZ_PUNCT(GE,         ">=")
+CZ_PUNCT(EQ,         "==")
+CZ_PUNCT(NE,         "!=")
+CZ_PUNCT(ANDAND,     "&&")
+CZ_PUNCT(OROR,       "||")
+CZ_PUNCT(MUL_ASSIGN, "*=")
+CZ_PUNCT(DIV_ASSIGN, "/=")
+CZ_PUNCT(MOD_ASSIGN, "%=")
+CZ_PUNCT(ADD_ASSIGN, "+=")
+CZ_PUNCT(SUB_ASSIGN, "-=")
+CZ_PUNCT(AND_ASSIGN, "&=")
+CZ_PUNCT(XOR_ASSIGN, "^=")
+CZ_PUNCT(OR_ASSIGN,  "|=")
+CZ_PUNCT(LBRACKET,   "[")
+CZ_PUNCT(RBRACKET,   "]")
+CZ_PUNCT(LPAREN,     "(")
+CZ_PUNCT(RPAREN,     ")")
+CZ_PUNCT(LBRACE,     "{")
+CZ_PUNCT(RBRACE,     "}")
+CZ_PUNCT(DOT,        ".")
+CZ_PUNCT(AMP,        "&")
+CZ_PUNCT(STAR,       "*")
+CZ_PUNCT(PLUS,       "+")
+CZ_PUNCT(MINUS,      "-")
+CZ_PUNCT(TILDE,      "~")
+CZ_PUNCT(NOT,        "!")
+CZ_PUNCT(SLASH,      "/")
+CZ_PUNCT(PERCENT,    "%")
+CZ_PUNCT(LT,         "<")
+CZ_PUNCT(GT,         ">")
+CZ_PUNCT(CARET,      "^")
+CZ_PUNCT(PIPE,       "|")
+CZ_PUNCT(QUESTION,   "?")
+CZ_PUNCT(COLON,      ":")
+CZ_PUNCT(SEMI,       ";")
+CZ_PUNCT(ASSIGN,     "=")
+CZ_PUNCT(COMMA,      ",")
+
+#undef CZ_KW
+#undef CZ_RESERVED
+#undef CZ_PUNCT

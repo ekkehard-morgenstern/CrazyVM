@@ -1,0 +1,5 @@
+tests/cz/sema/stmts.cz:72:7: warning: control reaches the end of 'missing_else', which returns 'int32'
+tests/cz/sema/stmts.cz:73:7: warning: control reaches the end of 'missing_default', which returns 'int32'
+tests/cz/sema/stmts.cz:74:7: warning: control reaches the end of 'with_break', which returns 'int32'
+tests/cz/sema/stmts.cz:75:7: warning: control reaches the end of 'empty_body', which returns 'int32'
+exit 0

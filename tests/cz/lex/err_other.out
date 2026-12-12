@@ -1,0 +1,48 @@
+tests/cz/lex/err_other.cz:1:12: error: unterminated string literal
+tests/cz/lex/err_other.cz:2:10: error: unterminated character constant
+tests/cz/lex/err_other.cz:3:5: error: unexpected character '@'
+tests/cz/lex/err_other.cz:3:7: error: unexpected character '$'
+tests/cz/lex/err_other.cz:3:9: error: unexpected character '`'
+tests/cz/lex/err_other.cz:3:11: error: unexpected character '\'
+tests/cz/lex/err_other.cz:3:13: error: unexpected character U+03C0
+tests/cz/lex/err_other.cz:4:1: error: 'defer' is reserved for a later version of Cz
+tests/cz/lex/err_other.cz:4:8: error: 'auto' is reserved for a later version of Cz
+tests/cz/lex/err_other.cz:4:14: error: 'register' is reserved for a later version of Cz
+tests/cz/lex/err_other.cz:4:24: error: 'asm' is reserved for a later version of Cz
+tests/cz/lex/err_other.cz:4:29: error: '_Generic' is reserved for a later version of Cz
+tests/cz/lex/err_other.cz:5:3: error: stray '#': directives must start a line
+tests/cz/lex/err_other.cz:6:1: error: '#define' is not supported: run the file through cpp first
+tests/cz/lex/err_other.cz:7:1: error: '#include' is not supported: run the file through cpp first
+tests/cz/lex/err_other.cz:8:1: error: '#pragmatic' is not supported: run the file through cpp first
+tests/cz/lex/err_other.cz:9:1: error: malformed '#' line: only line markers and #pragma are allowed
+tests/cz/lex/err_other.cz:10:1: error: malformed line marker: expected '# LINE "FILE" FLAGS...'
+tests/cz/lex/err_other.cz:12:1: error: unterminated comment
+file tests/cz/lex/err_other.cz
+1:1 keyword string
+1:8 ident t
+1:10 punct =
+2:1 keyword rune
+2:6 ident r
+2:8 punct =
+3:1 keyword int
+3:15 punct =
+3:17 int 5 = 5
+3:18 punct ;
+4:1 ident defer
+4:6 punct ;
+4:8 ident auto
+4:12 punct ;
+4:14 ident register
+4:22 punct ;
+4:24 ident asm
+4:27 punct ;
+4:29 ident _Generic
+4:37 punct ;
+5:1 ident x
+5:5 ident y
+11:1 ident ok_after_errors
+11:17 punct =
+11:19 int 1 = 1
+11:20 punct ;
+12:25 eof
+exit 1

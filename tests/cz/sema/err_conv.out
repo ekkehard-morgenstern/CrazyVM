@@ -1,0 +1,14 @@
+tests/cz/sema/err_conv.cz:16:10: error: incompatible pointer types: cannot convert 'int32 (*)(int32, int32)' to 'int32 (*)(int32)' when assigning
+tests/cz/sema/err_conv.cz:17:10: error: incompatible pointer types: cannot convert 'void (*)(int32 *)' to 'int32 (*)(int32)' when assigning
+tests/cz/sema/err_conv.cz:18:10: error: cannot convert between a function pointer and a data pointer ('void *' to 'int32 (*)(int32)') when assigning
+tests/cz/sema/err_conv.cz:19:10: error: cannot convert between a function pointer and a data pointer ('int32 (*)(int32)' to 'void *') when assigning
+tests/cz/sema/err_conv.cz:20:10: error: cannot convert 'int32' to a pointer when assigning (use a cast, or 'null')
+tests/cz/sema/err_conv.cz:21:9: error: incompatible types: cannot convert 'int32 *' to 'int32' when assigning
+tests/cz/sema/err_conv.cz:22:9: error: incompatible types: cannot convert 'struct point' to 'int32' when assigning
+tests/cz/sema/err_conv.cz:23:10: error: incompatible types: cannot convert 'int32' to 'struct point' when assigning
+tests/cz/sema/err_conv.cz:24:9: error: incompatible types: cannot convert 'int32' to 'string' when assigning
+tests/cz/sema/err_conv.cz:25:9: error: incompatible types: cannot convert 'int32 *' to 'string' when assigning
+tests/cz/sema/err_conv.cz:27:31: error: this function must return a value of type 'int32'
+tests/cz/sema/err_conv.cz:28:28: error: a void function cannot return a value
+tests/cz/sema/err_conv.cz:29:47: error: incompatible types: cannot convert 'struct point' to 'int32' when returning
+exit 1

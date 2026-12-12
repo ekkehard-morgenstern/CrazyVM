@@ -1,0 +1,70 @@
+// Types: sizes, alignment, layout, enums, typedefs, arrays, function types
+static_assert(sizeof(bool) == 1 && sizeof(char) == 1 && sizeof(rune) == 4);
+static_assert(sizeof(int8) == 1 && sizeof(int16) == 2 && sizeof(int32) == 4 && sizeof(int64) == 8);
+static_assert(sizeof(uint8) == 1 && sizeof(uint16) == 2 && sizeof(uint32) == 4 && sizeof(uint64) == 8);
+static_assert(sizeof(isize) == 8 && sizeof(usize) == 8 && sizeof(float32) == 4 && sizeof(float64) == 8);
+static_assert(sizeof(string) == 16 && alignof(string) == 8 && sizeof(void *) == 8);
+static_assert(sizeof(int) == 4 && sizeof(short) == 2 && sizeof(long) == 8 && sizeof(unsigned) == 4);
+static_assert(sizeof(float) == 4 && sizeof(double) == 8 && sizeof(unsigned char) == 1);
+static_assert(sizeof(signed char) == 1 && sizeof(unsigned short) == 2 && sizeof(unsigned long) == 8);
+
+typedef int32 T;
+typedef struct pair { T a; T b; } pair;
+typedef struct { uint8 tag; uint64 value; } tagged;      // padding after tag
+typedef union { uint8 bytes[5]; uint32 word; float32 f; } bits;
+
+struct mixed { char c; int64 n; uint16 h; string s; pair p; };
+struct tight { uint8 a; uint8 b; uint16 c; uint8 d; };
+struct nested { struct tight t; uint8 e; struct tight u[3]; };
+struct selfref { struct selfref *next; int32 v; };
+struct fam { int32 count; uint8 data[]; };
+struct anon { int32 kind; union { int32 i; float64 d; }; struct { uint8 x, y; }; };
+[[align(32)]] struct big_align { uint8 b; };
+[[align(16)]] struct aligned { uint8 b; };
+struct fn { void (*cb)(int32); int32 (*table[2])(void); };
+
+struct bits1 { uint32 a : 1, b : 3; uint32 : 4; uint32 c : 8; };
+struct bits2 { uint8 a : 3; uint32 b : 30; uint8 c; };
+struct bits3 { uint16 a : 4; uint16 : 0; uint16 b : 4; };
+union bits4 { uint32 a : 5; uint8 b; };
+
+static_assert(sizeof(pair) == 8 && alignof(pair) == 4);
+static_assert(sizeof(tagged) == 16 && alignof(tagged) == 8);
+static_assert(sizeof(bits) == 8 && alignof(bits) == 4);
+static_assert(sizeof(struct mixed) == 48 && alignof(struct mixed) == 8);
+static_assert(sizeof(struct tight) == 6 && alignof(struct tight) == 2);
+static_assert(sizeof(struct nested) == 26);
+static_assert(sizeof(struct fam) == 4);
+static_assert(sizeof(struct anon) == 24);
+static_assert(sizeof(struct big_align) == 32 && alignof(struct big_align) == 32);
+static_assert(sizeof(struct aligned) == 16 && alignof(struct aligned) == 16);
+static_assert(sizeof(struct fn) == 24);
+static_assert(sizeof(struct bits1) == 4);
+static_assert(sizeof(struct bits2) == 12);
+static_assert(sizeof(struct bits3) == 4);
+static_assert(sizeof(union bits4) == 4);
+
+enum colour { RED, GREEN = 5, BLUE };
+enum wide { SMALL = -1, HUGE = 0x100000000 };
+enum { ANON_A = 1 << 4, ANON_B = ANON_A + 1 };
+static_assert(sizeof(enum colour) == 4 && sizeof(enum wide) == 8);
+static_assert(BLUE == 6 && ANON_B == 17 && SMALL == -1);
+
+int32 plain[10];
+int32 grid[3][4];
+const usize COUNT = 3;
+uint8 buffer[COUNT * 2 + 1];
+char *names[4];
+int32 (*matrix_ptr)[4];
+int32 (*handlers[2])(int32, char *);
+void (*signal_like(int32 sig, void (*fn)(int32)))(int32);
+static_assert(sizeof(plain) == 40 && sizeof(grid) == 48 && sizeof(buffer) == 7);
+static_assert(sizeof(names) == 32 && sizeof(grid[1]) == 16 && sizeof(*grid) == 16);
+static_assert(sizeof(plain) / sizeof(plain[0]) == 10);
+
+string greeting = "hello";
+const char *cstr = "world";
+T counter;
+static T hidden = 7;
+extern T external;
+extern "env" int64 host_write(int32 fd, const char *buf, usize n);

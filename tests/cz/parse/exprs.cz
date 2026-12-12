@@ -1,0 +1,30 @@
+// Expressions: precedence, associativity, casts, compound literals, slices
+typedef int32 T;
+struct s { int32 x; struct s *next; };
+
+void exprs(int a, int b, int *p, string s, struct s v, struct s *q) {
+    a = b = 1;
+    a += 1; a -= 1; a *= 2; a /= 2; a %= 3; a <<= 1; a >>= 1; a &= 1; a ^= 1; a |= 1;
+    a = a || b && a | b ^ a & b == a != b < a > b <= a >= b << a >> b + a - b * a / b % a;
+    a = a - b - a;
+    a = (a + b) * a;
+    a = a ? b : a ? 1 : 2;
+    a = (a, b);
+    a = -a + +a + ~a + !a + *p + *&a;
+    ++a; --a; a++; a--; - -a;
+    a = sizeof a + sizeof(a) + sizeof(T) + sizeof(int *) + sizeof(struct s) + alignof(int64);
+    a = (int)a + (T)a + (const uint8 *)p + (int (*)(int))0 + (T)(a);
+    v = (struct s){ .x = 1 };
+    a = (struct s){ 1 }.x;
+    a = sizeof (int[2]){ 1, 2 };
+    q->next->x = v.next->x;
+    a = s[0] + s[a:b][0];
+    s = s[1:]; s = s[:2]; s = s[:]; s = s[a ? 1 : 2 : 3];
+    exprs(a, b, p, s, v, q);
+    exprs();
+    p[a] = (*q).x;
+    a = 'x' + 1.5 + 0x10u;
+    s = "joined" " string";
+    a = true + false;
+    p = null;
+}

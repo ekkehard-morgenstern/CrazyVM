@@ -1,0 +1,1040 @@
+UNIT tests/cz/sema/init.cz
+├── DECL @2:1
+│   ├── NONE
+│   └── SPECS @2:1
+│       └── STRUCT point {} @2:1
+│           └── FIELDS @2:16
+│               ├── SPECS @2:16
+│               │   └── SPEC int32 @2:16
+│               ├── FIELD @2:22
+│               │   ├── DECLARATOR x @2:22
+│               │   └── NONE
+│               └── FIELD @2:25
+│                   ├── DECLARATOR y @2:25
+│                   └── NONE
+├── DECL @3:1
+│   ├── NONE
+│   └── SPECS @3:1
+│       └── STRUCT line {} @3:1
+│           └── FIELDS @3:15
+│               ├── SPECS @3:15
+│               │   └── STRUCT point @3:15
+│               ├── FIELD @3:28
+│               │   ├── DECLARATOR a @3:28
+│               │   └── NONE
+│               └── FIELD @3:31
+│                   ├── DECLARATOR b @3:31
+│                   └── NONE
+├── DECL @4:1
+│   ├── NONE
+│   └── SPECS @4:1
+│       └── STRUCT mix {} @4:1
+│           ├── FIELDS @4:14
+│           │   ├── SPECS @4:14
+│           │   │   └── SPEC uint8 @4:14
+│           │   └── FIELD @4:20
+│           │       ├── DECLARATOR tag @4:20
+│           │       └── NONE
+│           ├── FIELDS @4:25
+│           │   ├── SPECS @4:25
+│           │   │   └── SPEC string @4:25
+│           │   └── FIELD @4:32
+│           │       ├── DECLARATOR name @4:32
+│           │       └── NONE
+│           ├── FIELDS @4:38
+│           │   ├── SPECS @4:38
+│           │   │   └── SPEC int32 @4:38
+│           │   └── FIELD @4:44
+│           │       ├── DECLARATOR v @4:44
+│           │       │   └── ARRAY @4:45
+│           │       │       └── INT 3 : int32 = 3 @4:46
+│           │       └── NONE
+│           └── FIELDS @4:50
+│               ├── SPECS @4:50
+│               │   └── STRUCT point @4:50
+│               └── FIELD @4:63
+│                   ├── DECLARATOR p @4:63
+│                   └── NONE
+├── DECL @5:1
+│   ├── NONE
+│   └── SPECS @5:1
+│       └── UNION num {} @5:1
+│           ├── FIELDS @5:13
+│           │   ├── SPECS @5:13
+│           │   │   └── SPEC int32 @5:13
+│           │   └── FIELD @5:19
+│           │       ├── DECLARATOR i @5:19
+│           │       └── NONE
+│           └── FIELDS @5:22
+│               ├── SPECS @5:22
+│               │   └── SPEC float64 @5:22
+│               └── FIELD @5:30
+│                   ├── DECLARATOR d @5:30
+│                   └── NONE
+├── DECL @6:1
+│   ├── NONE
+│   └── SPECS @6:1
+│       └── STRUCT flags {} @6:1
+│           ├── FIELDS @6:16
+│           │   ├── SPECS @6:16
+│           │   │   └── SPEC uint32 @6:16
+│           │   ├── FIELD @6:23
+│           │   │   ├── DECLARATOR a @6:23
+│           │   │   └── INT 3 : int32 = 3 @6:27
+│           │   └── FIELD @6:30
+│           │       ├── DECLARATOR b @6:30
+│           │       └── INT 5 : int32 = 5 @6:34
+│           └── FIELDS @6:37
+│               ├── SPECS @6:37
+│               │   └── SPEC uint32 @6:37
+│               └── FIELD @6:44
+│                   ├── DECLARATOR c @6:44
+│                   └── NONE
+├── DECL @7:1
+│   ├── NONE
+│   └── SPECS @7:1
+│       └── STRUCT anon {} @7:1
+│           ├── FIELDS @7:15
+│           │   ├── SPECS @7:15
+│           │   │   └── SPEC int32 @7:15
+│           │   └── FIELD @7:21
+│           │       ├── DECLARATOR k @7:21
+│           │       └── NONE
+│           └── FIELDS @7:24
+│               └── SPECS @7:24
+│                   └── UNION {} @7:24
+│                       ├── FIELDS @7:32
+│                       │   ├── SPECS @7:32
+│                       │   │   └── SPEC int32 @7:32
+│                       │   └── FIELD @7:38
+│                       │       ├── DECLARATOR i @7:38
+│                       │       └── NONE
+│                       └── FIELDS @7:41
+│                           ├── SPECS @7:41
+│                           │   └── SPEC float32 @7:41
+│                           └── FIELD @7:49
+│                               ├── DECLARATOR f @7:49
+│                               └── NONE
+├── DECL @8:1
+│   ├── NONE
+│   └── SPECS @8:1
+│       └── ENUM e {} @8:1
+│           ├── ENUMERATOR ONE @8:10
+│           │   └── INT 1 : int32 = 1 @8:16
+│           └── ENUMERATOR TWO @8:19
+│               └── NONE
+├── DECL @10:1
+│   ├── NONE
+│   ├── SPECS @10:1
+│   │   └── SPEC int32 @10:1
+│   └── INIT_DECL : int32 @10:7
+│       ├── DECLARATOR zero : int32 @10:7
+│       └── NONE
+├── DECL @11:1
+│   ├── NONE
+│   ├── SPECS @11:1
+│   │   └── SPEC int32 @11:1
+│   └── INIT_DECL : int32 @11:7
+│       ├── DECLARATOR one : int32 @11:7
+│       └── INT 1 : int32 = 1 @11:13
+├── DECL @12:1
+│   ├── NONE
+│   ├── SPECS @12:1
+│   │   └── SPEC int32 @12:1
+│   └── INIT_DECL : int32 @12:7
+│       ├── DECLARATOR braced : int32 @12:7
+│       └── INIT_LIST : int32 @12:16
+│           └── ITEM +0 : int32
+│               └── INT 2 : int32 = 2 @12:18
+├── DECL @13:1
+│   ├── NONE
+│   ├── SPECS @13:1
+│   │   └── SPEC float64 @13:1
+│   └── INIT_DECL : float64 @13:9
+│       ├── DECLARATOR f : float64 @13:9
+│       └── CONV : float64 = 3 @13:13
+│           └── INT 3 : int32 = 3 @13:13
+├── DECL @14:1
+│   ├── NONE
+│   ├── SPECS @14:1
+│   │   └── SPEC uint8 @14:1
+│   └── INIT_DECL : uint8 @14:7
+│       ├── DECLARATOR small : uint8 @14:7
+│       └── CONV : uint8 = 200 @14:15
+│           └── INT 200 : int32 = 200 @14:15
+├── DECL @15:1
+│   ├── NONE
+│   ├── SPECS @15:1
+│   │   ├── SPEC const @15:1
+│   │   └── SPEC usize @15:7
+│   └── INIT_DECL : const uint64 @15:13
+│       ├── DECLARATOR N : const uint64 @15:13
+│       └── CONV : uint64 = 3 @15:17
+│           └── INT 3 : int32 = 3 @15:17
+├── DECL @16:1
+│   ├── NONE
+│   ├── SPECS @16:1
+│   │   └── SPEC int32 @16:1
+│   └── INIT_DECL : int32[3] @16:7
+│       ├── DECLARATOR sized : int32[3] @16:7
+│       │   └── ARRAY @16:12
+│       │       └── NAME N : const uint64 = 3 lv @16:13
+│       └── NONE
+├── DECL @17:1
+│   ├── NONE
+│   ├── SPECS @17:1
+│   │   └── SPEC int32 @17:1
+│   └── INIT_DECL : int32[4] @17:7
+│       ├── DECLARATOR arr : int32[] @17:7
+│       │   └── ARRAY @17:10
+│       │       └── NONE
+│       └── INIT_LIST : int32[4] @17:15
+│           ├── ITEM +0 : int32
+│           │   └── INT 1 : int32 = 1 @17:17
+│           ├── ITEM +4 : int32
+│           │   └── INT 2 : int32 = 2 @17:20
+│           ├── ITEM +8 : int32
+│           │   └── INT 3 : int32 = 3 @17:23
+│           └── ITEM +12 : int32
+│               └── INT 4 : int32 = 4 @17:26
+├── DECL @18:1
+│   ├── NONE
+│   ├── SPECS @18:1
+│   │   └── SPEC int32 @18:1
+│   └── INIT_DECL : int32[5] @18:7
+│       ├── DECLARATOR partial : int32[5] @18:7
+│       │   └── ARRAY @18:14
+│       │       └── INT 5 : int32 = 5 @18:15
+│       └── INIT_LIST : int32[5] @18:20
+│           ├── ITEM +0 : int32
+│           │   └── INT 1 : int32 = 1 @18:22
+│           └── ITEM +4 : int32
+│               └── INT 2 : int32 = 2 @18:25
+├── DECL @19:1
+│   ├── NONE
+│   ├── SPECS @19:1
+│   │   └── SPEC int32 @19:1
+│   └── INIT_DECL : int32[6] @19:7
+│       ├── DECLARATOR designated : int32[6] @19:7
+│       │   └── ARRAY @19:17
+│       │       └── INT 6 : int32 = 6 @19:18
+│       └── INIT_LIST : int32[6] @19:23
+│           ├── ITEM +16 : int32
+│           │   └── INT 9 : int32 = 9 @19:31
+│           ├── ITEM +4 : int32
+│           │   └── INT 7 : int32 = 7 @19:40
+│           └── ITEM +8 : int32
+│               └── INT 8 : int32 = 8 @19:43
+├── DECL @20:1
+│   ├── NONE
+│   ├── SPECS @20:1
+│   │   └── SPEC int32 @20:1
+│   └── INIT_DECL : int32[2][3] @20:7
+│       ├── DECLARATOR grid : int32[2][3] @20:7
+│       │   ├── ARRAY @20:11
+│       │   │   └── INT 2 : int32 = 2 @20:12
+│       │   └── ARRAY @20:14
+│       │       └── INT 3 : int32 = 3 @20:15
+│       └── INIT_LIST : int32[2][3] @20:20
+│           ├── ITEM +0 : int32
+│           │   └── INT 1 : int32 = 1 @20:24
+│           ├── ITEM +4 : int32
+│           │   └── INT 2 : int32 = 2 @20:27
+│           ├── ITEM +8 : int32
+│           │   └── INT 3 : int32 = 3 @20:30
+│           ├── ITEM +12 : int32
+│           │   └── INT 4 : int32 = 4 @20:37
+│           ├── ITEM +16 : int32
+│           │   └── INT 5 : int32 = 5 @20:40
+│           └── ITEM +20 : int32
+│               └── INT 6 : int32 = 6 @20:43
+├── DECL @21:1
+│   ├── NONE
+│   ├── SPECS @21:1
+│   │   └── SPEC int32 @21:1
+│   └── INIT_DECL : int32[2][3] @21:7
+│       ├── DECLARATOR flat : int32[2][3] @21:7
+│       │   ├── ARRAY @21:11
+│       │   │   └── INT 2 : int32 = 2 @21:12
+│       │   └── ARRAY @21:14
+│       │       └── INT 3 : int32 = 3 @21:15
+│       └── INIT_LIST : int32[2][3] @21:20
+│           ├── ITEM +0 : int32
+│           │   └── INT 1 : int32 = 1 @21:22
+│           ├── ITEM +4 : int32
+│           │   └── INT 2 : int32 = 2 @21:25
+│           ├── ITEM +8 : int32
+│           │   └── INT 3 : int32 = 3 @21:28
+│           ├── ITEM +12 : int32
+│           │   └── INT 4 : int32 = 4 @21:31
+│           └── ITEM +16 : int32
+│               └── INT 5 : int32 = 5 @21:34
+├── DECL @22:1
+│   ├── NONE
+│   ├── SPECS @22:1
+│   │   └── SPEC int32 @22:1
+│   └── INIT_DECL : int32[4][2] @22:7
+│       ├── DECLARATOR mixed_grid : int32[][2] @22:7
+│       │   ├── ARRAY @22:17
+│       │   │   └── NONE
+│       │   └── ARRAY @22:19
+│       │       └── INT 2 : int32 = 2 @22:20
+│       └── INIT_LIST : int32[4][2] @22:25
+│           ├── ITEM +0 : int32
+│           │   └── INT 1 : int32 = 1 @22:29
+│           ├── ITEM +8 : int32
+│           │   └── INT 2 : int32 = 2 @22:34
+│           ├── ITEM +12 : int32
+│           │   └── INT 3 : int32 = 3 @22:37
+│           ├── ITEM +24 : int32
+│           │   └── INT 4 : int32 = 4 @22:48
+│           └── ITEM +28 : int32
+│               └── INT 5 : int32 = 5 @22:51
+├── DECL @23:1
+│   ├── NONE
+│   ├── SPECS @23:1
+│   │   └── SPEC char @23:1
+│   └── INIT_DECL : char[6] @23:6
+│       ├── DECLARATOR text : char[] @23:6
+│       │   └── ARRAY @23:10
+│       │       └── NONE
+│       └── STRING "bytes" : char[6] @23:15
+├── DECL @24:1
+│   ├── NONE
+│   ├── SPECS @24:1
+│   │   └── SPEC char @24:1
+│   └── INIT_DECL : char[8] @24:6
+│       ├── DECLARATOR fixed : char[8] @24:6
+│       │   └── ARRAY @24:11
+│       │       └── INT 8 : int32 = 8 @24:12
+│       └── STRING "ab" : char[8] @24:17
+├── DECL @25:1
+│   ├── NONE
+│   ├── SPECS @25:1
+│   │   └── SPEC uint8 @25:1
+│   └── INIT_DECL : uint8[4] @25:7
+│       ├── DECLARATOR raw : uint8[4] @25:7
+│       │   └── ARRAY @25:10
+│       │       └── INT 4 : int32 = 4 @25:11
+│       └── STRING "\x00\x01\x02\x03" : uint8[4] @25:16
+├── DECL @26:1
+│   ├── NONE
+│   ├── SPECS @26:1
+│   │   └── SPEC char @26:1
+│   └── INIT_DECL : char[3] @26:6
+│       ├── DECLARATOR exact : char[3] @26:6
+│       │   └── ARRAY @26:11
+│       │       └── INT 3 : int32 = 3 @26:12
+│       └── STRING "abc" : char[3] @26:17
+├── DECL @27:1
+│   ├── NONE
+│   ├── SPECS @27:1
+│   │   └── STRUCT point @27:1
+│   └── INIT_DECL : struct point @27:14
+│       ├── DECLARATOR origin : struct point @27:14
+│       └── INIT_LIST : struct point @27:23
+│           ├── ITEM +0 : int32
+│           │   └── INT 0 : int32 = 0 @27:25
+│           └── ITEM +4 : int32
+│               └── INT 0 : int32 = 0 @27:28
+├── DECL @28:1
+│   ├── NONE
+│   ├── SPECS @28:1
+│   │   └── STRUCT point @28:1
+│   └── INIT_DECL : struct point @28:14
+│       ├── DECLARATOR named : struct point @28:14
+│       └── INIT_LIST : struct point @28:22
+│           ├── ITEM +4 : int32
+│           │   └── INT 2 : int32 = 2 @28:29
+│           └── ITEM +0 : int32
+│               └── INT 1 : int32 = 1 @28:37
+├── DECL @30:1
+│   ├── NONE
+│   ├── SPECS @30:1
+│   │   └── STRUCT line @30:1
+│   └── INIT_DECL : struct line @30:13
+│       ├── DECLARATOR ln : struct line @30:13
+│       └── INIT_LIST : struct line @30:18
+│           ├── ITEM +0 : int32
+│           │   └── INT 1 : int32 = 1 @30:22
+│           ├── ITEM +4 : int32
+│           │   └── INT 2 : int32 = 2 @30:25
+│           ├── ITEM +8 : int32
+│           │   └── INT 3 : int32 = 3 @30:32
+│           └── ITEM +12 : int32
+│               └── INT 4 : int32 = 4 @30:35
+├── DECL @31:1
+│   ├── NONE
+│   ├── SPECS @31:1
+│   │   └── STRUCT line @31:1
+│   └── INIT_DECL : struct line @31:13
+│       ├── DECLARATOR elided : struct line @31:13
+│       └── INIT_LIST : struct line @31:22
+│           ├── ITEM +0 : int32
+│           │   └── INT 1 : int32 = 1 @31:24
+│           ├── ITEM +4 : int32
+│           │   └── INT 2 : int32 = 2 @31:27
+│           ├── ITEM +8 : int32
+│           │   └── INT 3 : int32 = 3 @31:30
+│           └── ITEM +12 : int32
+│               └── INT 4 : int32 = 4 @31:33
+├── DECL @32:1
+│   ├── NONE
+│   ├── SPECS @32:1
+│   │   └── STRUCT line @32:1
+│   └── INIT_DECL : struct line @32:13
+│       ├── DECLARATOR pick : struct line @32:13
+│       └── INIT_LIST : struct line @32:20
+│           ├── ITEM +8 : int32
+│           │   └── INT 5 : int32 = 5 @32:34
+│           └── ITEM +4 : int32
+│               └── INT 6 : int32 = 6 @32:46
+├── DECL @33:1
+│   ├── NONE
+│   ├── SPECS @33:1
+│   │   └── STRUCT line @33:1
+│   └── INIT_DECL : struct line @33:13
+│       ├── DECLARATOR mixed_designators : struct line @33:13
+│       └── INIT_LIST : struct line @33:33
+│           ├── ITEM +0 : int32
+│           │   └── INT 1 : int32 = 1 @33:35
+│           ├── ITEM +4 : int32
+│           │   └── INT 2 : int32 = 2 @33:38
+│           ├── ITEM +8 : int32
+│           │   └── INT 9 : int32 = 9 @33:48
+│           └── ITEM +12 : int32
+│               └── INT 7 : int32 = 7 @33:51
+├── DECL @34:1
+│   ├── NONE
+│   ├── SPECS @34:1
+│   │   └── STRUCT mix @34:1
+│   └── INIT_DECL : struct mix @34:12
+│       ├── DECLARATOR m : struct mix @34:12
+│       └── INIT_LIST : struct mix @34:16
+│           ├── ITEM +0 : uint8
+│           │   └── CONV : uint8 = 1 @34:18
+│           │       └── INT 1 : int32 = 1 @34:18
+│           ├── ITEM +8 : string
+│           │   └── STRING "name" : string @34:21
+│           ├── ITEM +24 : int32
+│           │   └── INT 1 : int32 = 1 @34:31
+│           ├── ITEM +28 : int32
+│           │   └── INT 2 : int32 = 2 @34:34
+│           ├── ITEM +32 : int32
+│           │   └── INT 3 : int32 = 3 @34:37
+│           ├── ITEM +36 : int32
+│           │   └── INT 4 : int32 = 4 @34:44
+│           └── ITEM +40 : int32
+│               └── INT 5 : int32 = 5 @34:47
+├── DECL @35:1
+│   ├── NONE
+│   ├── SPECS @35:1
+│   │   └── STRUCT mix @35:1
+│   └── INIT_DECL : struct mix @35:12
+│       ├── DECLARATOR m2 : struct mix @35:12
+│       └── INIT_LIST : struct mix @35:17
+│           ├── ITEM +8 : string
+│           │   └── STRING "x" : string @35:27
+│           ├── ITEM +28 : int32
+│           │   └── INT 5 : int32 = 5 @35:40
+│           └── ITEM +40 : int32
+│               └── INT 3 : int32 = 3 @35:50
+├── DECL @36:1
+│   ├── NONE
+│   ├── SPECS @36:1
+│   │   └── STRUCT mix @36:1
+│   └── INIT_DECL : struct mix @36:12
+│       ├── DECLARATOR m3 : struct mix @36:12
+│       └── INIT_LIST : struct mix @36:17
+│           ├── ITEM +0 : uint8
+│           │   └── CONV : uint8 = 1 @36:19
+│           │       └── INT 1 : int32 = 1 @36:19
+│           ├── ITEM +8 : const char *
+│           │   └── CONV : const char * @36:24
+│           │       └── STRING "lit" : string @36:24
+│           ├── ITEM +16 : uint64
+│           │   └── CONV : uint64 = 3 @36:31
+│           │       └── INT 3 : int32 = 3 @36:31
+│           ├── ITEM +24 : int32
+│           │   └── INT 1 : int32 = 1 @36:36
+│           ├── ITEM +28 : int32
+│           │   └── INT 2 : int32 = 2 @36:39
+│           ├── ITEM +32 : int32
+│           │   └── INT 3 : int32 = 3 @36:42
+│           ├── ITEM +36 : int32
+│           │   └── INT 4 : int32 = 4 @36:45
+│           └── ITEM +40 : int32
+│               └── INT 5 : int32 = 5 @36:48
+├── DECL @37:1
+│   ├── NONE
+│   ├── SPECS @37:1
+│   │   └── STRUCT point @37:1
+│   └── INIT_DECL : struct point[5] @37:14
+│       ├── DECLARATOR pts : struct point[] @37:14
+│       │   └── ARRAY @37:17
+│       │       └── NONE
+│       └── INIT_LIST : struct point[5] @37:22
+│           ├── ITEM +0 : int32
+│           │   └── INT 1 : int32 = 1 @37:26
+│           ├── ITEM +4 : int32
+│           │   └── INT 2 : int32 = 2 @37:29
+│           ├── ITEM +8 : int32
+│           │   └── INT 3 : int32 = 3 @37:36
+│           ├── ITEM +12 : int32
+│           │   └── INT 4 : int32 = 4 @37:39
+│           ├── ITEM +32 : int32
+│           │   └── INT 5 : int32 = 5 @37:52
+│           └── ITEM +36 : int32
+│               └── INT 6 : int32 = 6 @37:55
+├── DECL @38:1
+│   ├── NONE
+│   ├── SPECS @38:1
+│   │   └── STRUCT point @38:1
+│   └── INIT_DECL : struct point[2] @38:14
+│       ├── DECLARATOR pts2 : struct point[2] @38:14
+│       │   └── ARRAY @38:18
+│       │       └── INT 2 : int32 = 2 @38:19
+│       └── INIT_LIST : struct point[2] @38:24
+│           ├── ITEM +0 : int32
+│           │   └── INT 1 : int32 = 1 @38:26
+│           ├── ITEM +4 : int32
+│           │   └── INT 2 : int32 = 2 @38:29
+│           ├── ITEM +8 : int32
+│           │   └── INT 3 : int32 = 3 @38:32
+│           └── ITEM +12 : int32
+│               └── INT 4 : int32 = 4 @38:35
+├── DECL @39:1
+│   ├── NONE
+│   ├── SPECS @39:1
+│   │   └── UNION num @39:1
+│   └── INIT_DECL : union num @39:11
+│       ├── DECLARATOR un : union num @39:11
+│       └── INIT_LIST : union num @39:16
+│           └── ITEM +0 : int32
+│               └── INT 5 : int32 = 5 @39:18
+├── DECL @40:1
+│   ├── NONE
+│   ├── SPECS @40:1
+│   │   └── UNION num @40:1
+│   └── INIT_DECL : union num @40:11
+│       ├── DECLARATOR un2 : union num @40:11
+│       └── INIT_LIST : union num @40:17
+│           └── ITEM +0 : float64
+│               └── FLOAT 2.5 : float64 = 2.5 @40:24
+├── DECL @41:1
+│   ├── NONE
+│   ├── SPECS @41:1
+│   │   └── STRUCT flags @41:1
+│   └── INIT_DECL : struct flags @41:14
+│       ├── DECLARATOR fl : struct flags @41:14
+│       └── INIT_LIST : struct flags @41:19
+│           ├── ITEM +0 : uint32 bits 0:3
+│           │   └── CONV : uint32 = 1 @41:21
+│           │       └── INT 1 : int32 = 1 @41:21
+│           ├── ITEM +0 : uint32 bits 3:5
+│           │   └── CONV : uint32 = 2 @41:24
+│           │       └── INT 2 : int32 = 2 @41:24
+│           └── ITEM +4 : uint32
+│               └── CONV : uint32 = 3 @41:27
+│                   └── INT 3 : int32 = 3 @41:27
+├── DECL @42:1
+│   ├── NONE
+│   ├── SPECS @42:1
+│   │   └── STRUCT anon @42:1
+│   └── INIT_DECL : struct anon @42:13
+│       ├── DECLARATOR an : struct anon @42:13
+│       └── INIT_LIST : struct anon @42:18
+│           ├── ITEM +0 : int32
+│           │   └── INT 1 : int32 = 1 @42:20
+│           └── ITEM +4 : int32
+│               └── INT 2 : int32 = 2 @42:23
+├── DECL @43:1
+│   ├── NONE
+│   ├── SPECS @43:1
+│   │   └── STRUCT anon @43:1
+│   └── INIT_DECL : struct anon @43:13
+│       ├── DECLARATOR an2 : struct anon @43:13
+│       └── INIT_LIST : struct anon @43:19
+│           └── ITEM +4 : int32
+│               └── INT 3 : int32 = 3 @43:26
+├── DECL @44:1
+│   ├── NONE
+│   ├── SPECS @44:1
+│   │   └── SPEC string @44:1
+│   └── INIT_DECL : string @44:8
+│       ├── DECLARATOR s0 : string @44:8
+│       └── STRING "hello" : string @44:13
+├── DECL @45:1
+│   ├── NONE
+│   ├── SPECS @45:1
+│   │   └── SPEC string @45:1
+│   └── INIT_DECL : string @45:8
+│       ├── DECLARATOR s1 : string @45:8
+│       └── INIT_LIST : string @45:13
+│           ├── ITEM +0 : const char *
+│           │   └── CONV : const char * @45:15
+│           │       └── STRING "ptr" : string @45:15
+│           └── ITEM +8 : uint64
+│               └── CONV : uint64 = 3 @45:22
+│                   └── INT 3 : int32 = 3 @45:22
+├── DECL @46:1
+│   ├── NONE
+│   ├── SPECS @46:1
+│   │   └── SPEC string @46:1
+│   └── INIT_DECL : string @46:8
+│       ├── DECLARATOR s2 : string @46:8
+│       └── INIT_LIST : string @46:13
+├── DECL @47:1
+│   ├── NONE
+│   ├── SPECS @47:1
+│   │   └── SPEC string @47:1
+│   └── INIT_DECL : string[3] @47:8
+│       ├── DECLARATOR names : string[] @47:8
+│       │   └── ARRAY @47:13
+│       │       └── NONE
+│       └── INIT_LIST : string[3] @47:18
+│           ├── ITEM +0 : string
+│           │   └── STRING "a" : string @47:20
+│           ├── ITEM +16 : string
+│           │   └── STRING "bc" : string @47:25
+│           └── ITEM +32 : string
+│               └── STRING "def" : string @47:31
+├── DECL @48:1
+│   ├── NONE
+│   ├── SPECS @48:1
+│   │   ├── SPEC const @48:1
+│   │   └── SPEC char @48:7
+│   └── INIT_DECL : const char *[3] @48:12
+│       ├── DECLARATOR cstrs : const char *[] @48:12
+│       │   ├── ARRAY @48:18
+│       │   │   └── NONE
+│       │   └── PTR @48:12
+│       └── INIT_LIST : const char *[3] @48:23
+│           ├── ITEM +0 : const char *
+│           │   └── CONV : const char * @48:25
+│           │       └── STRING "x" : string @48:25
+│           ├── ITEM +8 : const char *
+│           │   └── CONV : const char * @48:30
+│           │       └── STRING "y" : string @48:30
+│           └── ITEM +16 : const char *
+│               └── CONV : const char * = 0 @48:35
+│                   └── NULL : null = 0 @48:35
+├── DECL @49:1
+│   ├── NONE
+│   ├── SPECS @49:1
+│   │   ├── SPEC const @49:1
+│   │   └── SPEC char @49:7
+│   └── INIT_DECL : const char * @49:12
+│       ├── DECLARATOR nul : const char * @49:12
+│       │   └── PTR @49:12
+│       └── CONV : const char * = 0 @49:19
+│           └── NULL : null = 0 @49:19
+├── DECL @50:1
+│   ├── NONE
+│   ├── SPECS @50:1
+│   │   └── SPEC int32 @50:1
+│   └── INIT_DECL : int32 * @50:7
+│       ├── DECLARATOR ptr_to : int32 * @50:7
+│       │   └── PTR @50:7
+│       └── UNARY(&) : int32 * @50:17
+│           └── NAME one : int32 lv @50:18
+├── DECL @51:1
+│   ├── NONE
+│   ├── SPECS @51:1
+│   │   └── SPEC int32 @51:1
+│   └── INIT_DECL : int32 * @51:7
+│       ├── DECLARATOR elem : int32 * @51:7
+│       │   └── PTR @51:7
+│       └── UNARY(&) : int32 * @51:15
+│           └── INDEX : int32 lv @51:19
+│               ├── CONV : int32 * @51:16
+│               │   └── NAME arr : int32[4] lv @51:16
+│               └── CONV : int64 = 2 @51:20
+│                   └── INT 2 : int32 = 2 @51:20
+├── DECL @52:1
+│   ├── NONE
+│   ├── SPECS @52:1
+│   │   └── SPEC int32 @52:1
+│   └── INIT_DECL : int32 * @52:7
+│       ├── DECLARATOR decayed : int32 * @52:7
+│       │   └── PTR @52:7
+│       └── CONV : int32 * @52:18
+│           └── NAME arr : int32[4] lv @52:18
+├── DECL @53:1
+│   ├── NONE
+│   ├── SPECS @53:1
+│   │   ├── SPEC const @53:1
+│   │   └── SPEC char @53:7
+│   └── INIT_DECL : const char * @53:12
+│       ├── DECLARATOR lit_ptr : const char * @53:12
+│       │   └── PTR @53:12
+│       └── CONV : const char * @53:23
+│           └── STRING "p" : string @53:23
+├── DECL @54:1
+│   ├── NONE
+│   ├── SPECS @54:1
+│   │   └── SPEC int32 @54:1
+│   └── INIT_DECL : int32 (*)(int32) @54:7
+│       ├── DECLARATOR fn_ptr : int32 (*)(int32) @54:7
+│       │   ├── PTR @54:8
+│       │   └── FUNCTION @54:16
+│       │       └── PARAM @54:17
+│       │           ├── NONE
+│       │           ├── SPECS @54:17
+│       │           │   └── SPEC int32 @54:17
+│       │           └── DECLARATOR @54:22
+│       └── CONV : int32 (*)(int32) = 0 @54:26
+│           └── NULL : null = 0 @54:26
+├── DECL @55:1
+│   ├── NONE
+│   ├── SPECS @55:1
+│   │   └── SPEC void @55:1
+│   └── INIT_DECL : void * @55:6
+│       ├── DECLARATOR vp : void * @55:6
+│       │   └── PTR @55:6
+│       └── CONV : void * @55:12
+│           └── UNARY(&) : struct point * @55:12
+│               └── NAME named : struct point lv @55:13
+├── DECL @56:1
+│   ├── NONE
+│   ├── SPECS @56:1
+│   │   └── SPEC int32 @56:1
+│   └── INIT_DECL : int32 * @56:7
+│       ├── DECLARATOR offset : int32 * @56:7
+│       │   └── PTR @56:7
+│       └── BINARY(+) : int32 * @56:25
+│           ├── UNARY(&) : int32 * @56:17
+│           │   └── INDEX : int32 lv @56:21
+│           │       ├── CONV : int32 * @56:18
+│           │       │   └── NAME arr : int32[4] lv @56:18
+│           │       └── CONV : int64 = 1 @56:22
+│           │           └── INT 1 : int32 = 1 @56:22
+│           └── CONV : int64 = 2 @56:27
+│               └── INT 2 : int32 = 2 @56:27
+├── DECL @57:1
+│   ├── NONE
+│   ├── SPECS @57:1
+│   │   └── SPEC int64 @57:1
+│   └── INIT_DECL : int64 @57:7
+│       ├── DECLARATOR addr_int : int64 @57:7
+│       └── CAST : int64 @57:18
+│           ├── TYPE_NAME : int64 @57:19
+│           │   ├── SPECS @57:19
+│           │   │   └── SPEC int64 @57:19
+│           │   └── DECLARATOR @57:24
+│           └── UNARY(&) : int32 * @57:25
+│               └── NAME one : int32 lv @57:26
+├── DECL @58:1
+│   ├── NONE
+│   ├── SPECS @58:1
+│   │   └── SPEC int32 @58:1
+│   └── INIT_DECL : int32 @58:7
+│       ├── DECLARATOR enumv : int32 @58:7
+│       └── BINARY(+) : int32 = 3 @58:19
+│           ├── CONV : int32 = 2 @58:15
+│           │   └── NAME TWO : enum e = 2 @58:15
+│           └── CONV : int32 = 1 @58:21
+│               └── NAME ONE : enum e = 1 @58:21
+├── DECL @59:1
+│   ├── NONE
+│   ├── SPECS @59:1
+│   │   └── SPEC usize @59:1
+│   └── INIT_DECL : uint64 @59:7
+│       ├── DECLARATOR sz : uint64 @59:7
+│       └── SIZEOF : uint64 = 48 @59:12
+│           └── TYPE_NAME : struct mix @59:19
+│               ├── SPECS @59:19
+│               │   └── STRUCT mix @59:19
+│               └── DECLARATOR @59:29
+├── DECL @60:1
+│   ├── NONE
+│   ├── SPECS @60:1
+│   │   └── SPEC float32 @60:1
+│   └── INIT_DECL : float32[2] @60:9
+│       ├── DECLARATOR fl32 : float32[2] @60:9
+│       │   └── ARRAY @60:13
+│       │       └── INT 2 : int32 = 2 @60:14
+│       └── INIT_LIST : float32[2] @60:19
+│           ├── ITEM +0 : float32
+│           │   └── CONV : float32 = 1 @60:21
+│           │       └── INT 1 : int32 = 1 @60:21
+│           └── ITEM +4 : float32
+│               └── CONV : float32 = 2.5 @60:24
+│                   └── FLOAT 2.5 : float64 = 2.5 @60:24
+├── DECL @61:1
+│   ├── NONE
+│   ├── SPECS @61:1
+│   │   └── SPEC bool @61:1
+│   └── INIT_DECL : bool[2] @61:6
+│       ├── DECLARATOR flags_b : bool[2] @61:6
+│       │   └── ARRAY @61:13
+│       │       └── INT 2 : int32 = 2 @61:14
+│       └── INIT_LIST : bool[2] @61:19
+│           ├── ITEM +0 : bool
+│           │   └── BOOL true : bool = true @61:21
+│           └── ITEM +1 : bool
+│               └── CONV : bool = true @61:27
+│                   └── INT 1 : int32 = 1 @61:27
+├── DECL @62:1
+│   ├── NONE
+│   ├── SPECS @62:1
+│   │   └── SPEC rune @62:1
+│   └── INIT_DECL : rune[2] @62:6
+│       ├── DECLARATOR runes : rune[] @62:6
+│       │   └── ARRAY @62:11
+│       │       └── NONE
+│       └── INIT_LIST : rune[2] @62:16
+│           ├── ITEM +0 : rune
+│           │   └── CHAR 'a' : rune = 97 @62:18
+│           └── ITEM +4 : rune
+│               └── CONV : rune = 8364 @62:23
+│                   └── INT 0x20ac : int32 = 8364 @62:23
+└── FUNC : void (int32, struct point) @64:1
+    ├── NONE
+    ├── SPECS @64:1
+    │   └── SPEC void @64:1
+    ├── DECLARATOR locals : void (int32, struct point) @64:6
+    │   └── FUNCTION @64:12
+    │       ├── PARAM @64:13
+    │       │   ├── NONE
+    │       │   ├── SPECS @64:13
+    │       │   │   └── SPEC int32 @64:13
+    │       │   └── DECLARATOR n : int32 @64:19
+    │       └── PARAM @64:22
+    │           ├── NONE
+    │           ├── SPECS @64:22
+    │           │   └── STRUCT point @64:22
+    │           └── DECLARATOR p : struct point @64:35
+    └── BLOCK @64:38
+        ├── DECL @65:5
+        │   ├── NONE
+        │   ├── SPECS @65:5
+        │   │   └── SPEC int32 @65:5
+        │   ├── INIT_DECL : int32 @65:11
+        │   │   ├── DECLARATOR a : int32 @65:11
+        │   │   └── NAME n : int32 lv @65:15
+        │   └── INIT_DECL : int32[3] @65:18
+        │       ├── DECLARATOR b : int32[3] @65:18
+        │       │   └── ARRAY @65:19
+        │       │       └── INT 3 : int32 = 3 @65:20
+        │       └── INIT_LIST : int32[3] @65:25
+        │           ├── ITEM +0 : int32
+        │           │   └── NAME n : int32 lv @65:27
+        │           ├── ITEM +4 : int32
+        │           │   └── BINARY(+) : int32 @65:32
+        │           │       ├── NAME n : int32 lv @65:30
+        │           │       └── INT 1 : int32 = 1 @65:34
+        │           └── ITEM +8 : int32
+        │               └── BINARY(*) : int32 @65:39
+        │                   ├── NAME n : int32 lv @65:37
+        │                   └── INT 2 : int32 = 2 @65:41
+        ├── DECL @66:5
+        │   ├── NONE
+        │   ├── SPECS @66:5
+        │   │   └── STRUCT point @66:5
+        │   ├── INIT_DECL : struct point @66:18
+        │   │   ├── DECLARATOR q : struct point @66:18
+        │   │   └── NAME p : struct point lv @66:22
+        │   ├── INIT_DECL : struct point @66:25
+        │   │   ├── DECLARATOR r : struct point @66:25
+        │   │   └── INIT_LIST : struct point @66:29
+        │   │       ├── ITEM +0 : int32
+        │   │       │   └── NAME n : int32 lv @66:31
+        │   │       └── ITEM +4 : int32
+        │   │           └── MEMBER y : int32 lv @66:35
+        │   │               └── NAME p : struct point lv @66:34
+        │   └── INIT_DECL : struct point @66:41
+        │       ├── DECLARATOR t : struct point @66:41
+        │       └── INIT_LIST : struct point @66:45
+        │           └── ITEM +4 : int32
+        │               └── NAME n : int32 lv @66:52
+        ├── DECL @67:5
+        │   ├── NONE
+        │   ├── SPECS @67:5
+        │   │   └── STRUCT line @67:5
+        │   └── INIT_DECL : struct line @67:17
+        │       ├── DECLARATOR l : struct line @67:17
+        │       └── INIT_LIST : struct line @67:21
+        │           ├── ITEM +0 : struct point
+        │           │   └── NAME p : struct point lv @67:23
+        │           └── ITEM +8 : struct point
+        │               └── NAME q : struct point lv @67:26
+        ├── DECL @68:5
+        │   ├── NONE
+        │   ├── SPECS @68:5
+        │   │   └── STRUCT line @68:5
+        │   └── INIT_DECL : struct line @68:17
+        │       ├── DECLARATOR l2 : struct line @68:17
+        │       └── INIT_LIST : struct line @68:22
+        │           ├── ITEM +0 : int32
+        │           │   └── NAME n : int32 lv @68:26
+        │           ├── ITEM +4 : int32
+        │           │   └── NAME n : int32 lv @68:29
+        │           └── ITEM +8 : struct point
+        │               └── NAME q : struct point lv @68:34
+        ├── DECL @69:5
+        │   ├── NONE
+        │   ├── SPECS @69:5
+        │   │   └── SPEC string @69:5
+        │   └── INIT_DECL : string @69:12
+        │       ├── DECLARATOR s : string @69:12
+        │       └── STRING "local" : string @69:16
+        ├── DECL @70:5
+        │   ├── NONE
+        │   ├── SPECS @70:5
+        │   │   ├── SPEC const @70:5
+        │   │   └── SPEC char @70:11
+        │   └── INIT_DECL : const char * @70:16
+        │       ├── DECLARATOR c : const char * @70:16
+        │       │   └── PTR @70:16
+        │       └── CONV : const char * @70:21
+        │           └── STRING "also" : string @70:21
+        ├── DECL @71:5
+        │   ├── NONE
+        │   ├── SPECS @71:5
+        │   │   └── SPEC char @71:5
+        │   └── INIT_DECL : char[16] @71:10
+        │       ├── DECLARATOR buf : char[16] @71:10
+        │       │   └── ARRAY @71:13
+        │       │       └── INT 16 : int32 = 16 @71:14
+        │       └── STRING "tmp" : char[16] @71:20
+        ├── DECL @72:5
+        │   ├── NONE
+        │   ├── SPECS @72:5
+        │   │   └── SPEC int32 @72:5
+        │   └── INIT_DECL : int32[2][2] @72:11
+        │       ├── DECLARATOR g : int32[2][2] @72:11
+        │       │   ├── ARRAY @72:12
+        │       │   │   └── INT 2 : int32 = 2 @72:13
+        │       │   └── ARRAY @72:15
+        │       │       └── INT 2 : int32 = 2 @72:16
+        │       └── INIT_LIST : int32[2][2] @72:21
+        │           ├── ITEM +0 : int32
+        │           │   └── NAME n : int32 lv @72:25
+        │           ├── ITEM +8 : int32
+        │           │   └── INT 0 : int32 = 0 @72:32
+        │           └── ITEM +12 : int32
+        │               └── NAME n : int32 lv @72:35
+        ├── DECL @73:5
+        │   ├── NONE
+        │   ├── SPECS @73:5
+        │   │   ├── SPEC static @73:5
+        │   │   └── SPEC int32 @73:12
+        │   └── INIT_DECL : int32 @73:18
+        │       ├── DECLARATOR counter : int32 @73:18
+        │       └── INT 5 : int32 = 5 @73:28
+        ├── DECL @74:5
+        │   ├── NONE
+        │   ├── SPECS @74:5
+        │   │   ├── SPEC static @74:5
+        │   │   ├── SPEC const @74:12
+        │   │   └── SPEC char @74:18
+        │   └── INIT_DECL : const char * @74:23
+        │       ├── DECLARATOR label : const char * @74:23
+        │       │   └── PTR @74:23
+        │       └── CONV : const char * @74:32
+        │           └── STRING "static" : string @74:32
+        ├── DECL @75:5
+        │   ├── NONE
+        │   ├── SPECS @75:5
+        │   │   ├── SPEC static @75:5
+        │   │   └── STRUCT point @75:12
+        │   └── INIT_DECL : struct point @75:25
+        │       ├── DECLARATOR sp : struct point @75:25
+        │       └── INIT_LIST : struct point @75:30
+        │           ├── ITEM +0 : int32
+        │           │   └── INT 1 : int32 = 1 @75:32
+        │           └── ITEM +4 : int32
+        │               └── INT 2 : int32 = 2 @75:35
+        ├── DECL @76:5
+        │   ├── NONE
+        │   ├── SPECS @76:5
+        │   │   └── STRUCT point @76:5
+        │   └── INIT_DECL : struct point * @76:18
+        │       ├── DECLARATOR pp : struct point * @76:18
+        │       │   └── PTR @76:18
+        │       └── UNARY(&) : struct point * @76:24
+        │           └── NAME q : struct point lv @76:25
+        ├── DECL @77:5
+        │   ├── NONE
+        │   ├── SPECS @77:5
+        │   │   └── STRUCT point @77:5
+        │   └── INIT_DECL : struct point @77:18
+        │       ├── DECLARATOR lit : struct point @77:18
+        │       └── COMPOUND_LIT : struct point lv @77:24
+        │           ├── TYPE_NAME : struct point @77:25
+        │           │   ├── SPECS @77:25
+        │           │   │   └── STRUCT point @77:25
+        │           │   └── DECLARATOR @77:37
+        │           └── INIT_LIST : struct point @77:38
+        │               ├── ITEM +0 : int32
+        │               │   └── NAME n : int32 lv @77:40
+        │               └── ITEM +4 : int32
+        │                   └── NAME n : int32 lv @77:43
+        ├── DECL @78:5
+        │   ├── NONE
+        │   ├── SPECS @78:5
+        │   │   └── SPEC int32 @78:5
+        │   └── INIT_DECL : int32 * @78:11
+        │       ├── DECLARATOR ip : int32 * @78:11
+        │       │   └── PTR @78:11
+        │       └── CONV : int32 * @78:17
+        │           └── COMPOUND_LIT : int32[3] lv @78:17
+        │               ├── TYPE_NAME : int32[] @78:18
+        │               │   ├── SPECS @78:18
+        │               │   │   └── SPEC int32 @78:18
+        │               │   └── DECLARATOR @78:23
+        │               │       └── ARRAY @78:23
+        │               │           └── NONE
+        │               └── INIT_LIST : int32[3] @78:26
+        │                   ├── ITEM +0 : int32
+        │                   │   └── INT 1 : int32 = 1 @78:28
+        │                   ├── ITEM +4 : int32
+        │                   │   └── INT 2 : int32 = 2 @78:31
+        │                   └── ITEM +8 : int32
+        │                       └── INT 3 : int32 = 3 @78:34
+        ├── DECL @79:5
+        │   ├── NONE
+        │   ├── SPECS @79:5
+        │   │   └── SPEC uint8 @79:5
+        │   └── INIT_DECL : uint8[3] @79:11
+        │       ├── DECLARATOR sz2 : uint8[] @79:11
+        │       │   └── ARRAY @79:14
+        │       │       └── NONE
+        │       └── INIT_LIST : uint8[3] @79:19
+        │           ├── ITEM +0 : uint8
+        │           │   └── CONV : uint8 = 1 @79:21
+        │           │       └── INT 1 : int32 = 1 @79:21
+        │           ├── ITEM +1 : uint8
+        │           │   └── CONV : uint8 = 2 @79:24
+        │           │       └── INT 2 : int32 = 2 @79:24
+        │           └── ITEM +2 : uint8
+        │               └── CONV : uint8 = 3 @79:27
+        │                   └── INT 3 : int32 = 3 @79:27
+        ├── STATIC_ASSERT @80:5
+        │   ├── BINARY(==) : bool = true @80:31
+        │   │   ├── SIZEOF : uint64 = 3 @80:19
+        │   │   │   └── NAME sz2 : uint8[3] lv @80:26
+        │   │   └── CONV : uint64 = 3 @80:34
+        │   │       └── INT 3 : int32 = 3 @80:34
+        │   └── NONE
+        └── ASSIGN(=) : int32 @81:7
+            ├── NAME a : int32 lv @81:5
+            └── BINARY(+) : int32 @81:24
+                ├── BINARY(+) : int32 @81:14
+                │   ├── INDEX : int32 lv @81:10
+                │   │   ├── CONV : int32 * @81:9
+                │   │   │   └── NAME b : int32[3] lv @81:9
+                │   │   └── CONV : int64 = 0 @81:11
+                │   │       └── INT 0 : int32 = 0 @81:11
+                │   └── INDEX : int32 lv @81:20
+                │       ├── CONV : int32 * @81:17
+                │       │   └── INDEX : int32[2] lv @81:17
+                │       │       ├── CONV : int32 (*)[2] @81:16
+                │       │       │   └── NAME g : int32[2][2] lv @81:16
+                │       │       └── CONV : int64 = 1 @81:18
+                │       │           └── INT 1 : int32 = 1 @81:18
+                │       └── CONV : int64 = 1 @81:21
+                │           └── INT 1 : int32 = 1 @81:21
+                └── NAME counter : int32 lv @81:26
+exit 0

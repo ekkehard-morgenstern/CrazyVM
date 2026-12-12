@@ -1,0 +1,14 @@
+tests/cz/sema/err_decl3.cz:2:7: error: a function cannot have an initializer
+tests/cz/sema/err_decl3.cz:3:14: error: an extern declaration cannot have an initializer
+tests/cz/sema/err_decl3.cz:4:15: error: a typedef cannot have an initializer
+tests/cz/sema/err_decl3.cz:5:9: error: an array element cannot have type 'int32 (void)'
+tests/cz/sema/err_decl3.cz:7:13: error: a function cannot return 'int32[2]'
+tests/cz/sema/err_decl3.cz:8:20: error: extern "module" only applies to functions
+tests/cz/sema/err_decl3.cz:9:14: error: 'inline' only applies to functions
+tests/cz/sema/err_decl3.cz:12:1: error: static assertion failed: int32 must be 4 bytes
+tests/cz/sema/err_decl3.cz:13:1: error: static assertion failed
+tests/cz/sema/err_decl3.cz:14:15: error: 'not_declared' is not declared
+tests/cz/sema/err_decl3.cz:16:1: error: 'restrict' only applies to pointers
+tests/cz/sema/err_decl3.cz:10:32: error: redeclaration of 'q'
+tests/cz/sema/err_decl3.cz:11:17: error: assignment needs a variable or other assignable place, not an expression of type 'void (void)'
+exit 1

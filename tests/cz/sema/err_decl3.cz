@@ -1,0 +1,16 @@
+// Declaration errors: initializers, storage, assertions
+int32 q7(void) = 3;
+extern int32 ev = 1;
+typedef int32 td = 5;
+int32 fa[3](void);
+int32 (*fr(void))[3] ;
+int32 retarr(void)[2];
+extern "env" int32 not_a_func;
+inline int32 inl_var;
+void f5(void) { int32 q; int32 q; }
+void f6(void) { f6 = 0; }
+static_assert(sizeof(int32) == 5, "int32 must be 4 bytes");
+static_assert(0);
+static_assert(not_declared);
+const int32 c1;
+restrict int32 r1;

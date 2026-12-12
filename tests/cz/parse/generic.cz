@@ -1,0 +1,11 @@
+// Generic declarations, explicit instances and type arguments.
+generic[T] T max(T a, T b) { return a > b ? a : b; }
+generic[T, U] struct pair { T first; U second; };
+generic[T] struct list { T *items; usize count; struct list[T] *next; };
+typedef struct pair[int32, string] entry;
+struct list[int32] global_list;
+int32 use(struct list[float64] *p) {
+    int32 a[3];
+    struct pair[int8, struct pair[bool, char]] x;
+    return max[int32](1, 2) + a[1] + max[struct pair[int32, int32] *](null, null)->first + sizeof(struct list[int32]);
+}

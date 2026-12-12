@@ -1,0 +1,32 @@
+file tests/cz/lex/cpp_inc.h
+2:1 pragma "cvm profile native"
+3:1 keyword const
+3:7 keyword int
+3:11 ident LIMIT_VALUE
+3:23 punct =
+3:25 int 9 = 9
+3:26 punct ;
+file tests/cz/lex/cpp.cz
+5:1 keyword int
+5:5 ident main
+5:9 punct (
+5:10 keyword void
+5:14 punct )
+5:16 punct {
+6:5 keyword return
+6:12 punct (
+6:13 punct (
+6:14 ident LIMIT_VALUE
+6:25 punct )
+6:27 punct *
+6:29 punct (
+6:30 ident LIMIT_VALUE
+6:41 punct )
+6:42 punct )
+7:9 punct +
+7:11 keyword sizeof
+7:18 string "hello from cpp" (14 bytes)
+7:37 punct ;
+8:1 punct }
+9:1 eof
+exit 0

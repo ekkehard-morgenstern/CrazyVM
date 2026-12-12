@@ -1,0 +1,30 @@
+//!n
+// Host imports, exports, entry point, pragmas, function references passed to the host.
+#pragma cvm profile native
+#pragma cvm flags auto_poll
+
+extern "test" int64 apply(int64 fn, int64 x);
+extern "test" void fail(int32 code);
+
+int64 dbl(int64 x) { return x * 2; }
+int32 neg(int32 x) { return -x; }
+static int32 counter = 5;
+
+[[export]] int64 via_host(int64 x) { return apply((int64)dbl, x) + 1; }
+[[export]] int64 via_host2(int64 x) { return apply((int64)dbl, apply((int64)dbl, x)); }
+[[export]] void boom(int32 c) { fail(c); }
+[[export("renamed")]] int32 original(int32 a) { return a + counter; }
+[[export]] int32 bump_counter(void) { return ++counter; }
+[[entry]] [[export]] int32 start(void) { return 77; }
+int32 loop(int32 n) { int32 s = 0; for (int32 i = 0; i < n; i++) s += i; return s; }
+[[export]] int32 loop_export(int32 n) { return loop(n); }
+
+//!v call via_host(21) => 43
+//!v call via_host2(5) => 20
+//!v call boom(7) => trap HOST 7
+//!v call renamed(10) => 15
+//!v call bump_counter() => 6
+//!v call bump_counter() => 7
+//!v call start() => 77
+//!v call loop_export(100) => 4950
+//!v call dbl(4) => 8

@@ -1,0 +1,68 @@
+tests/cz/parse/err_stmt.cz:2:8: error: expected '(' after 'if', found identifier 'a'
+tests/cz/parse/err_stmt.cz:3:14: error: expected an expression, found ';'
+tests/cz/parse/err_stmt.cz:4:27: error: expected ';' after the loop condition, found identifier 'i'
+tests/cz/parse/err_stmt.cz:5:10: error: expected a label after 'goto'
+tests/cz/parse/err_stmt.cz:6:7: error: expected a member name after '.'
+tests/cz/parse/err_stmt.cz:7:5: error: #pragma is only allowed at file scope
+tests/cz/parse/err_stmt.cz:8:5: error: 'import' is only allowed at file scope
+tests/cz/parse/err_stmt.cz:10:1: error: expected ';' after the expression, found '}'
+tests/cz/parse/err_stmt.cz:11:25: error: expected ';' after the return value, found '}'
+UNIT tests/cz/parse/err_stmt.cz
+├── FUNC @1:1
+│   ├── NONE
+│   ├── SPECS @1:1
+│   │   └── SPEC void @1:1
+│   ├── DECLARATOR f @1:6
+│   │   └── FUNCTION @1:7
+│   │       └── PARAM @1:8
+│   │           ├── NONE
+│   │           ├── SPECS @1:8
+│   │           │   └── SPEC int @1:8
+│   │           └── DECLARATOR a @1:12
+│   └── BLOCK @1:15
+│       ├── IF @2:5
+│       │   ├── ERROR @2:8
+│       │   ├── ERROR @2:8
+│       │   └── NONE
+│       ├── ASSIGN(=) @3:7
+│       │   ├── NAME a @3:5
+│       │   └── BINARY(+) @3:12
+│       │       ├── INT 1 @3:10
+│       │       └── ERROR @3:14
+│       ├── FOR @4:5
+│       │   ├── DECL @4:10
+│       │   │   ├── NONE
+│       │   │   ├── SPECS @4:10
+│       │   │   │   └── SPEC int @4:10
+│       │   │   └── INIT_DECL @4:14
+│       │   │       ├── DECLARATOR i @4:14
+│       │   │       └── INT 0 @4:18
+│       │   ├── BINARY(<) @4:23
+│       │   │   ├── NAME i @4:21
+│       │   │   └── INT 3 @4:25
+│       │   ├── NONE
+│       │   └── ERROR @4:27
+│       ├── GOTO @5:5
+│       ├── NAME x @6:5
+│       ├── EMPTY @7:5
+│       ├── ERROR @8:5
+│       └── ASSIGN(=) @9:7
+│           ├── NAME a @9:5
+│           └── INT 1 @9:9
+├── FUNC @11:1
+│   ├── NONE
+│   ├── SPECS @11:1
+│   │   └── SPEC void @11:1
+│   ├── DECLARATOR g @11:6
+│   │   └── FUNCTION @11:7
+│   └── BLOCK @11:14
+│       └── RETURN @11:16
+│           └── INT 1 @11:23
+└── DECL @12:1
+    ├── NONE
+    ├── SPECS @12:1
+    │   └── SPEC int @12:1
+    └── INIT_DECL @12:5
+        ├── DECLARATOR after @12:5
+        └── INT 1 @12:13
+exit 1

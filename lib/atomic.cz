@@ -1,0 +1,55 @@
+/*
+    CrazyVM - A VM that doesn't want to be a VM
+    Copyright (C) 2026  Ekkehard Morgenstern
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+    CONTACT INFO:
+        E-Mail: ekkehard@ekkehardmorgenstern.de
+        Mail: Ekkehard Morgenstern, Mozartstr. 1, D-76744 Woerth am Rhein,
+              Germany, Europe
+*/
+
+// Checked arithmetic and atomics: each function is one VM instruction (see 03-instruction-set.md, rows 0x8 and 0xE).
+// The checked forms work on int64 and trap OVERFLOW on signed overflow. Atomics use sequentially consistent
+// order unless the name says otherwise; the address must be aligned to the access size.
+
+[[builtin("addt")]] int64 add_checked(int64 a, int64 b);
+[[builtin("subt")]] int64 sub_checked(int64 a, int64 b);
+[[builtin("mult")]] int64 mul_checked(int64 a, int64 b);
+[[builtin("trap_overflow")]] void trap_overflow();
+
+[[builtin("ald.l.sc")]] int64 atomic_load64(int64 *p);
+[[builtin("ald.l.acq")]] int64 atomic_load64_acq(int64 *p);
+[[builtin("ast.l.sc")]] void atomic_store64(int64 *p, int64 v);
+[[builtin("ast.l.rel")]] void atomic_store64_rel(int64 *p, int64 v);
+[[builtin("axchg.l")]] int64 atomic_swap64(int64 *p, int64 v);
+[[builtin("aadd.l")]] int64 atomic_add64(int64 *p, int64 v);
+[[builtin("aand.l")]] int64 atomic_and64(int64 *p, int64 v);
+[[builtin("aor.l")]] int64 atomic_or64(int64 *p, int64 v);
+[[builtin("axor.l")]] int64 atomic_xor64(int64 *p, int64 v);
+[[builtin("acas.l")]] int64 atomic_cas64(int64 *p, int64 expected, int64 desired);
+
+[[builtin("ald.w.sc")]] uint32 atomic_load32(uint32 *p);
+[[builtin("ast.w.sc")]] void atomic_store32(uint32 *p, uint32 v);
+[[builtin("axchg.w")]] uint32 atomic_swap32(uint32 *p, uint32 v);
+[[builtin("aadd.w")]] uint32 atomic_add32(uint32 *p, uint32 v);
+[[builtin("aand.w")]] uint32 atomic_and32(uint32 *p, uint32 v);
+[[builtin("aor.w")]] uint32 atomic_or32(uint32 *p, uint32 v);
+[[builtin("axor.w")]] uint32 atomic_xor32(uint32 *p, uint32 v);
+[[builtin("acas.w")]] uint32 atomic_cas32(uint32 *p, uint32 expected, uint32 desired);
+
+[[builtin("fence.sc")]] void fence();
+[[builtin("wait")]] int32 futex_wait(uint32 *p, uint32 expected, int64 timeout_ns);
+[[builtin("notify")]] int32 futex_notify(uint32 *p, int32 count);

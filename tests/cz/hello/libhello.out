@@ -1,0 +1,8 @@
+-- standard library --
+2 + 40 = 42
+pi ~ 3.1416, e ~ 2.718, big = 18446744073709551615
+[    ab] [cd    ] [0000beef] [€]
+fig, pear, kiwi, apple, banana
+copied into an arena (20 bytes, 20 used)
+parsed -1234
+sqrt(2) = 1.414214, gcd = 12, 2^40 = 1099511627776

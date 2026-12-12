@@ -1,0 +1,27 @@
+tests/cz/sema/imports.cz:27:3: warning: unknown attribute 'noalias' ignored
+struct vec  size 16  align 8
+  +0    x : float64
+  +8    y : float64
+enum <anonymous> : int32 { SHAPE_MAX = 16 }
+func dot : float64 (struct vec, struct vec) export "cz_dot"
+var hidden_counter : int32 static
+var shared_limit : const int32 = 100
+var origin : struct vec
+var shapes : struct vec[16]
+var limit_array : int32[100]
+func length2 : float64 (struct vec) export pure
+func start : int32 (void) export "cz_main" entry
+func log_value : void (int64) extern declared import "env"
+func clock_ticks : int32 (void) extern declared import "env" pure noalloc
+func wait : void (int32) extern declared import "env" may_trap
+func abort_now : void (void) declared noreturn
+var cache_line : uint8[64] align 64
+var aligned_int : int32 static align 8
+var table : const int32[3] readonly
+var ignored : int32
+func host_calls : void (void)
+pragma "cvm profile sandbox"
+pragma "cvm memory 16, 256"
+pragma "cvm stack 256"
+pragma "cvm flags deterministic auto_poll"
+exit 0

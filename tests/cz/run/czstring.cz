@@ -1,0 +1,102 @@
+// The string type: literals, indexing, slices, comparison, passing (milestone 5).
+// Strings are not C, so every expectation is for the VM only (computed by hand).
+string g_hello = "hello";
+string g_arr[3] = { "ab", "cde", "" };
+struct Rec { int32 id; string name; };
+struct Rec g_rec = { 7, "bob" };
+
+static string suffix(string s, usize n) { return s[n:]; }
+static usize sum_len(string a, string b, string c, string d) { return a.len + b.len * 10 + c.len * 100 + d.len * 1000; }
+static int64 big(int32 a, string s1, string s2, string s3, int32 b) {
+    return a + s1.len * 10 + s2.len * 100 + s3.len * 1000 + b * 10000 + s3[0] * 100000;
+}
+static string pick(int32 i) { return i ? "yes" : "no"; }
+static string same(string s) { return s; }
+
+[[export]] int64 s_len(int32 k) { string s = "hello"; return s.len * 10 + g_hello.len + "xyz".len + k; }
+//!v call s_len(0) => 58
+//!v call s_len(4) => 62
+
+[[export]] int64 s_index(int32 i) { return g_hello[i]; }
+//!v call s_index(0) => 104
+//!v call s_index(1) => 101
+//!v call s_index(4) => 111
+//!v call s_index(5) => trap BOUNDS
+//!v call s_index(-1) => trap BOUNDS
+
+[[export]] int64 s_slice(int32 a, int32 b) {
+    string s = g_hello[a:b];
+    return s.len * 100 + (s.len ? s[0] : 0);
+}
+//!v call s_slice(1, 3) => 301
+//!v call s_slice(0, 5) => 604
+//!v call s_slice(2, 2) => 0
+//!v call s_slice(5, 5) => 0
+//!v call s_slice(3, 10) => trap BOUNDS
+//!v call s_slice(4, 2) => trap BOUNDS
+//!v call s_slice(6, 6) => trap BOUNDS
+
+[[export]] int64 s_open(int32 k) { return suffix(g_hello, k).len * 10 + g_hello[:k].len + g_hello[k:][0]; }
+//!v call s_open(0) => 154
+//!v call s_open(2) => 140
+//!v call s_open(5) => trap BOUNDS
+
+[[export]] int32 s_cmp(int32 w) {
+    string a = "abc", b = "abd", c = "ab", d = "abc";
+    int32 r = 0;
+    if (a == d) r |= 1;
+    if (a != b) r |= 2;
+    if (a < b) r |= 4;
+    if (c < a) r |= 8;
+    if (a > c) r |= 16;
+    if (a <= d) r |= 32;
+    if (a >= d) r |= 64;
+    if (!(b <= a)) r |= 128;
+    if (a == c) r |= 256;
+    if ("" < a) r |= 512;
+    if ("\xff" > a) r |= 1024;
+    if ("a\0b" != "a\0c") r |= 2048;
+    if ("a\0b".len == 3) r |= 4096;
+    return r + w;
+}
+//!v call s_cmp(0) => 7935
+
+[[export]] int64 s_data(int32 i) { return g_arr[i].len * 100 + g_rec.name.len * 10 + g_rec.id + g_rec.name[1]; }
+//!v call s_data(0) => 348
+//!v call s_data(1) => 448
+//!v call s_data(2) => 148
+
+[[export]] int64 s_args(int32 k) { return sum_len("a", "bb", "ccc", "dddd") + k; }
+//!v call s_args(0) => 4321
+[[export]] int64 s_big(int32 k) { return big(1 + k, "x", "yy", "zzz", 2); }
+//!v call s_big(0) => 12223211
+
+[[export]] int64 s_ret(int32 i) { return pick(i).len * 10 + pick(i)[0]; }
+//!v call s_ret(1) => 151
+//!v call s_ret(0) => 130
+
+[[export]] int64 s_lit(int32 k) {
+    string s = (string){ g_hello.ptr + 1, 3 };
+    const char *p = g_hello.ptr, *q = "xyz";
+    return s.len * 10 + s[2] + p[1] + q[2] + k;
+}
+//!v call s_lit(0) => 361
+
+[[export]] int64 s_assign(int32 k) {
+    string s = "ab";
+    s = "cde";
+    s = s[1:];
+    string t = same(s);
+    return t.len * 1000 + t[1] + k;
+}
+//!v call s_assign(0) => 2101
+
+[[export]] int64 s_hash(int32 k) {
+    int64 h = 0;
+    for (usize i = 0; i < g_hello.len; i++) h = h * 31 + g_hello[i];
+    return h + k;
+}
+//!v call s_hash(0) => 99162322
+
+[[export]] int64 s_nest(int32 k) { return g_hello[1:4][1:2][0] + k; }
+//!v call s_nest(0) => 108

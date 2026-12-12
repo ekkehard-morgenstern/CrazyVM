@@ -1,0 +1,112 @@
+/*
+    CrazyVM - A VM that doesn't want to be a VM
+    Copyright (C) 2026  Ekkehard Morgenstern
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+    CONTACT INFO:
+        E-Mail: ekkehard@ekkehardmorgenstern.de
+        Mail: Ekkehard Morgenstern, Mozartstr. 1, D-76744 Woerth am Rhein,
+              Germany, Europe
+*/
+
+/* The syntax rules of 08-language.ebnf (part 2), in grammar order.
+ * CZ_RULE(name): rule CZ_R_name. The parser counts each rule it applies,
+ * and test_czparse checks that this list matches the grammar file and that
+ * the test corpus applies every rule. */
+#ifndef CZ_RULE
+#define CZ_RULE(name)
+#endif
+
+CZ_RULE(translation_unit)
+CZ_RULE(external_item)
+CZ_RULE(import_declaration)
+CZ_RULE(static_assertion)
+CZ_RULE(generic_declaration)
+CZ_RULE(external_declaration)
+CZ_RULE(declaration_rest)
+CZ_RULE(attributes)
+CZ_RULE(attribute_group)
+CZ_RULE(attribute)
+CZ_RULE(attribute_argument)
+CZ_RULE(declaration)
+CZ_RULE(init_declarator)
+CZ_RULE(declaration_specifiers)
+CZ_RULE(declaration_specifier)
+CZ_RULE(storage_class_specifier)
+CZ_RULE(type_qualifier)
+CZ_RULE(function_specifier)
+CZ_RULE(type_specifier)
+CZ_RULE(basic_type)
+CZ_RULE(typedef_name)
+CZ_RULE(struct_or_union_specifier)
+CZ_RULE(struct_body)
+CZ_RULE(type_arguments)
+CZ_RULE(struct_member)
+CZ_RULE(specifier_qualifier_list)
+CZ_RULE(struct_declarator)
+CZ_RULE(enum_specifier)
+CZ_RULE(enum_body)
+CZ_RULE(enumerator)
+CZ_RULE(declarator)
+CZ_RULE(pointer)
+CZ_RULE(direct_declarator)
+CZ_RULE(declarator_suffix)
+CZ_RULE(parameter_list)
+CZ_RULE(parameter_declaration)
+CZ_RULE(parameter_declarator)
+CZ_RULE(direct_parameter_declarator)
+CZ_RULE(type_name)
+CZ_RULE(abstract_declarator)
+CZ_RULE(direct_abstract_declarator)
+CZ_RULE(initializer)
+CZ_RULE(braced_initializer)
+CZ_RULE(designated_initializer)
+CZ_RULE(designation)
+CZ_RULE(designator)
+CZ_RULE(compound_statement)
+CZ_RULE(block_item)
+CZ_RULE(statement)
+CZ_RULE(labeled_statement)
+CZ_RULE(expression_statement)
+CZ_RULE(selection_statement)
+CZ_RULE(iteration_statement)
+CZ_RULE(jump_statement)
+CZ_RULE(expression)
+CZ_RULE(assignment_expression)
+CZ_RULE(assignment_operator)
+CZ_RULE(conditional_expression)
+CZ_RULE(constant_expression)
+CZ_RULE(logical_or_expression)
+CZ_RULE(logical_and_expression)
+CZ_RULE(inclusive_or_expression)
+CZ_RULE(exclusive_or_expression)
+CZ_RULE(and_expression)
+CZ_RULE(equality_expression)
+CZ_RULE(relational_expression)
+CZ_RULE(shift_expression)
+CZ_RULE(additive_expression)
+CZ_RULE(multiplicative_expression)
+CZ_RULE(cast_expression)
+CZ_RULE(compound_literal_rest)
+CZ_RULE(unary_expression)
+CZ_RULE(unary_operator)
+CZ_RULE(postfix_expression)
+CZ_RULE(postfix_suffix)
+CZ_RULE(subscript)
+CZ_RULE(argument_list)
+CZ_RULE(primary_expression)
+CZ_RULE(constant)
+
+#undef CZ_RULE

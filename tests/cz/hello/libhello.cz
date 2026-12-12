@@ -1,0 +1,27 @@
+// The standard library end to end: formatting, printing, sorting, an arena.
+import "std.cz";
+
+static int32 by_len(const void *a, const void *b) {
+    string x = *(const string *)a, y = *(const string *)b;
+    return x.len < y.len ? -1 : x.len > y.len ? 1 : 0;
+}
+
+[[entry]] void main(void) {
+    println("-- standard library --");
+    print_fmt("{} + {} = {}\n", (struct Arg[]){ arg_i(2), arg_i(40), arg_i(42) }, 3);
+    print_fmt("pi ~ {.4}, e ~ {.3}, big = {}\n", (struct Arg[]){ arg_f(3.14159265), arg_f(2.71828), arg_u(0xFFFFFFFFFFFFFFFF) }, 3);
+    print_fmt("[{>6}] [{<6}] [{08x}] [{c}]\n", (struct Arg[]){ arg_s("ab"), arg_s("cd"), arg_u(48879), arg_c(0x20AC) }, 4);
+    string words[5] = { "pear", "fig", "banana", "kiwi", "apple" };
+    sort(words, 5, sizeof words[0], by_len);
+    for (int32 i = 0; i < 5; i++) {
+        print_fmt("{}{}", (struct Arg[]){ arg_s(words[i]), arg_s(i < 4 ? ", " : "\n") }, 2);
+    }
+    static char mem[200];
+    struct Arena a;
+    arena_init(&a, mem, sizeof mem);
+    string copy = arena_dup(&a, "copied into an arena");
+    print_fmt("{} ({} bytes, {} used)\n", (struct Arg[]){ arg_s(copy), arg_u(copy.len), arg_u(arena_mark(&a)) }, 3);
+    int64 v;
+    if (str_to_i64(str_trim("  -1234 "), 10, &v)) print_fmt("parsed {}\n", (struct Arg[]){ arg_i(v) }, 1);
+    print_fmt("sqrt(2) = {.6}, gcd = {}, 2^40 = {}\n", (struct Arg[]){ arg_f(f64_sqrt(2)), arg_u(u64_gcd(84, 36)), arg_u(u64_pow(2, 40)) }, 3);
+}

@@ -1,0 +1,58 @@
+/*
+    CrazyVM - A VM that doesn't want to be a VM
+    Copyright (C) 2026  Ekkehard Morgenstern
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+    CONTACT INFO:
+        E-Mail: ekkehard@ekkehardmorgenstern.de
+        Mail: Ekkehard Morgenstern, Mozartstr. 1, D-76744 Woerth am Rhein,
+              Germany, Europe
+*/
+
+// Variadic functions. The last parameter of a function can be written  struct VArgs rest...  and then collects the
+// extra arguments of every call:
+//
+//     int64 total(string label, struct VArgs xs...) { ... va_int(va_at(xs, 0)) ... }
+//     total("sum", 1, 2.5, "three", &x);
+//
+// The compiler packs each extra argument into a struct VArg in the caller's frame and passes { items, count }.
+// Integers narrower than 64 bits, bool, char, rune and enums arrive as VA_INT or VA_UINT, a float32 as a float64,
+// and an array or function as a pointer. Structs and unions cannot be passed (pass a pointer).
+// The layout is fixed by the language (08-language.md section 8.7): 24 bytes, kind first.
+
+enum { VA_INT = 1, VA_UINT = 2, VA_FLOAT = 3, VA_STRING = 4, VA_PTR = 5 };
+
+struct VArg {
+    int64 kind;
+    uint64 a;       // the integer, the float's bits, the string's pointer, or the address
+    uint64 b;       // the string's length, else 0
+};
+
+struct VArgs {
+    const struct VArg *items;
+    int64 count;
+};
+
+// Argument i, or null if there is none.
+const struct VArg *va_at(struct VArgs xs, int64 i) {
+    if (i < 0 || i >= xs.count) return null;
+    return &xs.items[i];
+}
+
+int64 va_int(const struct VArg *x) { return (int64)x->a; }
+uint64 va_uint(const struct VArg *x) { return x->a; }
+float64 va_float(const struct VArg *x) { return *(const float64 *)&x->a; }
+string va_string(const struct VArg *x) { return (string){ (const char *)x->a, (usize)x->b }; }
+void *va_ptr(const struct VArg *x) { return (void *)x->a; }

@@ -1,0 +1,72 @@
+/*
+    CrazyVM - A VM that doesn't want to be a VM
+    Copyright (C) 2026  Ekkehard Morgenstern
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+    CONTACT INFO:
+        E-Mail: ekkehard@ekkehardmorgenstern.de
+        Mail: Ekkehard Morgenstern, Mozartstr. 1, D-76744 Woerth am Rhein,
+              Germany, Europe
+*/
+
+// A growable array of any type, allocated from an arena (08-language.md 8.8):
+//
+//     struct vec[int32] v;
+//     vec_init(&v, &arena);
+//     vec_push(&v, 5);
+//     int32 *p = vec_at(&v, 0);
+//
+// Growing copies the elements into a new block of the arena; the old block stays until the arena is reset.
+import "alloc.cz";
+import "mem.cz";
+
+generic[T] struct vec {
+    T *items;
+    usize len;
+    usize cap;
+    struct Arena *arena;
+};
+
+generic[T] void vec_init(struct vec[T] *v, struct Arena *a) { v->items = null; v->len = 0; v->cap = 0; v->arena = a; }
+
+// Make room for n more elements. False if the arena is full.
+generic[T] bool vec_reserve(struct vec[T] *v, usize n) {
+    if (v->len + n <= v->cap) return true;
+    usize cap = v->cap ? v->cap * 2 : 4;
+    while (cap < v->len + n) cap *= 2;
+    T *items = arena_alloc(v->arena, cap * sizeof(T), 16);
+    if (!items) return false;
+    if (v->len) mem_copy(items, v->items, v->len * sizeof(T));
+    v->items = items;
+    v->cap = cap;
+    return true;
+}
+
+generic[T] bool vec_push(struct vec[T] *v, T x) {
+    if (!vec_reserve(v, 1)) return false;
+    v->items[v->len++] = x;
+    return true;
+}
+
+// Remove the last element into *out (if out is not null). False if the vector is empty.
+generic[T] bool vec_pop(struct vec[T] *v, T *out) {
+    if (v->len == 0) return false;
+    v->len--;
+    if (out) *out = v->items[v->len];
+    return true;
+}
+
+// The element i, or null if there is none.
+generic[T] T *vec_at(struct vec[T] *v, usize i) { return i < v->len ? &v->items[i] : null; }

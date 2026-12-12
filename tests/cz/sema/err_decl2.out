@@ -1,0 +1,11 @@
+tests/cz/sema/err_decl2.cz:3:7: error: conflicting types for 'f1': 'int32 (int32)' and 'int64 (int32)'
+tests/cz/sema/err_decl2.cz:4:9: error: a parameter cannot have type void
+tests/cz/sema/err_decl2.cz:7:1: error: 'float32' cannot be combined with 'short', 'long', 'signed', 'unsigned', 'int' or 'char'
+tests/cz/sema/err_decl2.cz:8:1: error: 'long long' does not exist in Cz; use 'int64'
+tests/cz/sema/err_decl2.cz:9:1: error: invalid combination of 'short' and 'long'
+tests/cz/sema/err_decl2.cz:10:1: error: both 'signed' and 'unsigned' in one declaration
+tests/cz/sema/err_decl2.cz:11:7: error: two or more types in one declaration ('int32' and 'int64')
+tests/cz/sema/err_decl2.cz:12:20: error: variable 'q6' has incomplete type 'struct undefined_t'
+tests/cz/sema/err_decl2.cz:5:25: error: duplicate parameter 'a'
+tests/cz/sema/err_decl2.cz:6:10: error: parameter 1 of 'f4' needs a name in a definition
+exit 1

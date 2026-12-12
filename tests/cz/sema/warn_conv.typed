@@ -1,0 +1,469 @@
+tests/cz/sema/warn_conv.cz:3:9: warning: conversion from 'int32' to 'int8' may lose information
+tests/cz/sema/warn_conv.cz:4:9: warning: conversion from 'uint32' to 'uint8' may lose information
+tests/cz/sema/warn_conv.cz:5:9: warning: conversion from 'int64' to 'int16' may lose information
+tests/cz/sema/warn_conv.cz:6:9: warning: conversion from 'uint64' to 'int32' may lose information
+tests/cz/sema/warn_conv.cz:7:9: warning: conversion from 'int64' to 'uint32' may lose information
+tests/cz/sema/warn_conv.cz:10:10: warning: conversion from 'rune' to 'char' may lose information
+tests/cz/sema/warn_conv.cz:12:9: warning: conversion from 'float64' to 'float32' may lose precision
+tests/cz/sema/warn_conv.cz:14:9: warning: conversion from 'float32' to 'int32' discards the fraction
+tests/cz/sema/warn_conv.cz:15:9: warning: conversion from 'float64' to 'int64' discards the fraction
+tests/cz/sema/warn_conv.cz:20:9: warning: constant 200 does not fit in 'int8'
+tests/cz/sema/warn_conv.cz:21:9: warning: constant -200 does not fit in 'int8'
+tests/cz/sema/warn_conv.cz:22:9: warning: negative constant -1 converted to 'uint8' changes its sign
+tests/cz/sema/warn_conv.cz:23:9: warning: constant 256 does not fit in 'uint8'
+tests/cz/sema/warn_conv.cz:24:9: warning: negative constant -1 converted to 'uint32' changes its sign
+tests/cz/sema/warn_conv.cz:25:9: warning: constant 40000 does not fit in 'int16'
+tests/cz/sema/warn_conv.cz:26:9: warning: constant 4294967295 does not fit in 'int32'
+tests/cz/sema/warn_conv.cz:27:9: warning: constant 2147483648 does not fit in 'int32'
+tests/cz/sema/warn_conv.cz:28:9: warning: constant 18446744073709551615 does not fit in 'int64'
+tests/cz/sema/warn_conv.cz:30:9: warning: conversion from 'float64' to 'float32' may lose precision
+tests/cz/sema/warn_conv.cz:32:9: warning: conversion from 'float64' to 'int32' discards the fraction
+tests/cz/sema/warn_conv.cz:33:9: warning: conversion from 'float64' to 'int32' discards the fraction
+tests/cz/sema/warn_conv.cz:36:10: warning: constant 8364 does not fit in 'char'
+tests/cz/sema/warn_conv.cz:41:11: warning: conversion from 'int32' to 'int8' may lose information
+tests/cz/sema/warn_conv.cz:42:11: warning: conversion from 'int32' to 'uint8' may lose information
+tests/cz/sema/warn_conv.cz:46:28: warning: conversion from 'int32' to 'int8' may lose information
+tests/cz/sema/warn_conv.cz:47:37: warning: conversion from 'int32' to 'int8' may lose information
+tests/cz/sema/warn_conv.cz:47:40: warning: conversion from 'int64' to 'uint8' may lose information
+tests/cz/sema/warn_conv.cz:47:52: warning: constant 300 does not fit in 'uint8'
+tests/cz/sema/warn_conv.cz:48:29: warning: shift count 40 is out of range for 'int32' (it is masked to 32 bits)
+tests/cz/sema/warn_conv.cz:48:38: warning: shift count -1 is out of range for 'int32' (it is masked to 32 bits)
+tests/cz/sema/warn_conv.cz:48:73: warning: shift count 32 is out of range for 'uint32' (it is masked to 32 bits)
+tests/cz/sema/warn_conv.cz:49:26: warning: the slice start 3 is after its end 1 (it traps at run time)
+tests/cz/sema/warn_conv.cz:50:48: warning: index 4 is outside 'int32[4]'
+tests/cz/sema/warn_conv.cz:50:56: warning: index -1 is outside 'int32[4]'
+tests/cz/sema/warn_conv.cz:51:36: warning: string literal contains a NUL byte: a C-style function will stop there
+UNIT tests/cz/sema/warn_conv.cz
+├── FUNC : void (int8, uint8, int16, int32, uint32, int64, uint64, float32, float64, rune, char, bool) @2:1
+│   ├── NONE
+│   ├── SPECS @2:1
+│   │   └── SPEC void @2:1
+│   ├── DECLARATOR warnings : void (int8, uint8, int16, int32, uint32, int64, uint64, float32, float64, rune, char, bool) @2:6
+│   │   └── FUNCTION @2:14
+│   │       ├── PARAM @2:15
+│   │       │   ├── NONE
+│   │       │   ├── SPECS @2:15
+│   │       │   │   └── SPEC int8 @2:15
+│   │       │   └── DECLARATOR a : int8 @2:20
+│   │       ├── PARAM @2:23
+│   │       │   ├── NONE
+│   │       │   ├── SPECS @2:23
+│   │       │   │   └── SPEC uint8 @2:23
+│   │       │   └── DECLARATOR b : uint8 @2:29
+│   │       ├── PARAM @2:32
+│   │       │   ├── NONE
+│   │       │   ├── SPECS @2:32
+│   │       │   │   └── SPEC int16 @2:32
+│   │       │   └── DECLARATOR c : int16 @2:38
+│   │       ├── PARAM @2:41
+│   │       │   ├── NONE
+│   │       │   ├── SPECS @2:41
+│   │       │   │   └── SPEC int32 @2:41
+│   │       │   └── DECLARATOR d : int32 @2:47
+│   │       ├── PARAM @2:50
+│   │       │   ├── NONE
+│   │       │   ├── SPECS @2:50
+│   │       │   │   └── SPEC uint32 @2:50
+│   │       │   └── DECLARATOR e : uint32 @2:57
+│   │       ├── PARAM @2:60
+│   │       │   ├── NONE
+│   │       │   ├── SPECS @2:60
+│   │       │   │   └── SPEC int64 @2:60
+│   │       │   └── DECLARATOR f : int64 @2:66
+│   │       ├── PARAM @2:69
+│   │       │   ├── NONE
+│   │       │   ├── SPECS @2:69
+│   │       │   │   └── SPEC uint64 @2:69
+│   │       │   └── DECLARATOR g : uint64 @2:76
+│   │       ├── PARAM @2:79
+│   │       │   ├── NONE
+│   │       │   ├── SPECS @2:79
+│   │       │   │   └── SPEC float32 @2:79
+│   │       │   └── DECLARATOR x : float32 @2:87
+│   │       ├── PARAM @2:90
+│   │       │   ├── NONE
+│   │       │   ├── SPECS @2:90
+│   │       │   │   └── SPEC float64 @2:90
+│   │       │   └── DECLARATOR y : float64 @2:98
+│   │       ├── PARAM @2:101
+│   │       │   ├── NONE
+│   │       │   ├── SPECS @2:101
+│   │       │   │   └── SPEC rune @2:101
+│   │       │   └── DECLARATOR r : rune @2:106
+│   │       ├── PARAM @2:109
+│   │       │   ├── NONE
+│   │       │   ├── SPECS @2:109
+│   │       │   │   └── SPEC char @2:109
+│   │       │   └── DECLARATOR ch : char @2:114
+│   │       └── PARAM @2:118
+│   │           ├── NONE
+│   │           ├── SPECS @2:118
+│   │           │   └── SPEC bool @2:118
+│   │           └── DECLARATOR t : bool @2:123
+│   └── BLOCK @2:126
+│       ├── ASSIGN(=) : int8 @3:7
+│       │   ├── NAME a : int8 lv @3:5
+│       │   └── CONV : int8 @3:9
+│       │       └── NAME d : int32 lv @3:9
+│       ├── ASSIGN(=) : uint8 @4:7
+│       │   ├── NAME b : uint8 lv @4:5
+│       │   └── CONV : uint8 @4:9
+│       │       └── NAME e : uint32 lv @4:9
+│       ├── ASSIGN(=) : int16 @5:7
+│       │   ├── NAME c : int16 lv @5:5
+│       │   └── CONV : int16 @5:9
+│       │       └── NAME f : int64 lv @5:9
+│       ├── ASSIGN(=) : int32 @6:7
+│       │   ├── NAME d : int32 lv @6:5
+│       │   └── CONV : int32 @6:9
+│       │       └── NAME g : uint64 lv @6:9
+│       ├── ASSIGN(=) : uint32 @7:7
+│       │   ├── NAME e : uint32 lv @7:5
+│       │   └── CONV : uint32 @7:9
+│       │       └── NAME f : int64 lv @7:9
+│       ├── ASSIGN(=) : int32 @8:7
+│       │   ├── NAME d : int32 lv @8:5
+│       │   └── CONV : int32 @8:9
+│       │       └── NAME e : uint32 lv @8:9
+│       ├── ASSIGN(=) : int64 @9:7
+│       │   ├── NAME f : int64 lv @9:5
+│       │   └── CONV : int64 @9:9
+│       │       └── NAME g : uint64 lv @9:9
+│       ├── ASSIGN(=) : char @10:8
+│       │   ├── NAME ch : char lv @10:5
+│       │   └── CONV : char @10:10
+│       │       └── NAME r : rune lv @10:10
+│       ├── ASSIGN(=) : rune @11:7
+│       │   ├── NAME r : rune lv @11:5
+│       │   └── CONV : rune @11:9
+│       │       └── NAME ch : char lv @11:9
+│       ├── ASSIGN(=) : float32 @12:7
+│       │   ├── NAME x : float32 lv @12:5
+│       │   └── CONV : float32 @12:9
+│       │       └── NAME y : float64 lv @12:9
+│       ├── ASSIGN(=) : float64 @13:7
+│       │   ├── NAME y : float64 lv @13:5
+│       │   └── CONV : float64 @13:9
+│       │       └── NAME x : float32 lv @13:9
+│       ├── ASSIGN(=) : int32 @14:7
+│       │   ├── NAME d : int32 lv @14:5
+│       │   └── CONV : int32 @14:9
+│       │       └── NAME x : float32 lv @14:9
+│       ├── ASSIGN(=) : int64 @15:7
+│       │   ├── NAME f : int64 lv @15:5
+│       │   └── CONV : int64 @15:9
+│       │       └── NAME y : float64 lv @15:9
+│       ├── ASSIGN(=) : float32 @16:7
+│       │   ├── NAME x : float32 lv @16:5
+│       │   └── CONV : float32 @16:9
+│       │       └── NAME f : int64 lv @16:9
+│       ├── ASSIGN(=) : bool @17:7
+│       │   ├── NAME t : bool lv @17:5
+│       │   └── CONV : bool @17:9
+│       │       └── NAME d : int32 lv @17:9
+│       ├── ASSIGN(=) : int32 @18:7
+│       │   ├── NAME d : int32 lv @18:5
+│       │   └── CONV : int32 @18:9
+│       │       └── NAME t : bool lv @18:9
+│       ├── ASSIGN(=) : int8 @19:7
+│       │   ├── NAME a : int8 lv @19:5
+│       │   └── CONV : int8 = 100 @19:9
+│       │       └── INT 100 : int32 = 100 @19:9
+│       ├── ASSIGN(=) : int8 @20:7
+│       │   ├── NAME a : int8 lv @20:5
+│       │   └── CONV : int8 = -56 @20:9
+│       │       └── INT 200 : int32 = 200 @20:9
+│       ├── ASSIGN(=) : int8 @21:7
+│       │   ├── NAME a : int8 lv @21:5
+│       │   └── CONV : int8 = 56 @21:9
+│       │       └── UNARY(-) : int32 = -200 @21:9
+│       │           └── INT 200 : int32 = 200 @21:10
+│       ├── ASSIGN(=) : uint8 @22:7
+│       │   ├── NAME b : uint8 lv @22:5
+│       │   └── CONV : uint8 = 255 @22:9
+│       │       └── UNARY(-) : int32 = -1 @22:9
+│       │           └── INT 1 : int32 = 1 @22:10
+│       ├── ASSIGN(=) : uint8 @23:7
+│       │   ├── NAME b : uint8 lv @23:5
+│       │   └── CONV : uint8 = 0 @23:9
+│       │       └── INT 256 : int32 = 256 @23:9
+│       ├── ASSIGN(=) : uint32 @24:7
+│       │   ├── NAME e : uint32 lv @24:5
+│       │   └── CONV : uint32 = 4294967295 @24:9
+│       │       └── UNARY(-) : int32 = -1 @24:9
+│       │           └── INT 1 : int32 = 1 @24:10
+│       ├── ASSIGN(=) : int16 @25:7
+│       │   ├── NAME c : int16 lv @25:5
+│       │   └── CONV : int16 = -25536 @25:9
+│       │       └── INT 40000 : int32 = 40000 @25:9
+│       ├── ASSIGN(=) : int32 @26:7
+│       │   ├── NAME d : int32 lv @26:5
+│       │   └── CONV : int32 = -1 @26:9
+│       │       └── INT 4294967295 : int64 = 4294967295 @26:9
+│       ├── ASSIGN(=) : int32 @27:7
+│       │   ├── NAME d : int32 lv @27:5
+│       │   └── CONV : int32 = -2147483648 @27:9
+│       │       └── INT 2147483648 : int64 = 2147483648 @27:9
+│       ├── ASSIGN(=) : int64 @28:7
+│       │   ├── NAME f : int64 lv @28:5
+│       │   └── CONV : int64 = -1 @28:9
+│       │       └── INT 18446744073709551615u : uint64 = 18446744073709551615 @28:9
+│       ├── ASSIGN(=) : float32 @29:7
+│       │   ├── NAME x : float32 lv @29:5
+│       │   └── CONV : float32 = 1.5 @29:9
+│       │       └── FLOAT 1.5 : float64 = 1.5 @29:9
+│       ├── ASSIGN(=) : float32 @30:7
+│       │   ├── NAME x : float32 lv @30:5
+│       │   └── CONV : float32 = 0.10000000149011612 @30:9
+│       │       └── FLOAT 0.1 : float64 = 0.10000000000000001 @30:9
+│       ├── ASSIGN(=) : int32 @31:7
+│       │   ├── NAME d : int32 lv @31:5
+│       │   └── CONV : int32 = 3 @31:9
+│       │       └── FLOAT 3.0 : float64 = 3 @31:9
+│       ├── ASSIGN(=) : int32 @32:7
+│       │   ├── NAME d : int32 lv @32:5
+│       │   └── CONV : int32 = 3 @32:9
+│       │       └── FLOAT 3.5 : float64 = 3.5 @32:9
+│       ├── ASSIGN(=) : int32 @33:7
+│       │   ├── NAME d : int32 lv @33:5
+│       │   └── CONV : int32 @33:9
+│       │       └── FLOAT 1e20 : float64 = 1e+20 @33:9
+│       ├── ASSIGN(=) : char @34:8
+│       │   ├── NAME ch : char lv @34:5
+│       │   └── CONV : char = 97 @34:10
+│       │       └── CHAR 'a' : rune = 97 @34:10
+│       ├── ASSIGN(=) : char @35:8
+│       │   ├── NAME ch : char lv @35:5
+│       │   └── CONV : char = 233 @35:10
+│       │       └── CHAR 'é' : rune = 233 @35:10
+│       ├── ASSIGN(=) : char @36:8
+│       │   ├── NAME ch : char lv @36:5
+│       │   └── CONV : char = 172 @36:10
+│       │       └── CHAR '€' : rune = 8364 @36:10
+│       ├── ASSIGN(+=) : int8 @37:7
+│       │   ├── NAME a : int8 lv @37:5
+│       │   └── NAME d : int32 lv @37:10
+│       ├── POSTFIX(++) : int8 @38:6
+│       │   └── NAME a : int8 lv @38:5
+│       ├── ASSIGN(=) : uint8 @39:7
+│       │   ├── NAME b : uint8 lv @39:5
+│       │   └── CAST : uint8 @39:9
+│       │       ├── TYPE_NAME : uint8 @39:10
+│       │       │   ├── SPECS @39:10
+│       │       │   │   └── SPEC uint8 @39:10
+│       │       │   └── DECLARATOR @39:15
+│       │       └── NAME d : int32 lv @39:16
+│       ├── ASSIGN(=) : int16 @40:7
+│       │   ├── NAME c : int16 lv @40:5
+│       │   └── CAST : int16 @40:9
+│       │       ├── TYPE_NAME : int16 @40:10
+│       │       │   ├── SPECS @40:10
+│       │       │   │   └── SPEC int16 @40:10
+│       │       │   └── DECLARATOR @40:15
+│       │       └── NAME f : int64 lv @40:16
+│       ├── ASSIGN(=) : int8 @41:7
+│       │   ├── NAME a : int8 lv @41:5
+│       │   └── CONV : int8 @41:11
+│       │       └── BINARY(+) : int32 @41:11
+│       │           ├── NAME d : int32 lv @41:9
+│       │           └── INT 1 : int32 = 1 @41:13
+│       ├── ASSIGN(=) : uint8 @42:7
+│       │   ├── NAME b : uint8 lv @42:5
+│       │   └── CONV : uint8 @42:11
+│       │       └── BINARY(+) : int32 @42:11
+│       │           ├── CONV : int32 @42:9
+│       │           │   └── NAME b : uint8 lv @42:9
+│       │           └── INT 1 : int32 = 1 @42:13
+│       └── ASSIGN(=) : uint8 @43:7
+│           ├── NAME b : uint8 lv @43:5
+│           └── CAST : uint8 @43:9
+│               ├── TYPE_NAME : uint8 @43:10
+│               │   ├── SPECS @43:10
+│               │   │   └── SPEC uint8 @43:10
+│               │   └── DECLARATOR @43:15
+│               └── BINARY(+) : int32 @43:19
+│                   ├── CONV : int32 @43:17
+│                   │   └── NAME b : uint8 lv @43:17
+│                   └── INT 1 : int32 = 1 @43:21
+├── DECL @45:1
+│   ├── NONE
+│   ├── SPECS @45:1
+│   │   └── SPEC void @45:1
+│   └── INIT_DECL : void (int8, uint8) @45:6
+│       ├── DECLARATOR args : void (int8, uint8) @45:6
+│       │   └── FUNCTION @45:10
+│       │       ├── PARAM @45:11
+│       │       │   ├── NONE
+│       │       │   ├── SPECS @45:11
+│       │       │   │   └── SPEC int8 @45:11
+│       │       │   └── DECLARATOR a @45:16
+│       │       └── PARAM @45:19
+│       │           ├── NONE
+│       │           ├── SPECS @45:19
+│       │           │   └── SPEC uint8 @45:19
+│       │           └── DECLARATOR b @45:25
+│       └── NONE
+├── FUNC : int8 (int32) @46:1
+│   ├── NONE
+│   ├── SPECS @46:1
+│   │   └── SPEC int8 @46:1
+│   ├── DECLARATOR ret : int8 (int32) @46:6
+│   │   └── FUNCTION @46:9
+│   │       └── PARAM @46:10
+│   │           ├── NONE
+│   │           ├── SPECS @46:10
+│   │           │   └── SPEC int32 @46:10
+│   │           └── DECLARATOR x : int32 @46:16
+│   └── BLOCK @46:19
+│       └── RETURN @46:21
+│           └── CONV : int8 @46:28
+│               └── NAME x : int32 lv @46:28
+├── FUNC : void (int32, int64) @47:1
+│   ├── NONE
+│   ├── SPECS @47:1
+│   │   └── SPEC void @47:1
+│   ├── DECLARATOR calls : void (int32, int64) @47:6
+│   │   └── FUNCTION @47:11
+│   │       ├── PARAM @47:12
+│   │       │   ├── NONE
+│   │       │   ├── SPECS @47:12
+│   │       │   │   └── SPEC int32 @47:12
+│   │       │   └── DECLARATOR d : int32 @47:18
+│   │       └── PARAM @47:21
+│   │           ├── NONE
+│   │           ├── SPECS @47:21
+│   │           │   └── SPEC int64 @47:21
+│   │           └── DECLARATOR f : int64 @47:27
+│   └── BLOCK @47:30
+│       ├── CALL : void @47:36
+│       │   ├── CONV : void (*)(int8, uint8) @47:32
+│       │   │   └── NAME args : void (int8, uint8) @47:32
+│       │   ├── CONV : int8 @47:37
+│       │   │   └── NAME d : int32 lv @47:37
+│       │   └── CONV : uint8 @47:40
+│       │       └── NAME f : int64 lv @47:40
+│       └── CALL : void @47:48
+│           ├── CONV : void (*)(int8, uint8) @47:44
+│           │   └── NAME args : void (int8, uint8) @47:44
+│           ├── CONV : int8 = 1 @47:49
+│           │   └── INT 1 : int32 = 1 @47:49
+│           └── CONV : uint8 = 44 @47:52
+│               └── INT 300 : int32 = 300 @47:52
+├── FUNC : void (int32) @48:1
+│   ├── NONE
+│   ├── SPECS @48:1
+│   │   └── SPEC void @48:1
+│   ├── DECLARATOR shifts : void (int32) @48:6
+│   │   └── FUNCTION @48:12
+│   │       └── PARAM @48:13
+│   │           ├── NONE
+│   │           ├── SPECS @48:13
+│   │           │   └── SPEC int32 @48:13
+│   │           └── DECLARATOR a : int32 @48:19
+│   └── BLOCK @48:22
+│       ├── BINARY(<<) : int32 @48:26
+│       │   ├── NAME a : int32 lv @48:24
+│       │   └── INT 40 : int32 = 40 @48:29
+│       ├── BINARY(>>) : int32 @48:35
+│       │   ├── NAME a : int32 lv @48:33
+│       │   └── UNARY(-) : int32 = -1 @48:38
+│       │       └── INT 1 : int32 = 1 @48:39
+│       ├── BINARY(<<) : int64 @48:51
+│       │   ├── CAST : int64 @48:42
+│       │   │   ├── TYPE_NAME : int64 @48:43
+│       │   │   │   ├── SPECS @48:43
+│       │   │   │   │   └── SPEC int64 @48:43
+│       │   │   │   └── DECLARATOR @48:48
+│       │   │   └── NAME a : int32 lv @48:49
+│       │   └── INT 40 : int32 = 40 @48:54
+│       ├── BINARY(<<) : int32 @48:60
+│       │   ├── NAME a : int32 lv @48:58
+│       │   └── INT 31 : int32 = 31 @48:63
+│       └── BINARY(<<) : uint32 = 1 @48:70
+│           ├── INT 1u : uint32 = 1 @48:67
+│           └── INT 32 : int32 = 32 @48:73
+├── FUNC : void (string) @49:1
+│   ├── NONE
+│   ├── SPECS @49:1
+│   │   └── SPEC void @49:1
+│   ├── DECLARATOR slices : void (string) @49:6
+│   │   └── FUNCTION @49:12
+│   │       └── PARAM @49:13
+│   │           ├── NONE
+│   │           ├── SPECS @49:13
+│   │           │   └── SPEC string @49:13
+│   │           └── DECLARATOR s : string @49:20
+│   └── BLOCK @49:23
+│       ├── SLICE : string @49:26
+│       │   ├── NAME s : string lv @49:25
+│       │   ├── CONV : uint64 = 3 @49:27
+│       │   │   └── INT 3 : int32 = 3 @49:27
+│       │   └── CONV : uint64 = 1 @49:29
+│       │       └── INT 1 : int32 = 1 @49:29
+│       ├── SLICE : string @49:34
+│       │   ├── NAME s : string lv @49:33
+│       │   ├── CONV : uint64 = 2 @49:35
+│       │   │   └── INT 2 : int32 = 2 @49:35
+│       │   └── CONV : uint64 = 2 @49:37
+│       │       └── INT 2 : int32 = 2 @49:37
+│       └── SLICE : string @49:42
+│           ├── NAME s : string lv @49:41
+│           ├── CONV : uint64 = 1 @49:43
+│           │   └── INT 1 : int32 = 1 @49:43
+│           └── CONV : uint64 = 3 @49:45
+│               └── INT 3 : int32 = 3 @49:45
+├── FUNC : void (void) @50:1
+│   ├── NONE
+│   ├── SPECS @50:1
+│   │   └── SPEC void @50:1
+│   ├── DECLARATOR indexes : void (void) @50:6
+│   │   └── FUNCTION @50:13
+│   └── BLOCK @50:20
+│       ├── DECL @50:22
+│       │   ├── NONE
+│       │   ├── SPECS @50:22
+│       │   │   └── SPEC int32 @50:22
+│       │   └── INIT_DECL : int32[4] @50:28
+│       │       ├── DECLARATOR arr : int32[4] @50:28
+│       │       │   └── ARRAY @50:31
+│       │       │       └── INT 4 : int32 = 4 @50:32
+│       │       └── NONE
+│       ├── INDEX : int32 lv @50:39
+│       │   ├── CONV : int32 * @50:36
+│       │   │   └── NAME arr : int32[4] lv @50:36
+│       │   └── CONV : int64 = 3 @50:40
+│       │       └── INT 3 : int32 = 3 @50:40
+│       ├── INDEX : int32 lv @50:47
+│       │   ├── CONV : int32 * @50:44
+│       │   │   └── NAME arr : int32[4] lv @50:44
+│       │   └── CONV : int64 = 4 @50:48
+│       │       └── INT 4 : int32 = 4 @50:48
+│       └── INDEX : int32 lv @50:55
+│           ├── CONV : int32 * @50:52
+│           │   └── NAME arr : int32[4] lv @50:52
+│           └── CONV : int64 = -1 @50:56
+│               └── UNARY(-) : int32 = -1 @50:56
+│                   └── INT 1 : int32 = 1 @50:57
+└── FUNC : void (const char *) @51:1
+    ├── NONE
+    ├── SPECS @51:1
+    │   └── SPEC void @51:1
+    ├── DECLARATOR literals : void (const char *) @51:6
+    │   └── FUNCTION @51:14
+    │       └── PARAM @51:15
+    │           ├── NONE
+    │           ├── SPECS @51:15
+    │           │   ├── SPEC const @51:15
+    │           │   └── SPEC char @51:21
+    │           └── DECLARATOR p : const char * @51:26
+    │               └── PTR @51:26
+    └── BLOCK @51:30
+        ├── ASSIGN(=) : const char * @51:34
+        │   ├── NAME p : const char * lv @51:32
+        │   └── CONV : const char * @51:36
+        │       └── STRING "with\x00nul" : string @51:36
+        └── ASSIGN(=) : const char * @51:51
+            ├── NAME p : const char * lv @51:49
+            └── CONV : const char * @51:53
+                └── STRING "plain" : string @51:53
+exit 0

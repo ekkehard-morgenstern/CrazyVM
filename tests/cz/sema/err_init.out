@@ -1,0 +1,16 @@
+tests/cz/sema/err_init.cz:7:19: error: the initializer is not a constant
+tests/cz/sema/err_init.cz:8:12: error: the initializer is not a constant
+tests/cz/sema/err_init.cz:9:23: error: too many initializers for 'int32[2]'
+tests/cz/sema/err_init.cz:10:17: error: the index 2 is outside 'int32[2]'
+tests/cz/sema/err_init.cz:11:17: error: too many initializers for 'int32'
+tests/cz/sema/err_init.cz:12:14: error: too many braces around the initializer of 'int32'
+tests/cz/sema/err_init.cz:13:15: error: an array needs a braced initializer
+tests/cz/sema/err_init.cz:14:19: error: cannot initialize 'struct point' from 'int32'
+tests/cz/sema/err_init.cz:15:22: error: 'struct point' has no member named 'z'
+tests/cz/sema/err_init.cz:16:28: error: too many initializers for 'struct point'
+tests/cz/sema/err_init.cz:17:22: error: '[...]' used on 'struct point', which is not an array
+tests/cz/sema/err_init.cz:18:15: error: a designator needs a struct, union or array, not 'int32'
+tests/cz/sema/err_init.cz:19:15: error: the string (3 bytes) is too long for 'char[2]'
+tests/cz/sema/err_init.cz:20:21: error: cannot initialize the incomplete type 'struct opaque'
+tests/cz/sema/err_init.cz:21:20: error: too many initializers for 'union u'
+exit 1

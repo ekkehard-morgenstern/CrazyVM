@@ -1,0 +1,36 @@
+// Vector types: the predeclared names, operators, lanes, conversions, the vector functions.
+int32x4 g = { 1, 2, 3, 4 };
+float32x4 fg[2] = { { 1, 2, 3, 4 }, { 5, 6 } };
+struct S { int8x16 b; float64x2 d; };
+typedef float32x4 quad;
+float32x4 add(float32x4 a, quad b) { return a + b; }
+void use(int32x4 a, int32x4 b, uint8x16 u, float32x4 f, float64x2 d, vec128 w, int64x2 q, uint16x8 h) {
+    int32x4 c = a + b * a - 3, e = 2 * a, s = a << 2, t = b >> 1;
+    int32x4 m = a < b, n = a == b, o = a != 7;
+    uint32x4 um = (uint32x4)(u < u + 1);
+    float32x4 g2 = f * 2 + 1, g3 = -f / g2;
+    float64x2 g4 = d - 1;
+    int32 lane = a[1] + (int32)f[2];
+    a[0] = 5;
+    a[2] += 3;
+    f[3] *= 2;
+    a += b; a <<= 3; a &= b; a |= b; a ^= b;
+    vec128 w2 = w ^ (vec128)a, w3 = ~w2, w4 = a;
+    int32x4 back = w4;
+    float32x4 sp = (float32x4)3, sq = (float32x4)lane;
+    int32x4 sel = lane ? a : b;
+    int32 r = vsum(vmin(a, b)) + vhmin(c) + (int32)vmask(m);
+    float32x4 v = vfma(f, f, vsqrt(vabs(f)));
+    int32x4 z = vselect(m, a, b), y = vzip_lo(a, b), x = vunzip_odd(a, b);
+    uint8x16 sh = vshuffle(u, u);
+    float32x4 cv = vtofloat(a);
+    int32x4 ci = vtoint(f);
+    float32 hs = vsum(f) + vhmax(f);
+    int16x8 hh = (int16x8)h;
+    int64x2 q2 = q + (int64x2)7;
+    int32x4 *p = &a;
+    (*p)[1] = a[0];
+    int32 idx = 3;
+    a[idx] = 1;
+    float32 fl = (add(f, f))[2];
+}

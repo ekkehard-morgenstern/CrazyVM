@@ -1,0 +1,22 @@
+// Vector types: what is rejected.
+void bad(int32x4 a, int32x4 b, uint8x16 u, int8x16 c, int64x2 q, float32x4 f, float64x2 d, vec128 w, int16x8 h) {
+    int32x4 x1 = a + u;
+    int32x4 x2 = a + f;
+    int32x4 x3 = a % b;
+    int32x4 x4 = a / b;
+    int8x16 x5 = c * c;
+    int64x2 x6 = q * q;
+    float32x4 x7 = f & f;
+    float32x4 x8 = ~f;
+    int8x16 x9 = c << 1;
+    int32x4 x10 = a << b;
+    int32x4 x11 = a << 32;
+    int32x4 x12 = a << -1;
+    int32 x13 = a;
+    int32x4 x14 = 5;
+    int32x4 x15 = (int32x4)w + w;
+    vec128 x16 = w + w;
+    vec128 x17 = w[0];
+    int32 x18 = a[4];
+    int32 x19 = a[-1];
+}

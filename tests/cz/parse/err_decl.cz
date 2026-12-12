@@ -1,0 +1,12 @@
+int x = ;
+int y
+int z;
+struct { int a } s;
+enum {} e;
+unknown_t w;
+static mystery v;
+int f(int a, b);
+int g(void) { return 1; }
+int h = 1 int;
+}
+int ok = 1;

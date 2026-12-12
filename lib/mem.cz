@@ -1,0 +1,66 @@
+/*
+    CrazyVM - A VM that doesn't want to be a VM
+    Copyright (C) 2026  Ekkehard Morgenstern
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+    CONTACT INFO:
+        E-Mail: ekkehard@ekkehardmorgenstern.de
+        Mail: Ekkehard Morgenstern, Mozartstr. 1, D-76744 Woerth am Rhein,
+              Germany, Europe
+*/
+
+// Memory helpers. The core language never allocates; these work on memory you provide.
+//
+// mem_copy and mem_fill are single VM instructions (mcopy, mfill).
+
+// Copy n bytes from src to dst. The ranges may overlap (memmove). Returns dst.
+[[builtin("mcopy")]] void *mem_copy(void *dst, const void *src, usize n);
+
+// Set n bytes at dst to the low 8 bits of byte. Returns dst.
+[[builtin("mfill")]] void *mem_fill(void *dst, int32 byte, usize n);
+
+void mem_zero(void *p, usize n) { mem_fill(p, 0, n); }
+
+// Compare n bytes as unsigned values: -1, 0 or 1.
+int32 mem_cmp(const void *a, const void *b, usize n) {
+    const uint8 *p = (const uint8 *)a, *q = (const uint8 *)b;
+    for (usize i = 0; i < n; i++) {
+        if (p[i] != q[i]) return p[i] < q[i] ? -1 : 1;
+    }
+    return 0;
+}
+
+bool mem_eq(const void *a, const void *b, usize n) { return mem_cmp(a, b, n) == 0; }
+
+// The index of the first byte equal to the low 8 bits of byte, or -1.
+isize mem_find(const void *p, usize n, int32 byte) {
+    const uint8 *q = (const uint8 *)p;
+    for (usize i = 0; i < n; i++) {
+        if (q[i] == (uint8)byte) return (isize)i;
+    }
+    return -1;
+}
+
+// Swap n bytes between a and b (the ranges must not overlap).
+void mem_swap(void *a, void *b, usize n) {
+    uint8 *p = (uint8 *)a, *q = (uint8 *)b;
+    usize i = 0;
+    if (((usize)p | (usize)q | n) % 8 == 0) {
+        uint64 *pw = (uint64 *)a, *qw = (uint64 *)b;
+        for (; i < n / 8; i++) { uint64 t = pw[i]; pw[i] = qw[i]; qw[i] = t; }
+        return;
+    }
+    for (; i < n; i++) { uint8 t = p[i]; p[i] = q[i]; q[i] = t; }
+}

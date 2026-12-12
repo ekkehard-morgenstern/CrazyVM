@@ -1,0 +1,61 @@
+/*
+    CrazyVM - A VM that doesn't want to be a VM
+    Copyright (C) 2026  Ekkehard Morgenstern
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+    CONTACT INFO:
+        E-Mail: ekkehard@ekkehardmorgenstern.de
+        Mail: Ekkehard Morgenstern, Mozartstr. 1, D-76744 Woerth am Rhein,
+              Germany, Europe
+*/
+
+// Output through the standard host library ("libc"."write", 01 §10). Needs a host that defines it
+// (cvm-run does).
+import "fmt.cz";
+
+extern "libc" int64 write(int64 fd, const char *buf, usize n);
+
+// Write all of s to the file descriptor fd. Returns the bytes written, or -1.
+int64 io_write(int64 fd, string s) {
+    usize done = 0;
+    while (done < s.len) {
+        int64 r = write(fd, s.ptr + done, s.len - done);
+        if (r <= 0) return done ? (int64)done : -1;
+        done += (usize)r;
+    }
+    return (int64)done;
+}
+
+void print(string s) { io_write(1, s); }
+void println(string s) { io_write(1, s); io_write(1, "\n"); }
+void eprint(string s) { io_write(2, s); }
+
+// Format and write (the result is cut at 1 KiB).
+void print_fmt(string f, const struct Arg *args, usize n) {
+    char buf[1024];
+    struct Builder b;
+    sb_init(&b, buf, sizeof buf);
+    sb_format(&b, f, args, n);
+    io_write(1, sb_str(&b));
+}
+
+// printf-style: print("x = {}") with the values as extra arguments (08 section 8.7). The result is cut at 1 KiB.
+void printf(string f, struct VArgs xs...) {
+    char buf[1024];
+    struct Builder b;
+    sb_init(&b, buf, sizeof buf);
+    sb_printf(&b, f, xs);
+    io_write(1, sb_str(&b));
+}

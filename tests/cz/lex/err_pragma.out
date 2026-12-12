@@ -1,0 +1,8 @@
+tests/cz/lex/err_pragma.cz:1:14: error: a comment in a #pragma line must end on that line
+file tests/cz/lex/err_pragma.cz
+1:1 pragma "open"
+2:1 punct *
+2:2 punct /
+2:4 ident x
+3:1 eof
+exit 1

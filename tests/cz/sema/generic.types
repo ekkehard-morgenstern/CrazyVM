@@ -1,0 +1,13 @@
+struct pair<int32, string>  size 24  align 8
+  +0    first : int32
+  +8    second : string
+struct list<int32>  size 24  align 8
+  +0    items : int32 *
+  +8    count : int64
+  +16   next : struct list<int32> *
+func use : int32 (void)
+func swap<int32> : void (int32 *, int32 *)
+func max<float64> : float64 (float64, float64)
+func max<int32> : int32 (int32, int32)
+func first<int32> : int32 (struct list<int32> *)
+exit 0

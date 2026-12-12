@@ -1,0 +1,113 @@
+// Calls: register and stack arguments, recursion, function pointers, nesting.
+int32 id(int32 a) { return a; }
+int32 add2(int32 a, int32 b) { return a + b; }
+int64 sum6(int64 a, int64 b, int64 c, int64 d, int64 e, int64 f) { return a + b * 2 + c * 3 + d * 4 + e * 5 + f * 6; }
+int64 sum7(int64 a, int64 b, int64 c, int64 d, int64 e, int64 f, int64 g) { return sum6(a, b, c, d, e, f) * 10 + g; }
+int64 sum10(int64 a, int64 b, int64 c, int64 d, int64 e, int64 f, int64 g, int64 h, int64 i, int64 j) {
+    return a - b + c - d + e - f + g - h + i - j;
+}
+int64 order10(int64 a, int64 b, int64 c, int64 d, int64 e, int64 f, int64 g, int64 h, int64 i, int64 j) {
+    return a + 10 * b + 100 * c + 1000 * d + 10000 * e + 100000 * f + 1000000 * g + 10000000 * h + 100000000 * i + 1000000000 * j;
+}
+int64 call7(int64 x) { return sum7(x, x + 1, x + 2, x + 3, x + 4, x + 5, x + 6); }
+int64 call10(int64 x) { return sum10(x, 2, x * 3, 4, x * 5, 6, x * 7, 8, x * 9, 10); }
+int64 nested10(int64 x) { return order10(x, id(2), add2(3, 4), id(add2(x, 1)), 5, 6, id(7), 8, add2(9, 0), 1); }
+int32 narrow_args(int8 a, uint8 b, int16 c, uint16 d) { return a + b + c + d; }
+int32 call_narrow(int32 x) { return narrow_args(x, x, x, x); }
+int32 fib(int32 n) { if (n < 2) return n; return fib(n - 1) + fib(n - 2); }
+int32 fibsum(int32 n) { return fib(n) + fib(n + 1) * 2 + fib(n + 2) * 3; }
+int32 ack(int32 m, int32 n) {
+    if (m == 0) return n + 1;
+    if (n == 0) return ack(m - 1, 1);
+    return ack(m - 1, ack(m, n - 1));
+}
+int32 is_even(int32 n);
+int32 is_odd(int32 n) { if (n == 0) return 0; return is_even(n - 1); }
+int32 is_even(int32 n) { if (n == 0) return 1; return is_odd(n - 1); }
+int32 twice(int32 a) { return add2(add2(a, a), add2(a, a)); }
+int32 chain(int32 a) { return id(id(id(id(a + 1) + 1) + 1) + 1); }
+int32 sum_calls(int32 a, int32 b) { return id(a) + id(b) + add2(a, b) + id(a) * id(b); }
+int32 cond_call(int32 a) { if (id(a) > 3 && add2(a, 1) < 10) return 1; return 0; }
+int32 loop_call(int32 n) { int32 s = 0; for (int32 i = 0; i < n; i++) s += add2(i, s); return s; }
+int32 keep_locals(int32 a, int32 b) {
+    int32 x = a * 2, y = b * 3, z = a + b;
+    int32 r = add2(x, y);
+    return r + x + y + z;
+}
+int32 keep_temps(int32 a, int32 b) { return (a * 7 + b) * add2(a, b) + (a - b) * id(b); }
+int64 callee_saved(int64 a, int64 b, int64 c, int64 d, int64 e, int64 f) {
+    int64 s0 = a * 3, s1 = b * 5, s2 = c * 7, s3 = d * 9, s4 = e * 11, s5 = f * 13;
+    int64 k = 0;
+    for (int32 i = 0; i < 3; i++) k += sum6(s0, s1, s2, s3, s4, s5) + s0 + s1 + s2 + s3 + s4 + s5;
+    return k;
+}
+int32 apply(int32 (*f)(int32), int32 x) { return f(x); }
+int32 apply2(int32 (*f)(int32, int32), int32 x, int32 y) { return f(x, y); }
+int32 inc(int32 a) { return a + 1; }
+int32 dbl(int32 a) { return a * 2; }
+int32 call_ptr(int32 x) { return apply(inc, x) + apply(dbl, x) + apply2(add2, x, 100); }
+int32 (*pick(int32 w))(int32) { if (w) return inc; return dbl; }
+int32 call_pick(int32 w, int32 x) { return pick(w)(x); }
+int32 (*table[3])(int32) = { inc, dbl, id };
+int32 call_table(int32 i, int32 x) { return table[i](x); }
+int32 call_table_sum(int32 x) { int32 s = 0; for (int32 i = 0; i < 3; i++) s += table[i](x); return s; }
+int32 local_fp(int32 x) { int32 (*f)(int32) = dbl; int32 a = f(x); f = inc; return a + f(x); }
+int32 void_chain(int32 x);
+int32 counter;
+void bump(int32 by) { counter += by; }
+int32 bump_test(int32 n) { counter = 0; for (int32 i = 0; i < n; i++) bump(i); bump(1000); return counter; }
+int32 many_calls(int32 a) { return add2(add2(add2(a, 1), add2(a, 2)), add2(add2(a, 3), add2(a, 4))); }
+uint8 ret_u8(uint32 x) { return x; }
+int8 ret_i8(uint32 x) { return x; }
+int32 use_u8(uint32 x) { return ret_u8(x) + 1; }
+int32 use_i8(uint32 x) { return ret_i8(x) + 1; }
+uint32 ret_u32(int64 x) { return x; }
+int64 use_u32(int64 x) { return ret_u32(x) + 1; }
+bool ret_bool(int32 x) { return x; }
+int32 use_bool(int32 x) { return ret_bool(x) + ret_bool(x + 1); }
+
+//! call id(5) => 5
+//! call add2(40, 2) => 42
+//! call sum6(1, 2, 3, 4, 5, 6) => 91
+//! call sum7(1, 2, 3, 4, 5, 6, 7) => 917
+//! call sum10(1, 2, 3, 4, 5, 6, 7, 8, 9, 10) => -5
+//! call order10(1, 2, 3, 4, 5, 6, 7, 8, 9, 1) => 1987654321
+//! call call7(10) => 2816
+//! call call10(3) => 45
+//! call nested10(100) => 1987751820
+//! call call_narrow(300) => 688
+//! call call_narrow(-1) => 65788
+//! call fib(0) => 0
+//! call fib(20) => 6765
+//! call fibsum(10) => 665
+//! call ack(2, 3) => 9
+//! call ack(3, 3) => 61
+//! call is_even(10) => 1
+//! call is_even(7) => 0
+//! call is_odd(7) => 1
+//! call twice(21) => 84
+//! call chain(0) => 4
+//! call sum_calls(3, 4) => 26
+//! call cond_call(5) => 1
+//! call cond_call(2) => 0
+//! call cond_call(9) => 0
+//! call loop_call(10) => 1013
+//! call keep_locals(3, 4) => 43
+//! call keep_temps(5, 7) => 490
+//! call callee_saved(1, 2, 3, 4, 5, 6) => 3528
+//! call call_ptr(5) => 121
+//! call call_pick(1, 10) => 11
+//! call call_pick(0, 10) => 20
+//! call call_table(0, 10) => 11
+//! call call_table(1, 10) => 20
+//! call call_table(2, 10) => 10
+//! call call_table_sum(7) => 29
+//! call local_fp(8) => 25
+//! call bump_test(10) => 1045
+//! call many_calls(10) => 50
+//! call use_u8(0x1FF) => 256
+//! call use_i8(0x1FF) => 0
+//! call use_i8(0x17F) => 128
+//! call use_u32(-1) => 0
+//! call use_bool(0) => 1
+//! call use_bool(5) => 2

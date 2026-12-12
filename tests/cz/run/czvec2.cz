@@ -1,0 +1,128 @@
+// Vector types (milestone 10), the parts C cannot express: the vector functions, a number cast to a vector, vec128,
+// lane bounds checks. Expected values worked out by hand (VM only).
+
+static int32x4 mk(int32 a, int32 b, int32 c, int32 d) { int32x4 v = { a, b, c, d }; return v; }
+
+[[export]] int32 minmax(int32 k) {
+    int32x4 a = mk(1, -5, 7, 3 + k), b = mk(2, -6, 7, 9);
+    return vsum(vmin(a, b)) * 100 + vsum(vmax(a, b));
+}
+
+[[export]] uint32 minmax_u(int32 k) {
+    uint32x4 u = { 1, 4000000000, 7, 3 }, w = { 2, 5, 7, (uint32)k };
+    return vsum(vmin(u, w)) + vhmin(vmax(u, w)) * 1000;
+}
+
+[[export]] int32 flt(int32 k) {
+    float32x4 f = { 1.5f, -2.5f, 4, 0.25f };
+    float32x4 s = { 4, 9, 16, 25 };
+    float32x4 one = { 1, 2, 3, 4 }, two = (float32x4)2, ten = (float32x4)10;
+    int32 r = (int32)(vsum(vabs(f)) * 4);                   // 8.25 * 4
+    r += (int32)vsum(vsqrt(s)) * 100;                        // 2 + 3 + 4 + 5
+    r += (int32)vsum(vfma(one, two, ten)) * 10000;          // 12 + 14 + 16 + 18
+    r += (int32)(vhmax(f) * 10 + vhmin(f) * 10) * 1000000;   // 40 - 25
+    return r + k;
+}
+
+[[export]] int32 select_mask(int32 k) {
+    int32x4 a = mk(1, -5, 7, 3), b = mk(2, -6, 7, 9 + k);
+    int32x4 m = a < b;
+    int32x4 c = vselect(m, a, b);
+    return vsum(c) * 100 + (int32)vmask(m);                  // c = 1 -6 7 3; mask bits 0 and 3 (k = 0)
+}
+
+[[export]] int32 shuffle(int32 k) {
+    uint8x16 src, idx;
+    for (int32 i = 0; i < 16; i++) { src[i] = (uint8)(i * 2); idx[i] = (uint8)(15 - i); }
+    uint8x16 r = vshuffle(src, idx);
+    idx[5] = (uint8)(20 + k);                                // out of range: zero
+    uint8x16 z = vshuffle(src, idx);
+    return r[0] * 10000 + r[1] * 100 + r[15] + z[5] * 1000000;   // 30, 28, 0, 0
+}
+
+[[export]] int32 zip(int32 k) {
+    int32x4 a = mk(1, 2, 3, 4), b = mk(10, 20, 30, 40 + k);
+    int32x4 lo = vzip_lo(a, b), hi = vzip_hi(a, b), ue = vunzip_even(a, b), uo = vunzip_odd(a, b);
+    // lo = 1 10 2 20, hi = 3 30 4 40, even = 1 3 10 30, odd = 2 4 20 40
+    return lo[1] + hi[3] * 10 + ue[3] * 100 + uo[0] * 1000 + lo[3] * 10000 + hi[0] * 100000;
+}
+
+[[export]] int32 convert(int32 k) {
+    int32x4 i = mk(1, -2, 3, 4);
+    float32x4 f = vtofloat(i);
+    float32x4 g = { 1.9f, -2.9f, 3.5f, 1e20f };
+    int32x4 t = vtoint(g);
+    int64x2 w = { 5, -7 };
+    float64x2 d = vtofloat(w);
+    return (int32)vsum(f) + t[0] * 10 + t[1] * 100 + (t[3] == 2147483647 ? 1000 : 0) + (int32)(d[1] * 2) * 10000 + k;
+}                                                            // 6 + 10 - 200 + 1000 - 140000
+
+[[export]] int32 splat(int32 k) {
+    float32x4 s = (float32x4)3;
+    int8x16 b = (int8x16)(5 + k);
+    uint16x8 h = (uint16x8)65535;
+    int64x2 q = (int64x2)(-4);
+    return (int32)vsum(s) + (int32)vsum(b) * 100 + (int32)vsum(h) * 1000 + (int32)vsum(q) * 100000;
+}                                                            // 12 + 8000 + 65528000 (8 * 65535 wraps in 16 bits) - 800000
+
+[[export]] int32 raw(int32 k) {
+    int32x4 a = mk(1, 2, 3, 4 + k);
+    vec128 w = a;                                            // vec128 takes any vector's bits
+    vec128 z = w ^ w;
+    vec128 m = w & (vec128)mk(-1, 0, -1, 0);
+    int32x4 back = (int32x4)m;
+    int32x4 c = z;                                           // and gives them back to any vector
+    return vsum(back) * 10 + vsum(c) + (int32)vmask((int8x16)z);
+}                                                            // (1 + 3) * 10
+
+[[export]] int32 oob_read(int32 i) { int32x4 v = mk(1, 2, 3, 4); return v[i]; }
+[[export]] int32 oob_write(int32 i) { int32x4 v = mk(1, 2, 3, 4); v[i] = 9; return v[0]; }
+[[export]] int32 oob_rvalue(int32 i) { return mk(5, 6, 7, 8)[i]; }
+[[export]] int32 oob_neg(int32 i) { int32x4 v = mk(1, 2, 3, 4); return v[i - 5]; }
+
+[[export]] int32 lanes(int32 k) {
+    int32x4 v = mk(1, 2, 3, 4);
+    v[k] = 10;
+    return v[0] + v[1] * 10 + v[2] * 100 + v[3] * 1000 + mk(5, 6, 7, 8)[k] * 10000;
+}
+
+[[export]] int32 shifts(int32 k) {
+    uint32x4 u = { 0x80000000, 16, 3, 255 };
+    int32x4 s = { -16, 16, -1, 255 };
+    uint32x4 ul = u >> 4, ur = u << 1;
+    int32x4 sr = s >> 2;                                     // arithmetic
+    return (int32)(ul[0] >> 24) + (int32)ur[1] + sr[0] * 100 + sr[2] * 1000 + (int32)ur[0] * 10000 + k;
+}                                                            // 8 + 32 - 400 - 1000 + 0
+
+//!v call minmax(0) => 513
+//!v call minmax(4) => 913
+//!v call minmax_u(9) => 2016
+//!v call minmax_u(1) => 2014
+//!v call flt(0) => 15601433
+//!v call flt(7) => 15601440
+//!v call select_mask(0) => 509
+//!v call select_mask(-100) => -8899
+//!v call shuffle(0) => 302800
+//!v call shuffle(-30) => 302800
+//!v call zip(0) => 505410
+//!v call zip(1) => 505420
+//!v call convert(0) => -139184
+//!v call convert(5) => -139179
+//!v call splat(0) => 64736012
+//!v call splat(1) => 64737612
+//!v call raw(0) => 40
+//!v call raw(10) => 40
+//!v call lanes(0) => 54330
+//!v call lanes(3) => 90321
+//!v call shifts(0) => -1360
+//!v call shifts(5) => -1355
+//!v call oob_read(2) => 3
+//!v call oob_read(4) => trap BOUNDS
+//!v call oob_read(-1) => trap BOUNDS
+//!v call oob_write(0) => 9
+//!v call oob_write(3) => 1
+//!v call oob_write(4) => trap BOUNDS
+//!v call oob_rvalue(3) => 8
+//!v call oob_rvalue(4) => trap BOUNDS
+//!v call oob_neg(5) => 1
+//!v call oob_neg(2) => trap BOUNDS

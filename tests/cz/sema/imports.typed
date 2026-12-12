@@ -1,0 +1,297 @@
+tests/cz/sema/imports.cz:27:3: warning: unknown attribute 'noalias' ignored
+UNIT tests/cz/sema/imports.cz
+├── PRAGMA "cvm profile sandbox" @2:1
+├── PRAGMA "cvm memory 16, 256" @3:1
+├── PRAGMA "cvm stack 256" @4:1
+├── PRAGMA "cvm flags deterministic auto_poll" @5:1
+├── IMPORT "inc/shapes.cz" @6:1
+│   └── UNIT tests/cz/sema/inc/shapes.cz
+│       ├── DECL @2:1
+│       │   ├── NONE
+│       │   ├── SPECS @2:1
+│       │   │   ├── SPEC typedef @2:1
+│       │   │   └── STRUCT vec {} @2:9
+│       │   │       └── FIELDS @2:22
+│       │   │           ├── SPECS @2:22
+│       │   │           │   └── SPEC float64 @2:22
+│       │   │           ├── FIELD @2:30
+│       │   │           │   ├── DECLARATOR x @2:30
+│       │   │           │   └── NONE
+│       │   │           └── FIELD @2:33
+│       │   │               ├── DECLARATOR y @2:33
+│       │   │               └── NONE
+│       │   └── INIT_DECL : struct vec @2:38
+│       │       ├── DECLARATOR vec : struct vec @2:38
+│       │       └── NONE
+│       ├── DECL @3:1
+│       │   ├── NONE
+│       │   └── SPECS @3:1
+│       │       └── ENUM {} @3:1
+│       │           └── ENUMERATOR SHAPE_MAX @3:8
+│       │               └── INT 16 : int32 = 16 @3:20
+│       ├── DECL @4:1
+│       │   ├── NONE
+│       │   ├── SPECS @4:1
+│       │   │   └── SPEC float64 @4:1
+│       │   └── INIT_DECL : float64 (struct vec, struct vec) @4:9
+│       │       ├── DECLARATOR dot : float64 (struct vec, struct vec) @4:9
+│       │       │   └── FUNCTION @4:12
+│       │       │       ├── PARAM @4:13
+│       │       │       │   ├── NONE
+│       │       │       │   ├── SPECS @4:13
+│       │       │       │   │   └── TYPENAME vec @4:13
+│       │       │       │   └── DECLARATOR a @4:17
+│       │       │       └── PARAM @4:20
+│       │       │           ├── NONE
+│       │       │           ├── SPECS @4:20
+│       │       │           │   └── TYPENAME vec @4:20
+│       │       │           └── DECLARATOR b @4:24
+│       │       └── NONE
+│       ├── DECL @5:1
+│       │   ├── NONE
+│       │   ├── SPECS @5:1
+│       │   │   ├── SPEC static @5:1
+│       │   │   └── SPEC int32 @5:8
+│       │   └── INIT_DECL : int32 @5:14
+│       │       ├── DECLARATOR hidden_counter : int32 @5:14
+│       │       └── INT 3 : int32 = 3 @5:31
+│       └── DECL @6:1
+│           ├── NONE
+│           ├── SPECS @6:1
+│           │   ├── SPEC const @6:1
+│           │   └── SPEC int32 @6:7
+│           └── INIT_DECL : const int32 @6:13
+│               ├── DECLARATOR shared_limit : const int32 @6:13
+│               └── INT 100 : int32 = 100 @6:28
+├── IMPORT "inc/shapes.cz" @7:1
+│   └── NONE
+├── DECL @9:1
+│   ├── NONE
+│   ├── SPECS @9:1
+│   │   └── TYPENAME vec @9:1
+│   └── INIT_DECL : struct vec @9:5
+│       ├── DECLARATOR origin : struct vec @9:5
+│       └── INIT_LIST : struct vec @9:14
+│           ├── ITEM +0 : float64
+│           │   └── CONV : float64 = 0 @9:16
+│           │       └── INT 0 : int32 = 0 @9:16
+│           └── ITEM +8 : float64
+│               └── CONV : float64 = 0 @9:19
+│                   └── INT 0 : int32 = 0 @9:19
+├── DECL @10:1
+│   ├── NONE
+│   ├── SPECS @10:1
+│   │   └── TYPENAME vec @10:1
+│   └── INIT_DECL : struct vec[16] @10:5
+│       ├── DECLARATOR shapes : struct vec[16] @10:5
+│       │   └── ARRAY @10:11
+│       │       └── NAME SHAPE_MAX : enum <anonymous> = 16 @10:12
+│       └── NONE
+├── DECL @11:1
+│   ├── NONE
+│   ├── SPECS @11:1
+│   │   └── SPEC int32 @11:1
+│   └── INIT_DECL : int32[100] @11:7
+│       ├── DECLARATOR limit_array : int32[100] @11:7
+│       │   └── ARRAY @11:18
+│       │       └── NAME shared_limit : const int32 = 100 lv @11:19
+│       └── NONE
+├── STATIC_ASSERT @12:1
+│   ├── BINARY(==) : bool = true @12:30
+│   │   ├── SIZEOF : uint64 = 256 @12:15
+│   │   │   └── NAME shapes : struct vec[16] lv @12:22
+│   │   └── CONV : uint64 = 256 @12:36
+│   │       └── BINARY(*) : int32 = 256 @12:36
+│   │           ├── INT 16 : int32 = 16 @12:33
+│   │           └── INT 16 : int32 = 16 @12:38
+│   └── NONE
+├── STATIC_ASSERT @13:1
+│   ├── BINARY(==) : bool = true @13:28
+│   │   ├── NAME shared_limit : const int32 = 100 lv @13:15
+│   │   └── INT 100 : int32 = 100 @13:31
+│   └── NONE
+├── FUNC : float64 (struct vec, struct vec) @15:1
+│   ├── ATTRS @15:1
+│   │   └── ATTR export @15:3
+│   │       └── STRING "cz_dot" @15:10
+│   ├── SPECS @15:22
+│   │   └── SPEC float64 @15:22
+│   ├── DECLARATOR dot : float64 (struct vec, struct vec) @15:30
+│   │   └── FUNCTION @15:33
+│   │       ├── PARAM @15:34
+│   │       │   ├── NONE
+│   │       │   ├── SPECS @15:34
+│   │       │   │   └── TYPENAME vec @15:34
+│   │       │   └── DECLARATOR a : struct vec @15:38
+│   │       └── PARAM @15:41
+│   │           ├── NONE
+│   │           ├── SPECS @15:41
+│   │           │   └── TYPENAME vec @15:41
+│   │           └── DECLARATOR b : struct vec @15:45
+│   └── BLOCK @15:48
+│       └── RETURN @15:50
+│           └── BINARY(+) : float64 @15:67
+│               ├── BINARY(*) : float64 @15:61
+│               │   ├── MEMBER x : float64 lv @15:58
+│               │   │   └── NAME a : struct vec lv @15:57
+│               │   └── MEMBER x : float64 lv @15:64
+│               │       └── NAME b : struct vec lv @15:63
+│               └── BINARY(*) : float64 @15:73
+│                   ├── MEMBER y : float64 lv @15:70
+│                   │   └── NAME a : struct vec lv @15:69
+│                   └── MEMBER y : float64 lv @15:76
+│                       └── NAME b : struct vec lv @15:75
+├── FUNC : float64 (struct vec) @16:1
+│   ├── ATTRS @16:1
+│   │   ├── ATTR export @16:3
+│   │   └── ATTR pure @16:11
+│   ├── SPECS @16:18
+│   │   └── SPEC float64 @16:18
+│   ├── DECLARATOR length2 : float64 (struct vec) @16:26
+│   │   └── FUNCTION @16:33
+│   │       └── PARAM @16:34
+│   │           ├── NONE
+│   │           ├── SPECS @16:34
+│   │           │   └── TYPENAME vec @16:34
+│   │           └── DECLARATOR v : struct vec @16:38
+│   └── BLOCK @16:41
+│       └── RETURN @16:43
+│           └── CALL : float64 @16:53
+│               ├── CONV : float64 (*)(struct vec, struct vec) @16:50
+│               │   └── NAME dot : float64 (struct vec, struct vec) @16:50
+│               ├── NAME v : struct vec lv @16:54
+│               └── NAME v : struct vec lv @16:57
+├── FUNC : int32 (void) @17:1
+│   ├── ATTRS @17:1
+│   │   ├── ATTR entry @17:3
+│   │   └── ATTR export @17:10
+│   │       └── STRING "cz_main" @17:17
+│   ├── SPECS @17:30
+│   │   └── SPEC int32 @17:30
+│   ├── DECLARATOR start : int32 (void) @17:36
+│   │   └── FUNCTION @17:41
+│   └── BLOCK @17:48
+│       └── RETURN @17:50
+│           └── BINARY(+) : int32 @17:72
+│               ├── NAME hidden_counter : int32 lv @17:57
+│               └── NAME shared_limit : const int32 = 100 lv @17:74
+├── DECL @19:1
+│   ├── NONE
+│   ├── SPECS @19:1
+│   │   ├── SPEC extern "env" @19:1
+│   │   └── SPEC void @19:14
+│   └── INIT_DECL : void (int64) @19:19
+│       ├── DECLARATOR log_value : void (int64) @19:19
+│       │   └── FUNCTION @19:28
+│       │       └── PARAM @19:29
+│       │           ├── NONE
+│       │           ├── SPECS @19:29
+│       │           │   └── SPEC int64 @19:29
+│       │           └── DECLARATOR v @19:35
+│       └── NONE
+├── DECL @20:1
+│   ├── ATTRS @20:1
+│   │   ├── ATTR pure @20:3
+│   │   └── ATTR noalloc @20:9
+│   ├── SPECS @20:19
+│   │   ├── SPEC extern "env" @20:19
+│   │   └── SPEC int32 @20:32
+│   └── INIT_DECL : int32 (void) @20:38
+│       ├── DECLARATOR clock_ticks : int32 (void) @20:38
+│       │   └── FUNCTION @20:49
+│       └── NONE
+├── DECL @21:1
+│   ├── ATTRS @21:1
+│   │   └── ATTR may_trap @21:3
+│   ├── SPECS @21:14
+│   │   ├── SPEC extern "env" @21:14
+│   │   └── SPEC void @21:27
+│   └── INIT_DECL : void (int32) @21:32
+│       ├── DECLARATOR wait : void (int32) @21:32
+│       │   └── FUNCTION @21:36
+│       │       └── PARAM @21:37
+│       │           ├── NONE
+│       │           ├── SPECS @21:37
+│       │           │   └── SPEC int32 @21:37
+│       │           └── DECLARATOR ms @21:43
+│       └── NONE
+├── DECL @22:1
+│   ├── ATTRS @22:1
+│   │   └── ATTR noreturn @22:3
+│   ├── SPECS @22:14
+│   │   └── SPEC void @22:14
+│   └── INIT_DECL : void (void) @22:19
+│       ├── DECLARATOR abort_now : void (void) @22:19
+│       │   └── FUNCTION @22:28
+│       └── NONE
+├── DECL @24:1
+│   ├── ATTRS @24:1
+│   │   └── ATTR align @24:3
+│   │       └── INT 64 : int32 = 64 @24:9
+│   ├── SPECS @24:15
+│   │   └── SPEC uint8 @24:15
+│   └── INIT_DECL : uint8[64] @24:21
+│       ├── DECLARATOR cache_line : uint8[64] @24:21
+│       │   └── ARRAY @24:31
+│       │       └── INT 64 : int32 = 64 @24:32
+│       └── NONE
+├── DECL @25:1
+│   ├── ATTRS @25:1
+│   │   └── ATTR align @25:3
+│   │       └── INT 8 : int32 = 8 @25:9
+│   ├── SPECS @25:14
+│   │   ├── SPEC static @25:14
+│   │   └── SPEC int32 @25:21
+│   └── INIT_DECL : int32 @25:27
+│       ├── DECLARATOR aligned_int : int32 @25:27
+│       └── NONE
+├── DECL @26:1
+│   ├── ATTRS @26:1
+│   │   └── ATTR readonly @26:3
+│   ├── SPECS @26:14
+│   │   ├── SPEC const @26:14
+│   │   └── SPEC int32 @26:20
+│   └── INIT_DECL : const int32[3] @26:26
+│       ├── DECLARATOR table : const int32[3] @26:26
+│       │   └── ARRAY @26:31
+│       │       └── INT 3 : int32 = 3 @26:32
+│       └── INIT_LIST : const int32[3] @26:37
+│           ├── ITEM +0 : const int32
+│           │   └── INT 1 : int32 = 1 @26:39
+│           ├── ITEM +4 : const int32
+│           │   └── INT 2 : int32 = 2 @26:42
+│           └── ITEM +8 : const int32
+│               └── INT 3 : int32 = 3 @26:45
+├── DECL @27:1
+│   ├── ATTRS @27:1
+│   │   └── ATTR noalias @27:3
+│   ├── SPECS @27:13
+│   │   └── SPEC int32 @27:13
+│   └── INIT_DECL : int32 @27:19
+│       ├── DECLARATOR ignored : int32 @27:19
+│       └── NONE
+└── FUNC : void (void) @29:1
+    ├── NONE
+    ├── SPECS @29:1
+    │   └── SPEC void @29:1
+    ├── DECLARATOR host_calls : void (void) @29:6
+    │   └── FUNCTION @29:16
+    └── BLOCK @29:23
+        ├── CALL : void @30:14
+        │   ├── CONV : void (*)(int64) @30:5
+        │   │   └── NAME log_value : void (int64) @30:5
+        │   └── CONV : int64 @30:26
+        │       └── CALL : int32 @30:26
+        │           └── CONV : int32 (*)(void) @30:15
+        │               └── NAME clock_ticks : int32 (void) @30:15
+        ├── CALL : void @31:9
+        │   ├── CONV : void (*)(int32) @31:5
+        │   │   └── NAME wait : void (int32) @31:5
+        │   └── INT 10 : int32 = 10 @31:10
+        └── IF @32:5
+            ├── INT 0 : int32 = 0 @32:9
+            ├── CALL : void @32:21
+            │   └── CONV : void (*)(void) @32:12
+            │       └── NAME abort_now : void (void) @32:12
+            └── NONE
+exit 0

@@ -1,0 +1,203 @@
+// Structs and unions passed and returned by value (milestone 5).
+struct P { int32 x, y; };                       // 8 bytes: one register
+struct Q { int64 a, b; };                       // 16 bytes: two registers
+struct R { int8 a; int32 b; int16 c; };         // 12 bytes, padded: two registers
+struct B { int64 a, b, c; };                    // 24 bytes: by address
+struct F { float64 x; int32 n; };               // has a float: by address
+struct N { struct P p; struct Q q; int8 tag; }; // nested, 32 bytes
+struct A { int32 v[3]; };                       // 12 bytes with an array
+struct S1 { int8 c; };                          // 1 byte
+union U { int64 i; int8 b[8]; };
+
+struct P mkp(int32 x, int32 y) { struct P p = { x, y }; return p; }
+struct Q mkq(int64 a, int64 b) { struct Q q; q.a = a; q.b = b; return q; }
+struct R mkr(int32 a) { struct R r; r.a = (int8)a; r.b = a * 3; r.c = (int16)(a * 5); return r; }
+struct B mkb(int64 a) { struct B b = { a, a + 1, a + 2 }; return b; }
+struct F mkf(int32 n) { struct F f = { n * 0.5, n }; return f; }
+struct N mkn(int32 k) { struct N n = { { k, k + 1 }, { k * 10, k * 100 }, (int8)k }; return n; }
+struct A mka(int32 k) { struct A a = { { k, k * 2, k * 3 } }; return a; }
+struct S1 mks(int32 c) { struct S1 s; s.c = (int8)c; return s; }
+union U mku(int64 i) { union U u; u.i = i; return u; }
+
+int64 sp(struct P p) { return p.x * 3 + p.y; }
+int64 sq(struct Q q) { return q.a * 3 + q.b; }
+int64 sr(struct R r) { return r.a * 3 + r.b * 5 + r.c * 7; }
+int64 sb(struct B b) { return b.a * 3 + b.b * 5 + b.c * 7; }
+int64 sf(struct F f) { return (int64)(f.x * 4) + f.n; }
+int64 sn(struct N n) { return n.p.x + n.p.y * 3 + n.q.a * 5 + n.q.b * 7 + n.tag * 11; }
+int64 sa(struct A a) { return a.v[0] + a.v[1] * 3 + a.v[2] * 5; }
+int64 ss(struct S1 s) { return s.c * 3; }
+int64 su(union U u) { return u.b[0] + u.b[1] * 3 + u.b[7] * 5; }
+
+// the callee changes its copy
+int64 scribble(struct P p, struct B b) {
+    p.x = 100; p.y = 200; b.a = 1000; b.b = 2000;
+    return p.x + p.y + b.a + b.b;
+}
+
+// the order of the parameters across the register limit
+int64 many(int32 a, struct Q q, int32 b, struct B g, int32 c, int32 d, struct P p, int32 e, struct R r, int32 f) {
+    return a + q.a * 2 + q.b * 3 + b * 4 + g.a * 5 + g.b * 6 + g.c * 7 + c * 8 + d * 9 + p.x * 10 + p.y * 11 + e * 12 + r.a * 13 + r.b * 14 + r.c * 15 + f * 16;
+}
+int64 manyf(struct Q q, int32 a, float64 x, struct F f, int32 b, struct P p, float64 y) {
+    return q.a + q.b * 2 + a * 3 + (int64)(x * 4) + (int64)(f.x * 5) + f.n * 6 + b * 7 + p.x * 8 + p.y * 9 + (int64)(y * 10);
+}
+
+struct P swap(struct P p) { struct P r = { p.y, p.x }; return r; }
+struct Q addq(struct Q a, struct Q b) { struct Q r = { a.a + b.a, a.b + b.b }; return r; }
+struct B scale(struct B b, int64 k) { b.a *= k; b.b *= k; b.c *= k; return b; }
+struct B passthru(struct B b) { return b; }
+struct Q rec(int32 n, struct Q acc) { if (n == 0) return acc; acc.a += n; acc.b *= 2; return rec(n - 1, acc); }
+struct P pick(int32 c, struct P a, struct P b) { return c ? a : b; }
+
+[[export]] int64 t_basic(int32 a) {
+    int64 r = sp(mkp(a, a + 1)) + sq(mkq(a, a * 2)) + sr(mkr(a)) + sb(mkb(a)) + sf(mkf(a)) + sn(mkn(a)) + sa(mka(a)) + ss(mks(a)) + su(mku(a * 1001));
+    return r;
+}
+
+[[export]] int64 t_members(int32 a) {
+    return mkp(a, a + 1).y * 3 + mkq(a, 7).b + mkr(a).b + mkb(a).c * 5 + mkn(a).q.b + mka(a).v[2] + mkf(a).n;
+}
+
+[[export]] int64 t_scribble(int32 a) {
+    struct P p = { a, a + 1 };
+    struct B b = mkb(a);
+    int64 r = scribble(p, b);
+    return r + p.x + p.y + b.a + b.b;           // the caller's copies are unchanged
+}
+
+[[export]] int64 t_many(int32 a) {
+    struct Q q = mkq(a, a + 1);
+    struct B g = mkb(a * 2);
+    struct P p = mkp(a, -a);
+    struct R r = mkr(a);
+    int64 x = many(a, q, a + 1, g, a + 2, a + 3, p, a + 4, r, a + 5);
+    struct F f = mkf(a);
+    return x + manyf(q, a, a * 0.5, f, a + 1, p, a * 0.25);
+}
+
+[[export]] int64 t_chain(int32 a) {
+    struct P p = swap(swap(swap(mkp(a, a * 2))));
+    struct Q q = addq(addq(mkq(a, 1), mkq(2, a)), mkq(a, a));
+    struct B b = scale(passthru(scale(mkb(a), 2)), 3);
+    return sp(p) + sq(q) + sb(b);
+}
+
+[[export]] int64 t_assign(int32 a) {
+    struct P p = mkp(1, 2), p2;
+    struct Q q;
+    struct B b;
+    p2 = p;
+    p = mkp(a, a);
+    q = mkq(a, 5);
+    b = mkb(a);
+    struct B *pb = &b;
+    struct B c = *pb;
+    c.a++;
+    struct P arr[3] = { mkp(1, 2), mkp(3, 4), mkp(5, 6) };
+    arr[a & 1] = p;
+    struct N n = mkn(a);
+    n.p = swap(n.p);
+    return sp(p) + sp(p2) + sq(q) + sb(b) + sb(c) + sp(arr[0]) + sp(arr[1]) + sp(arr[2]) + sn(n);
+}
+
+[[export]] int64 t_expr(int32 a) {
+    struct P x = mkp(a, 1), y = mkp(2, a);
+    int64 r = sp(a & 1 ? x : y) + sp(pick(a > 3, x, y)) + sp((a++, x)) + sp(*(&y));
+    struct P z;
+    r += sp(z = x);
+    r += sp(pick(1, (struct P){ 7, 8 }, y));
+    r += sq((struct Q){ a, 1 });
+    return r;
+}
+
+[[export]] int64 t_rec(int32 n) {
+    struct Q q = rec(n, mkq(1, 1));
+    return q.a + q.b;
+}
+
+static struct P (*fp_mk)(int32, int32) = mkp;
+static int64 (*fp_sb)(struct B) = sb;
+[[export]] int64 t_fptr(int32 a) { return sp(fp_mk(a, 3)) + fp_sb(mkb(a)); }
+
+// order of evaluation with struct arguments: Cz evaluates left to right, C does not say (VM-only lines)
+static int32 counter;
+static struct P next(void) { struct P p = { counter, counter * 2 }; counter++; return p; }
+static int64 trio(struct P a, struct P b, int32 c) { return a.x + a.y * 10 + b.x * 100 + b.y * 1000 + c * 10000; }
+[[export]] int64 t_order(int32 a) {
+    counter = a;
+    int64 r = trio(next(), next(), counter);
+    struct P p = { 1, 2 };
+    int64 r2 = trio(p, (p.x = 9, p), p.x);
+    return r * 100000 + r2;
+}
+
+[[export]] int64 t_loop(int32 n) {
+    struct Q acc = { 0, 0 };
+    for (int32 i = 0; i < n; i++) acc = addq(acc, mkq(i, i * i));
+    return acc.a * 1000 + acc.b;
+}
+//! call t_basic(0) => 23
+//! call t_basic(1) => 879
+//! call t_basic(-2) => -1700
+//! call t_basic(3) => 2597
+//! call t_basic(7) => 6289
+//! call t_basic(20) => 17709
+//! call t_members(0) => 20
+//! call t_members(1) => 135
+//! call t_members(-2) => -210
+//! call t_members(3) => 365
+//! call t_members(7) => 825
+//! call t_members(20) => 2320
+//! call t_scribble(0) => 3302
+//! call t_scribble(1) => 3306
+//! call t_scribble(-2) => 3294
+//! call t_scribble(3) => 3314
+//! call t_scribble(7) => 3330
+//! call t_scribble(20) => 3382
+//! call t_many(0) => 207
+//! call t_many(1) => 451
+//! call t_many(-2) => -283
+//! call t_many(3) => 941
+//! call t_many(7) => 1921
+//! call t_many(20) => 5107
+//! call t_chain(0) => 121
+//! call t_chain(1) => 226
+//! call t_chain(-2) => -89
+//! call t_chain(3) => 436
+//! call t_chain(7) => 856
+//! call t_chain(20) => 2221
+//! call t_assign(0) => 86
+//! call t_assign(1) => 884
+//! call t_assign(-2) => -1526
+//! call t_assign(3) => 2496
+//! call t_assign(7) => 5720
+//! call t_assign(20) => 16206
+//! call t_expr(0) => 53
+//! call t_expr(1) => 62
+//! call t_expr(-2) => 29
+//! call t_expr(3) => 90
+//! call t_expr(7) => 155
+//! call t_expr(20) => 328
+//! call t_rec(0) => 2
+//! call t_rec(1) => 4
+//! call t_rec(2) => 8
+//! call t_rec(5) => 48
+//! call t_rec(10) => 1080
+//! call t_fptr(0) => 22
+//! call t_fptr(1) => 40
+//! call t_fptr(-2) => -14
+//! call t_fptr(3) => 76
+//! call t_fptr(7) => 148
+//! call t_fptr(20) => 382
+//!v call t_order(0) => 2210092921
+//!v call t_order(1) => 3422192921
+//!v call t_order(-2) => -214107079
+//!v call t_order(3) => 5846392921
+//!v call t_order(7) => 10694792921
+//!v call t_order(20) => 26452092921
+//! call t_loop(0) => 0
+//! call t_loop(1) => 0
+//! call t_loop(2) => 1001
+//! call t_loop(5) => 10030
+//! call t_loop(10) => 45285

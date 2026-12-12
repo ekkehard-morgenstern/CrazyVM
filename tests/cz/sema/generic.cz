@@ -1,0 +1,15 @@
+// Generics: what is accepted.
+generic[T] T max(T a, T b) { return a > b ? a : b; }
+generic[T] void swap(T *a, T *b) { T t = *a; *a = *b; *b = t; }
+generic[T, U] struct pair { T first; U second; };
+generic[T] struct list { T *items; int64 count; struct list[T] *next; };
+generic[T] T first(struct list[T] *l) { return l->items[0]; }
+typedef struct pair[int32, string] entry;
+int32 use(void) {
+    int32 a = 1, b = 2;
+    swap(&a, &b);
+    entry e = { 1, "x" };
+    struct list[int32] l = { &a, 1, null };
+    float64 f = max(1.5, 2.0) + max[float64](1, 2);
+    return max(a, b) + first(&l) + e.first + (int32)f;
+}

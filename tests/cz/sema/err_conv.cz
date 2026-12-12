@@ -1,0 +1,29 @@
+// Conversion errors, one per line
+struct point { int32 x, y; };
+int32 two(int32 a, int32 b);
+void takes_ptr(int32 *p);
+void takes_cstr(const char *s);
+void takes_mutable(char *s);
+void takes_point(struct point p);
+void takes_string(string s);
+int32 (*fp)(int32);
+int32 *ip;
+const int32 *cip;
+void *vp;
+char *cp;
+uint8 *up;
+void conversions(int32 a, int64 b, float64 d, string s, struct point pt) {
+    fp = two;
+    fp = takes_ptr;
+    fp = vp;
+    vp = fp;
+    ip = a;
+    a = ip;
+    a = pt;
+    pt = a;
+    s = 1;
+    s = ip;
+}
+int32 returns_nothing(void) { return; }
+void returns_value(void) { return 1; }
+int32 returns_struct(struct point p) { return p; }

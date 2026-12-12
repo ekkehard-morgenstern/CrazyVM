@@ -1,0 +1,37 @@
+tests/cz/sema/exprs.cz:85:61: warning: shift count 32 is out of range for 'int32' (it is masked to 32 bits)
+tests/cz/sema/exprs.cz:85:77: warning: shift count 33 is out of range for 'int32' (it is masked to 32 bits)
+tests/cz/sema/exprs.cz:86:71: warning: shift count 40 is out of range for 'int32' (it is masked to 32 bits)
+tests/cz/sema/exprs.cz:88:74: warning: division by zero (it traps at run time)
+tests/cz/sema/exprs.cz:89:67: warning: division by zero (it traps at run time)
+tests/cz/sema/exprs.cz:21:42: warning: shift count 33 is out of range for 'int32' (it is masked to 32 bits)
+tests/cz/sema/exprs.cz:56:9: warning: conversion from 'int32' to 'int8' may lose information
+tests/cz/sema/exprs.cz:56:30: warning: conversion from 'uint64' to 'int32' may lose information
+tests/cz/sema/exprs.cz:56:37: warning: conversion from 'float64' to 'float32' may lose precision
+tests/cz/sema/exprs.cz:56:58: warning: conversion from 'float32' to 'int32' discards the fraction
+tests/cz/sema/exprs.cz:56:88: warning: constant 200 does not fit in 'int8'
+tests/cz/sema/exprs.cz:58:31: warning: conversion from 'uint64' to 'int32' may lose information
+struct point  size 8  align 4
+  +0    x : int32
+  +4    y : int32
+struct wrap  size 24  align 8
+  +0    tag : int32
+  +8    <unnamed> : union <anonymous>
+  +16   at : struct point
+union <anonymous>  size 8  align 8
+  +0    i : int32
+  +0    d : float64
+enum e : int32 { A = 0, B = 10 }
+func add : int32 (int32, int32) declared
+func nothing : void (void) declared
+var LIMIT : const uint64 = 8
+func literals : void (void)
+func promotions : void (int8, uint8, int16, uint16, int32, uint32, int64, uint64, float32, float64, char, rune, bool)
+func pointers : void (int32 *, int32 *, const int32 *, void *, int32 *, int32 (*)(int32, int32), uint8 *)
+func strings : void (string, string, const char *)
+func members : void (struct point, struct point *, struct wrap, struct wrap *)
+func assignments : void (int8, int32, uint64, float32, float64, bool)
+func conditional : void (int32, int64, float32, int32 *, void *, string, struct point)
+func casts : void (int32, int64, float64, int32 *, string, enum e)
+func sizes : void (void)
+var sized : int32[14]
+exit 0

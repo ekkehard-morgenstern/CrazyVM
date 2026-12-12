@@ -1,0 +1,6 @@
+// Used but never defined: reported when the module is written.
+int32 missing(int32 a);
+int32 missing_var;
+extern int32 other_var;
+int32 caller(void) { return missing(1) + other_var; }
+int32 *addr(void) { return &other_var; }

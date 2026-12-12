@@ -1,0 +1,62 @@
+UNIT tests/cz/parse/variadic.cz
+├── DECL @2:1
+│   ├── NONE
+│   └── SPECS @2:1
+│       └── STRUCT A {} @2:1
+│           └── FIELDS @2:12
+│               ├── SPECS @2:12
+│               │   └── SPEC int32 @2:12
+│               └── FIELD @2:18
+│                   ├── DECLARATOR x @2:18
+│                   └── NONE
+├── DECL @3:1
+│   ├── NONE
+│   ├── SPECS @3:1
+│   │   └── SPEC void @3:1
+│   └── INIT_DECL @3:6
+│       ├── DECLARATOR f @3:6
+│       │   └── FUNCTION @3:7
+│       │       └── PARAM ... @3:8
+│       │           ├── NONE
+│       │           ├── SPECS @3:8
+│       │           │   └── STRUCT A @3:8
+│       │           └── DECLARATOR a @3:17
+│       └── NONE
+├── DECL @4:1
+│   ├── NONE
+│   ├── SPECS @4:1
+│   │   └── SPEC void @4:1
+│   └── INIT_DECL @4:6
+│       ├── DECLARATOR g @4:6
+│       │   └── FUNCTION @4:7
+│       │       ├── PARAM @4:8
+│       │       │   ├── NONE
+│       │       │   ├── SPECS @4:8
+│       │       │   │   └── SPEC int32 @4:8
+│       │       │   └── DECLARATOR n @4:14
+│       │       └── PARAM ... @4:17
+│       │           ├── NONE
+│       │           ├── SPECS @4:17
+│       │           │   └── STRUCT A @4:17
+│       │           └── DECLARATOR a @4:26
+│       └── NONE
+└── DECL @5:1
+    ├── NONE
+    ├── SPECS @5:1
+    │   └── SPEC int32 @5:1
+    └── INIT_DECL @5:7
+        ├── DECLARATOR h @5:7
+        │   ├── PTR @5:8
+        │   └── FUNCTION @5:11
+        │       ├── PARAM @5:12
+        │       │   ├── NONE
+        │       │   ├── SPECS @5:12
+        │       │   │   └── SPEC int32 @5:12
+        │       │   └── DECLARATOR @5:17
+        │       └── PARAM ... @5:19
+        │           ├── NONE
+        │           ├── SPECS @5:19
+        │           │   └── STRUCT A @5:19
+        │           └── DECLARATOR @5:27
+        └── NONE
+exit 0

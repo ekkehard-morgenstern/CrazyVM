@@ -1,0 +1,102 @@
+/*
+    CrazyVM - A VM that doesn't want to be a VM
+    Copyright (C) 2026  Ekkehard Morgenstern
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+    CONTACT INFO:
+        E-Mail: ekkehard@ekkehardmorgenstern.de
+        Mail: Ekkehard Morgenstern, Mozartstr. 1, D-76744 Woerth am Rhein,
+              Germany, Europe
+*/
+
+/* Cz AST node kinds (08-language.md §8). CZ_NODE(ID): kind CZ_N_ID.
+ * The children of each kind are listed in parse.h. */
+#ifndef CZ_NODE
+#define CZ_NODE(id)
+#endif
+
+CZ_NODE(NONE)
+CZ_NODE(ERROR)
+CZ_NODE(UNIT)
+CZ_NODE(IMPORT)
+CZ_NODE(PRAGMA)
+CZ_NODE(STATIC_ASSERT)
+CZ_NODE(FUNC)
+CZ_NODE(DECL)
+CZ_NODE(INIT_DECL)
+CZ_NODE(ATTRS)
+CZ_NODE(ATTR)
+CZ_NODE(SPECS)
+CZ_NODE(SPEC)
+CZ_NODE(TYPENAME)
+CZ_NODE(STRUCT)
+CZ_NODE(UNION)
+CZ_NODE(ENUM)
+CZ_NODE(FIELDS)
+CZ_NODE(FIELD)
+CZ_NODE(ENUMERATOR)
+CZ_NODE(DECLARATOR)
+CZ_NODE(PTR)
+CZ_NODE(ARRAY)
+CZ_NODE(FUNCTION)
+CZ_NODE(PARAM)
+CZ_NODE(TYPE_NAME)
+CZ_NODE(INIT_LIST)
+CZ_NODE(DESIG_INIT)
+CZ_NODE(DESIG_INDEX)
+CZ_NODE(DESIG_FIELD)
+CZ_NODE(BLOCK)
+CZ_NODE(EMPTY)
+CZ_NODE(IF)
+CZ_NODE(SWITCH)
+CZ_NODE(WHILE)
+CZ_NODE(DO)
+CZ_NODE(FOR)
+CZ_NODE(CASE)
+CZ_NODE(DEFAULT)
+CZ_NODE(LABEL)
+CZ_NODE(GOTO)
+CZ_NODE(BREAK)
+CZ_NODE(CONTINUE)
+CZ_NODE(RETURN)
+CZ_NODE(BINARY)
+CZ_NODE(LOGICAL)
+CZ_NODE(ASSIGN)
+CZ_NODE(UNARY)
+CZ_NODE(POSTFIX)
+CZ_NODE(COND)
+CZ_NODE(CAST)
+CZ_NODE(CALL)
+CZ_NODE(INDEX)
+CZ_NODE(SLICE)
+CZ_NODE(MEMBER)
+CZ_NODE(ARROW)
+CZ_NODE(SIZEOF)
+CZ_NODE(ALIGNOF)
+CZ_NODE(COMPOUND_LIT)
+CZ_NODE(GENERIC)          /* generic[T, ...] followed by a function definition or a struct declaration */
+CZ_NODE(TARGS)            /* name[Type, ...] in an expression: an explicit instance of a generic function */
+CZ_NODE(INSTANCE)         /* struct tag[Type, ...] in a type: an instance of a generic struct */
+CZ_NODE(VARARGS)          /* made by the checker: the extra arguments of a call of a variadic function */
+CZ_NODE(NAME)
+CZ_NODE(INT)
+CZ_NODE(FLOAT)
+CZ_NODE(CHAR)
+CZ_NODE(STRING)
+CZ_NODE(BOOL)
+CZ_NODE(NULL)
+CZ_NODE(CONV)
+
+#undef CZ_NODE

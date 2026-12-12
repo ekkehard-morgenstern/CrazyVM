@@ -1,0 +1,2 @@
+tests/cz/sema/cpp.cz:9:57: warning: conversion from 'uint64' to 'int32' may lose information
+exit 0

@@ -1,0 +1,20 @@
+#pragma cvm memory 16, 256
+  #  pragma   cvm flags deterministic auto_poll   
+#pragma
+a
+# 100 "other.cz"
+b
+# 200
+c
+#line 7 "esc\\aped \"name\".cz" 1 3
+d "joined across" " a line marker,"
+# 9 "x.cz"
+" as in C"
+# 20 "directives.cz" 2
+e "before"
+#pragma between
+"after"
+#pragma cvm stack 256   // KiB: comments are not part of the text
+#pragma a /* inner */ b /**/c // end
+#pragma note "a // in quotes" and "\"/*\"" stay // gone
+#pragma don't hide // this comment

@@ -1,0 +1,21 @@
+// Initializer errors, one per line
+struct point { int32 x, y; };
+struct opaque;
+union u { int32 i; float64 d; };
+int32 runtime(void);
+int32 n = 3;
+int32 g1 = runtime();
+int32 g2 = n;
+int32 g3[2] = { 1, 2, 3 };
+int32 g4[2] = { [2] = 1 };
+int32 g5 = { 1, 2 };
+int32 g6 = { { 1 } };
+int32 g7[2] = 5;
+struct point g8 = 5;
+struct point g9 = { .z = 1 };
+struct point g10 = { 1, 2, 3 };
+struct point g11 = { [0] = 1 };
+int32 g12 = { .x = 1 };
+char g13[2] = "abc";
+struct opaque g14 = { 1 };
+union u g15 = { 1, 2 };

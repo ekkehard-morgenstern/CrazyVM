@@ -1,0 +1,26 @@
+// Generics: what is rejected.
+generic[T] T max(T a, T b) { return a > b ? a : b; }
+generic[T] T zero(void) { T z = 0; return z; }
+generic[T, U] struct pair { T first; U second; };
+generic[T] struct list { T *items; };
+generic[T] T bad_member(T x) { return x.nothing; }
+generic[T] int x;
+generic[T, T] void dup(T a);
+generic[T] T max(T a, T b);
+generic[T] void inf(T x) { inf[T *](&x); }
+int plain(int a) { return a; }
+void *as_value = max;
+int32 test(void) {
+    int32 a = max[int32, int32](1, 2);
+    int32 b = max(1, 2.5);
+    int32 c = zero();
+    int32 d = max[void](1, 2);
+    int32 e = plain[int32](1);
+    struct list x;
+    struct pair[int32] y;
+    struct pair[int32, void] z;
+    struct nothere[int32] w;
+    int32 f = bad_member(5);
+    inf(0);
+    return a + b + c + d + e + f;
+}

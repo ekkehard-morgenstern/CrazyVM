@@ -1,0 +1,251 @@
+// Integer arithmetic: wrap-around, promotion, sign and zero extension,
+// division, shifts, comparisons. Checked against the host C compiler.
+int32 add32(int32 a, int32 b) { return a + b; }
+int32 sub32(int32 a, int32 b) { return a - b; }
+int32 mul32(int32 a, int32 b) { return a * b; }
+int32 div32(int32 a, int32 b) { return a / b; }
+int32 rem32(int32 a, int32 b) { return a % b; }
+uint32 addu(uint32 a, uint32 b) { return a + b; }
+uint32 mulu(uint32 a, uint32 b) { return a * b; }
+uint32 divu32(uint32 a, uint32 b) { return a / b; }
+uint32 remu32(uint32 a, uint32 b) { return a % b; }
+int64 add64(int64 a, int64 b) { return a + b; }
+int64 mul64(int64 a, int64 b) { return a * b; }
+int64 div64(int64 a, int64 b) { return a / b; }
+uint64 divu64(uint64 a, uint64 b) { return a / b; }
+uint64 remu64(uint64 a, uint64 b) { return a % b; }
+int8 add8(int8 a, int8 b) { return a + b; }
+uint8 addu8(uint8 a, uint8 b) { return a + b; }
+int16 mul16(int16 a, int16 b) { return a * b; }
+uint16 sub16(uint16 a, uint16 b) { return a - b; }
+int32 and32(int32 a, int32 b) { return a & b; }
+int32 or32(int32 a, int32 b) { return a | b; }
+int32 xor32(int32 a, int32 b) { return a ^ b; }
+int32 not32(int32 a) { return ~a; }
+int32 neg32(int32 a) { return -a; }
+uint32 negu(uint32 a) { return -a; }
+uint32 notu(uint32 a) { return ~a; }
+uint8 notu8(uint8 a) { return ~a; }
+int32 notu8w(uint8 a) { return ~a; }
+int32 shl32(int32 a, int32 n) { return a << (n & 31); }
+int32 shr32(int32 a, int32 n) { return a >> (n & 31); }
+uint32 shru32(uint32 a, int32 n) { return a >> (n & 31); }
+uint32 shlu32(uint32 a, int32 n) { return a << (n & 31); }
+int64 shl64(int64 a, int32 n) { return a << (n & 63); }
+int64 shr64(int64 a, int32 n) { return a >> (n & 63); }
+uint64 shru64(uint64 a, int32 n) { return a >> (n & 63); }
+int32 shl3(int32 a) { return a << 3; }
+int32 sar3(int32 a) { return a >> 3; }
+uint32 shr3(uint32 a) { return a >> 3; }
+int32 addk(int32 a) { return a + 1000; }
+int32 addbig(int32 a) { return a + 100000; }
+int32 subk(int32 a) { return a - 7; }
+int32 mulk(int32 a) { return a * 12; }
+int32 andk(int32 a) { return a & 0xFF; }
+int32 andbig(int32 a) { return a & 0xFFFF; }
+int32 cmp_lt(int32 a, int32 b) { return a < b; }
+int32 cmp_le(int32 a, int32 b) { return a <= b; }
+int32 cmp_gt(int32 a, int32 b) { return a > b; }
+int32 cmp_ge(int32 a, int32 b) { return a >= b; }
+int32 cmp_eq(int32 a, int32 b) { return a == b; }
+int32 cmp_ne(int32 a, int32 b) { return a != b; }
+int32 ucmp_lt(uint32 a, uint32 b) { return a < b; }
+int32 ucmp_le(uint32 a, uint32 b) { return a <= b; }
+int32 ucmp_gt(uint32 a, uint32 b) { return a > b; }
+int32 ucmp_ge(uint32 a, uint32 b) { return a >= b; }
+int32 cmpk_lt(int32 a) { return a < 10; }
+int32 cmpk_gt(int32 a) { return a > -3; }
+int32 cmpk_eq(int32 a) { return a == 77; }
+int32 ucmpk_lt(uint32 a) { return a < 10; }
+int32 ucmpk_gt(uint32 a) { return a > 10; }
+int32 mixed(int32 a, uint32 b) { return a < b; }
+int32 mixed2(int8 a, uint8 b) { return a < b; }
+int64 widen(int32 a) { return a; }
+int64 widenu(uint32 a) { return a; }
+int32 narrow(int64 a) { return a; }
+uint8 narrow8(int32 a) { return a; }
+int8 narrows8(int32 a) { return a; }
+int16 narrows16(int64 a) { return a; }
+bool tobool(int32 a) { return a; }
+int32 boolsum(int32 a, int32 b) { return (a != 0) + (b != 0) + (a == b); }
+int32 notop(int32 a) { return !a; }
+int32 cast1(int32 a) { return (int8)a; }
+int32 cast2(int32 a) { return (uint8)a; }
+int64 cast3(int32 a) { return (uint32)a; }
+int64 cast4(uint32 a) { return (int32)a; }
+int32 tern(int32 a, int32 b) { return a > b ? a : b; }
+int32 tern2(int32 a) { return a ? 11 : 22; }
+int32 comma(int32 a) { return (a++, a * 2); }
+int32 minmax(int32 a, int32 b, int32 c) { int32 m = a; if (b > m) m = b; if (c > m) m = c; return m; }
+int64 big(void) { return 0x123456789ABCDEF0; }
+int64 bigneg(void) { return -0x123456789ABCDEF0; }
+uint64 allones(void) { return 0xFFFFFFFFFFFFFFFF; }
+int32 imin(void) { return -2147483648; }
+int32 divmin(int32 a, int32 b) { return a / b; }
+int32 remmin(int32 a, int32 b) { return a % b; }
+int32 ops3(int32 a, int32 b, int32 c) { return (a + b) * c - (a ^ c) + (b | 3) % 5; }
+int64 ops4(int64 a, int64 b, int64 c, int64 d) { return ((a * b) + (c * d)) - ((a - c) * (b - d)); }
+int32 deep(int32 a, int32 b, int32 c, int32 d) {
+    return ((a + b) * (c + d)) + ((a - b) * (c - d)) + ((a * c) - (b * d)) + ((a ^ b) & (c | d)) +
+           (((a + 1) * (b + 2)) - ((c + 3) * (d + 4)));
+}
+
+//! call add32(1, 2) => 3
+//! call add32(2147483647, 1) => -2147483648
+//! call add32(-5, 3) => -2
+//! call sub32(-2147483647, 2) => 2147483647
+//! call sub32(0, -2147483647) => 2147483647
+//! call mul32(65536, 65536) => 0
+//! call mul32(-7, 9) => -63
+//! call mul32(123456, 7891) => 974191296
+//! call div32(7, 2) => 3
+//! call div32(-7, 2) => -3
+//! call div32(7, -2) => -3
+//! call div32(-7, -2) => 3
+//! call rem32(7, 2) => 1
+//! call rem32(-7, 2) => -1
+//! call rem32(7, -2) => 1
+//! call rem32(-7, -2) => -1
+//! call addu(4294967295, 1) => 0
+//! call addu(4000000000, 500000000) => 205032704
+//! call mulu(65537, 65537) => 131073
+//! call mulu(4294967295, 4294967295) => 1
+//! call divu32(4294967295, 2) => 2147483647
+//! call divu32(10, 3) => 3
+//! call remu32(4294967295, 10) => 5
+//! call add64(9223372036854775807, 1) => -9223372036854775808
+//! call add64(-1, 1) => 0
+//! call mul64(4294967296, 4294967296) => 0
+//! call mul64(-3, 1234567890123) => -3703703670369
+//! call div64(-9223372036854775807, 3) => -3074457345618258602
+//! call div64(100, -7) => -14
+//! call divu64(18446744073709551615, 10) => 1844674407370955161
+//! call remu64(18446744073709551615, 10) => 5
+//! call add8(100, 100) => -56
+//! call add8(-100, -100) => 56
+//! call addu8(200, 100) => 44
+//! call addu8(255, 1) => 0
+//! call mul16(300, 300) => 24464
+//! call mul16(-300, 300) => -24464
+//! call sub16(0, 1) => 65535
+//! call sub16(5, 10) => 65531
+//! call and32(-1, 12345) => 12345
+//! call or32(0xF0F0, 0x0F0F) => 65535
+//! call xor32(-1, 0x55) => -86
+//! call not32(0) => -1
+//! call not32(-1) => 0
+//! call neg32(5) => -5
+//! call neg32(-2147483648) => -2147483648
+//! call negu(1) => 4294967295
+//! call negu(0) => 0
+//! call notu(0) => 4294967295
+//! call notu8(0) => 255
+//! call notu8(255) => 0
+//! call notu8w(0) => -1
+//! call shl32(1, 31) => -2147483648
+//! call shl32(1, 32) => 1
+//! call shl32(3, 30) => -1073741824
+//! call shr32(-8, 1) => -4
+//! call shr32(-1, 31) => -1
+//! call shru32(4294967295, 1) => 2147483647
+//! call shru32(4294967295, 31) => 1
+//! call shlu32(1, 31) => 2147483648
+//! call shlu32(4294967295, 4) => 4294967280
+//! call shl64(1, 63) => -9223372036854775808
+//! call shl64(1, 64) => 1
+//! call shr64(-1, 5) => -1
+//! call shru64(18446744073709551615, 60) => 15
+//! call shl3(0x30000000) => -2147483648
+//! call shl3(5) => 40
+//! call sar3(-100) => -13
+//! call shr3(4294967295) => 536870911
+//! call addk(5) => 1005
+//! call addk(2147483000) => -2147483296
+//! call addbig(5) => 100005
+//! call addbig(2147483647) => -2147383649
+//! call subk(5) => -2
+//! call subk(-2147483648) => 2147483641
+//! call mulk(5) => 60
+//! call mulk(200000000) => -1894967296
+//! call andk(-1) => 255
+//! call andk(0x1234) => 52
+//! call andbig(-1) => 65535
+//! call andbig(0x12345678) => 22136
+//! call cmp_lt(1, 2) => 1
+//! call cmp_lt(2, 1) => 0
+//! call cmp_lt(-1, 0) => 1
+//! call cmp_lt(5, 5) => 0
+//! call cmp_le(5, 5) => 1
+//! call cmp_le(6, 5) => 0
+//! call cmp_gt(-1, -2) => 1
+//! call cmp_gt(3, 3) => 0
+//! call cmp_ge(3, 3) => 1
+//! call cmp_ge(2, 3) => 0
+//! call cmp_eq(3, 3) => 1
+//! call cmp_eq(3, 4) => 0
+//! call cmp_ne(3, 4) => 1
+//! call cmp_ne(4, 4) => 0
+//! call ucmp_lt(1, 4294967295) => 1
+//! call ucmp_lt(4294967295, 1) => 0
+//! call ucmp_le(4294967295, 4294967295) => 1
+//! call ucmp_gt(4294967295, 1) => 1
+//! call ucmp_ge(1, 4294967295) => 0
+//! call cmpk_lt(9) => 1
+//! call cmpk_lt(10) => 0
+//! call cmpk_lt(-100) => 1
+//! call cmpk_gt(-2) => 1
+//! call cmpk_gt(-3) => 0
+//! call cmpk_eq(77) => 1
+//! call cmpk_eq(78) => 0
+//! call ucmpk_lt(9) => 1
+//! call ucmpk_lt(4294967295) => 0
+//! call ucmpk_gt(11) => 1
+//! call ucmpk_gt(4294967295) => 1
+//! call mixed(-1, 1) => 0
+//! call mixed(1, 5) => 1
+//! call mixed2(-1, 1) => 1
+//! call mixed2(100, 200) => 1
+//! call widen(-5) => -5
+//! call widenu(4294967295) => 4294967295
+//! call narrow(0x123456789) => 591751049
+//! call narrow(-1) => -1
+//! call narrow8(0x1FF) => 255
+//! call narrows8(0x80) => -128
+//! call narrows8(0x7F) => 127
+//! call narrows16(0x18000) => -32768
+//! call tobool(0) => 0
+//! call tobool(256) => 1
+//! call boolsum(0, 0) => 1
+//! call boolsum(1, 2) => 2
+//! call boolsum(3, 3) => 3
+//! call notop(0) => 1
+//! call notop(9) => 0
+//! call cast1(0x1FF) => -1
+//! call cast1(0x7F) => 127
+//! call cast2(-1) => 255
+//! call cast3(-1) => 4294967295
+//! call cast4(4294967295) => -1
+//! call tern(3, 9) => 9
+//! call tern(9, 3) => 9
+//! call tern2(0) => 22
+//! call tern2(5) => 11
+//! call comma(20) => 42
+//! call minmax(1, 2, 3) => 3
+//! call minmax(9, 2, 3) => 9
+//! call minmax(1, 9, 3) => 9
+//! call big() => 1311768467463790320
+//! call bigneg() => -1311768467463790320
+//! call allones() => -1
+//! call imin() => -2147483648
+//!v call divmin(-2147483648, -1) => -2147483648
+//!v call remmin(-2147483648, -1) => 0
+//! call ops3(7, 11, 13) => 225
+//! call ops3(-100, 50, 3) => -52
+//! call ops4(3, 5, 7, 11) => 68
+//! call ops4(-123456789, 987654321, 555, -666) => 630370369629
+//! call deep(1, 2, 3, 4) => -20
+//! call deep(100, -200, 300, -400) => 269826
+//! call deep(2147483647, 2147483647, -2147483647, 12345) => 2147421904
+//!v call div32(1, 0) => trap DIV_ZERO
+//!v call rem32(1, 0) => trap DIV_ZERO
+//!v call divu64(1, 0) => trap DIV_ZERO

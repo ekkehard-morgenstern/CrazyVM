@@ -1,0 +1,12 @@
+tests/cz/sema/err_expr.cz:7:5: error: 'missing' is not declared
+tests/cz/sema/err_expr.cz:8:5: error: cannot dereference 'int32'
+tests/cz/sema/err_expr.cz:9:5: error: cannot dereference a pointer to void
+tests/cz/sema/err_expr.cz:10:5: error: cannot take the address of an expression of type 'int32'
+tests/cz/sema/err_expr.cz:11:5: error: cannot take the address of an expression of type 'int32'
+tests/cz/sema/err_expr.cz:12:5: error: assignment: 'const int32' is read-only
+tests/cz/sema/err_expr.cz:13:7: error: assignment needs a variable or other assignable place, not an expression of type 'int32'
+tests/cz/sema/err_expr.cz:15:7: error: '++' needs a number or a pointer, not 'struct point'
+tests/cz/sema/err_expr.cz:16:6: error: 'int32' is not a function
+tests/cz/sema/err_expr.cz:17:7: error: 'struct point' has no member named 'nothing'
+tests/cz/sema/err_expr.cz:18:6: error: '.' needs a struct or union, not 'int32'
+exit 1

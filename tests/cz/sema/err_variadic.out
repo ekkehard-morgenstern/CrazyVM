@@ -1,0 +1,9 @@
+tests/cz/sema/err_variadic.cz:8:11: error: the parameter before '...' must be a struct { const T *items; int64 count; } with sizeof(T) == 24, not 'int32'
+tests/cz/sema/err_variadic.cz:9:11: error: the parameter before '...' must be a struct { const T *items; int64 count; } with sizeof(T) == 24, not 'struct Other'
+tests/cz/sema/err_variadic.cz:10:11: error: the parameter before '...' must be a struct { const T *items; int64 count; } with sizeof(T) == 24, not 'struct Small'
+tests/cz/sema/err_variadic.cz:11:11: error: the parameter before '...' must be a struct { const T *items; int64 count; } with sizeof(T) == 24, not 'struct VArg *'
+tests/cz/sema/err_variadic.cz:13:16: error: too few arguments to 'f': expected at least 1, got 0
+tests/cz/sema/err_variadic.cz:14:15: error: extra argument 1 has type 'struct S'; pass a number, a string or a pointer
+tests/cz/sema/err_variadic.cz:15:18: error: extra argument 2 has type 'struct S'; pass a number, a string or a pointer
+tests/cz/sema/err_variadic.cz:17:25: error: incompatible pointer types: cannot convert 'int64 (*)(int64, struct VArgs...)' to 'int32 (*)(int32)' when initializing
+exit 1

@@ -1,0 +1,33 @@
+// import: names of the imported file are visible, a file is read once
+#pragma cvm profile sandbox
+#pragma cvm memory 16, 256
+#pragma cvm stack 256
+#pragma cvm flags deterministic auto_poll
+import "inc/shapes.cz";
+import "inc/shapes.cz";
+
+vec origin = { 0, 0 };
+vec shapes[SHAPE_MAX];
+int32 limit_array[shared_limit];
+static_assert(sizeof(shapes) == 16 * 16);
+static_assert(shared_limit == 100);
+
+[[export("cz_dot")]] float64 dot(vec a, vec b) { return a.x * b.x + a.y * b.y; }
+[[export, pure]] float64 length2(vec v) { return dot(v, v); }
+[[entry, export("cz_main")]] int32 start(void) { return hidden_counter + shared_limit; }
+
+extern "env" void log_value(int64 v);
+[[pure, noalloc]] extern "env" int32 clock_ticks(void);
+[[may_trap]] extern "env" void wait(int32 ms);
+[[noreturn]] void abort_now(void);
+
+[[align(64)]] uint8 cache_line[64];
+[[align(8)]] static int32 aligned_int;
+[[readonly]] const int32 table[3] = { 1, 2, 3 };
+[[noalias]] int32 ignored;
+
+void host_calls(void) {
+    log_value(clock_ticks());
+    wait(10);
+    if (0) abort_now();
+}

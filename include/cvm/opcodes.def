@@ -1,0 +1,440 @@
+/*
+    CrazyVM - A VM that doesn't want to be a VM
+    Copyright (C) 2026  Ekkehard Morgenstern
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+    CONTACT INFO:
+        E-Mail: ekkehard@ekkehardmorgenstern.de
+        Mail: Ekkehard Morgenstern, Mozartstr. 1, D-76744 Woerth am Rhein,
+              Germany, Europe
+*/
+
+/*
+ * opcodes.def — the single source of truth for the CVM-64 instruction set.
+ *
+ * This is an X-macro file. Every tool (assembler, disassembler, verifier,
+ * interpreter dispatch, translators) includes it with its own definitions of
+ * the macros below. Spec: 02-encoding.md (formats, map) and
+ * 03-instruction-set.md (semantics).
+ *
+ *   CVM_OP(ID, mnemonic, opcode, FMT, words, operands, flags)
+ *       ID        C identifier suffix (CVM_OP_<ID> in the opcode enum)
+ *       mnemonic  assembly mnemonic. For ops flagged CVM_F_SUBOP the base
+ *                 mnemonic alone is not assemblable; a CVM_SUBOP is needed.
+ *       opcode    low byte of the instruction word
+ *       FMT       R, R4, I, IL, J, BI, BB, X, M          (02-encoding.md §2)
+ *       words     total length in 32-bit words incl. literal words;
+ *                 0 = variable (JMPT: 1 + imm16)
+ *       operands  operand template, in assembly order (grammar: opcodes.h)
+ *       flags     CVM_F_* bits, plus CVM_LANES(...) for vector ops
+ *
+ *   CVM_SUBOP(PARENT, ID, mnemonic, WHERE, value, operands)
+ *       A named variant of PARENT. WHERE says where `value` is ORed in:
+ *       IMM12 -> the imm12 field (bits 20..31), value already shifted
+ *                within imm12 (e.g. VREDUCE op in imm12 bits 3..4 = op<<3)
+ *       A     -> register field A (bits 8..11)
+ *
+ *   CVM_RESERVED(opcode)    slot reserved by the standard (verifier rejects)
+ *   CVM_PRIVATE(opcode)     row 0xF: implementation-private, never in modules
+ *
+ * Unused macros default to nothing, so consumers define only what they need.
+ * Order: CVM_OP / CVM_RESERVED / CVM_PRIVATE entries appear in opcode order,
+ * exactly one per opcode 0x00..0xFF.
+ */
+
+#ifndef CVM_OP
+#define CVM_OP(ID, mnem, op, fmt, words, operands, flags)
+#endif
+#ifndef CVM_SUBOP
+#define CVM_SUBOP(PARENT, ID, mnem, where, value, operands)
+#endif
+#ifndef CVM_RESERVED
+#define CVM_RESERVED(op)
+#endif
+#ifndef CVM_PRIVATE
+#define CVM_PRIVATE(op)
+#endif
+
+/* ───────────── Row 0x0: control ───────────── */
+CVM_OP(NOP,      "nop",         0x00, J,  1, "",            0)
+CVM_OP(TRAP,     "trap",        0x01, J,  1, "u24",         CVM_F_TERM | CVM_F_MAYTRAP)
+CVM_OP(POLL,     "poll",        0x02, J,  1, "",            CVM_F_MAYTRAP | CVM_F_SAFEPOINT)
+CVM_OP(CALL,     "call",        0x03, J,  1, "fn24",        CVM_F_CALL | CVM_F_NEEDS_FRAME)
+CVM_OP(CALLR,    "callr",       0x04, R,  1, "rA",          CVM_F_CALL | CVM_F_NEEDS_FRAME | CVM_F_MAYTRAP)
+CVM_OP(TCALL,    "tcall",       0x05, J,  1, "fn24",        CVM_F_TERM | CVM_F_TAILCALL)
+CVM_OP(TCALLR,   "tcallr",      0x06, R,  1, "rA",          CVM_F_TERM | CVM_F_TAILCALL | CVM_F_MAYTRAP)
+CVM_OP(RET,      "ret",         0x07, J,  1, "",            CVM_F_TERM)
+CVM_OP(JMP,      "jmp",         0x08, J,  1, "@24",         CVM_F_TERM | CVM_F_BRANCH)
+CVM_OP(JMPT,     "jmpt",        0x09, I,  0, "rA, table",   CVM_F_BRANCH | CVM_F_COND | CVM_F_VARLEN | CVM_F_LITERAL)
+CVM_OP(HCALL,    "hcall",       0x0A, J,  1, "imp24",       CVM_F_CALL | CVM_F_NEEDS_FRAME | CVM_F_MAYTRAP)
+CVM_OP(ENTER,    "enter",       0x0B, J,  1, "frame, mask", CVM_F_MAYTRAP)
+CVM_OP(ALLOCA,   "alloca",      0x0C, R,  1, "rA!, rB",     CVM_F_NEEDS_FRAME | CVM_F_MAYTRAP)
+CVM_OP(UNREACH,  "unreachable", 0x0D, J,  1, "",            CVM_F_TERM | CVM_F_MAYTRAP)
+CVM_OP(BRK,      "brk",         0x0E, J,  1, "u24",         CVM_F_MAYTRAP)
+CVM_OP(XOP,      "xop",         0x0F, J,  2, "u24, lit32",  CVM_F_LITERAL | CVM_F_EXT)
+
+/* ───────────── Row 0x1: 64-bit ALU ───────────── */
+CVM_OP(ADD,      "add",    0x10, R, 1, "rA!, rB, rC", 0)
+CVM_OP(SUB,      "sub",    0x11, R, 1, "rA!, rB, rC", 0)
+CVM_OP(MUL,      "mul",    0x12, R, 1, "rA!, rB, rC", 0)
+CVM_OP(MULH,     "mulh",   0x13, R, 1, "rA!, rB, rC", 0)
+CVM_OP(MULHU,    "mulhu",  0x14, R, 1, "rA!, rB, rC", 0)
+CVM_OP(DIV,      "div",    0x15, R, 1, "rA!, rB, rC", CVM_F_MAYTRAP)
+CVM_OP(DIVU,     "divu",   0x16, R, 1, "rA!, rB, rC", CVM_F_MAYTRAP)
+CVM_OP(REM,      "rem",    0x17, R, 1, "rA!, rB, rC", CVM_F_MAYTRAP)
+CVM_OP(REMU,     "remu",   0x18, R, 1, "rA!, rB, rC", CVM_F_MAYTRAP)
+CVM_OP(AND,      "and",    0x19, R, 1, "rA!, rB, rC", 0)
+CVM_OP(OR,       "or",     0x1A, R, 1, "rA!, rB, rC", 0)
+CVM_OP(XOR,      "xor",    0x1B, R, 1, "rA!, rB, rC", 0)
+CVM_OP(SHL,      "shl",    0x1C, R, 1, "rA!, rB, rC", 0)
+CVM_OP(SHR,      "shr",    0x1D, R, 1, "rA!, rB, rC", 0)
+CVM_OP(SAR,      "sar",    0x1E, R, 1, "rA!, rB, rC", 0)
+CVM_OP(ROR,      "ror",    0x1F, R, 1, "rA!, rB, rC", 0)
+
+/* ───────────── Row 0x2: 32-bit ALU (zero-extending) ───────────── */
+CVM_OP(ADDW,     "addw",   0x20, R, 1, "rA!, rB, rC", CVM_F_W32)
+CVM_OP(SUBW,     "subw",   0x21, R, 1, "rA!, rB, rC", CVM_F_W32)
+CVM_OP(MULW,     "mulw",   0x22, R, 1, "rA!, rB, rC", CVM_F_W32)
+CVM_OP(MULHW,    "mulhw",  0x23, R, 1, "rA!, rB, rC", CVM_F_W32)
+CVM_OP(MULHUW,   "mulhuw", 0x24, R, 1, "rA!, rB, rC", CVM_F_W32)
+CVM_OP(DIVW,     "divw",   0x25, R, 1, "rA!, rB, rC", CVM_F_W32 | CVM_F_MAYTRAP)
+CVM_OP(DIVUW,    "divuw",  0x26, R, 1, "rA!, rB, rC", CVM_F_W32 | CVM_F_MAYTRAP)
+CVM_OP(REMW,     "remw",   0x27, R, 1, "rA!, rB, rC", CVM_F_W32 | CVM_F_MAYTRAP)
+CVM_OP(REMUW,    "remuw",  0x28, R, 1, "rA!, rB, rC", CVM_F_W32 | CVM_F_MAYTRAP)
+CVM_OP(ANDW,     "andw",   0x29, R, 1, "rA!, rB, rC", CVM_F_W32)
+CVM_OP(ORW,      "orw",    0x2A, R, 1, "rA!, rB, rC", CVM_F_W32)
+CVM_OP(XORW,     "xorw",   0x2B, R, 1, "rA!, rB, rC", CVM_F_W32)
+CVM_OP(SHLW,     "shlw",   0x2C, R, 1, "rA!, rB, rC", CVM_F_W32)
+CVM_OP(SHRW,     "shrw",   0x2D, R, 1, "rA!, rB, rC", CVM_F_W32)
+CVM_OP(SARW,     "sarw",   0x2E, R, 1, "rA!, rB, rC", CVM_F_W32)
+CVM_OP(RORW,     "rorw",   0x2F, R, 1, "rA!, rB, rC", CVM_F_W32)
+
+/* ───────────── Row 0x3: immediate ALU, constants ───────────── */
+CVM_OP(ADDI,     "addi",   0x30, I,  1, "rA!, rB, s16", 0)
+CVM_OP(ADDIW,    "addiw",  0x31, I,  1, "rA!, rB, s16", CVM_F_W32)
+CVM_OP(MULI,     "muli",   0x32, I,  1, "rA!, rB, s16", 0)
+CVM_OP(ANDI,     "andi",   0x33, I,  1, "rA!, rB, s16", 0)
+CVM_OP(ORI,      "ori",    0x34, I,  1, "rA!, rB, s16", 0)
+CVM_OP(XORI,     "xori",   0x35, I,  1, "rA!, rB, s16", 0)
+CVM_OP(SHLI,     "shli",   0x36, I,  1, "rA!, rB, u6",  0)
+CVM_OP(SHRI,     "shri",   0x37, I,  1, "rA!, rB, u6",  0)
+CVM_OP(SARI,     "sari",   0x38, I,  1, "rA!, rB, u6",  0)
+CVM_OP(RORI,     "rori",   0x39, I,  1, "rA!, rB, u6",  0)
+CVM_OP(SHLIW,    "shliw",  0x3A, I,  1, "rA!, rB, u5",  CVM_F_W32)
+CVM_OP(SHRIW,    "shriw",  0x3B, I,  1, "rA!, rB, u5",  CVM_F_W32)
+CVM_OP(SARIW,    "sariw",  0x3C, I,  1, "rA!, rB, u5",  CVM_F_W32)
+CVM_OP(LI,       "li",     0x3D, IL, 1, "rA!, s20",     0)
+CVM_OP(LI32,     "li32",   0x3E, IL, 2, "rA!, lit32",   CVM_F_LITERAL)
+CVM_OP(LI64,     "li64",   0x3F, IL, 3, "rA!, lit64",   CVM_F_LITERAL)
+
+/* ───────────── Row 0x4: compare/select/move/bit ───────────── */
+CVM_OP(MOV,      "mov",    0x40, R,  1, "rA!, rB",          0)
+CVM_OP(NEG,      "neg",    0x41, R,  1, "rA!, rB",          0)
+CVM_OP(NOT,      "not",    0x42, R,  1, "rA!, rB",          0)
+CVM_OP(SEQ,      "seq",    0x43, R,  1, "rA!, rB, rC",      0)
+CVM_OP(SNE,      "sne",    0x44, R,  1, "rA!, rB, rC",      0)
+CVM_OP(SLT,      "slt",    0x45, R,  1, "rA!, rB, rC",      0)
+CVM_OP(SLTU,     "sltu",   0x46, R,  1, "rA!, rB, rC",      0)
+CVM_OP(SLE,      "sle",    0x47, R,  1, "rA!, rB, rC",      0)
+CVM_OP(SLEU,     "sleu",   0x48, R,  1, "rA!, rB, rC",      0)
+CVM_OP(CSEL,     "csel",   0x49, R4, 1, "rA!, rB, rC, rD",  0)
+CVM_OP(MIN,      "min",    0x4A, R,  1, "rA!, rB, rC",      0)
+CVM_OP(MAX,      "max",    0x4B, R,  1, "rA!, rB, rC",      0)
+CVM_OP(MINU,     "minu",   0x4C, R,  1, "rA!, rB, rC",      0)
+CVM_OP(MAXU,     "maxu",   0x4D, R,  1, "rA!, rB, rC",      0)
+CVM_OP(EXT,      "ext",    0x4E, R,  1, "rA!, rB",          CVM_F_SUBOP)
+CVM_OP(BITOP,    "bitop",  0x4F, R,  1, "rA!, rB",          CVM_F_SUBOP)
+
+/* ───────────── Row 0x5: conditional branches ───────────── */
+#define CVM__BR (CVM_F_BRANCH | CVM_F_COND)
+CVM_OP(BEQ,      "beq",    0x50, I,  1, "rA, rB, @16",   CVM__BR)
+CVM_OP(BNE,      "bne",    0x51, I,  1, "rA, rB, @16",   CVM__BR)
+CVM_OP(BLT,      "blt",    0x52, I,  1, "rA, rB, @16",   CVM__BR)
+CVM_OP(BGE,      "bge",    0x53, I,  1, "rA, rB, @16",   CVM__BR)
+CVM_OP(BLTU,     "bltu",   0x54, I,  1, "rA, rB, @16",   CVM__BR)
+CVM_OP(BGEU,     "bgeu",   0x55, I,  1, "rA, rB, @16",   CVM__BR)
+CVM_OP(BEQI,     "beqi",   0x56, BI, 1, "rA, s8, @12",   CVM__BR)
+CVM_OP(BNEI,     "bnei",   0x57, BI, 1, "rA, s8, @12",   CVM__BR)
+CVM_OP(BLTI,     "blti",   0x58, BI, 1, "rA, s8, @12",   CVM__BR)
+CVM_OP(BLEI,     "blei",   0x59, BI, 1, "rA, s8, @12",   CVM__BR)
+CVM_OP(BGTI,     "bgti",   0x5A, BI, 1, "rA, s8, @12",   CVM__BR)
+CVM_OP(BGEI,     "bgei",   0x5B, BI, 1, "rA, s8, @12",   CVM__BR)
+CVM_OP(BLTUI,    "bltui",  0x5C, BI, 1, "rA, u8, @12",   CVM__BR)
+CVM_OP(BGEUI,    "bgeui",  0x5D, BI, 1, "rA, u8, @12",   CVM__BR)
+CVM_OP(BBS,      "bbs",    0x5E, BB, 1, "rA, bit6, @12", CVM__BR)
+CVM_OP(BBC,      "bbc",    0x5F, BB, 1, "rA, bit6, @12", CVM__BR)
+#undef CVM__BR
+
+/* ───────────── Row 0x6: loads ───────────── */
+#define CVM__LD (CVM_F_LOAD | CVM_F_MAYTRAP)
+CVM_OP(LD8U,     "ld8u",   0x60, I, 1, "rA!, [rB+s16]",         CVM__LD)
+CVM_OP(LD8S,     "ld8s",   0x61, I, 1, "rA!, [rB+s16]",         CVM__LD)
+CVM_OP(LD16U,    "ld16u",  0x62, I, 1, "rA!, [rB+s16]",         CVM__LD)
+CVM_OP(LD16S,    "ld16s",  0x63, I, 1, "rA!, [rB+s16]",         CVM__LD)
+CVM_OP(LD32U,    "ld32u",  0x64, I, 1, "rA!, [rB+s16]",         CVM__LD)
+CVM_OP(LD32S,    "ld32s",  0x65, I, 1, "rA!, [rB+s16]",         CVM__LD)
+CVM_OP(LD64,     "ld64",   0x66, I, 1, "rA!, [rB+s16]",         CVM__LD)
+CVM_OP(LDP,      "ldp",    0x67, R, 1, "rA!, rC!, [rB+s12*8]",  CVM__LD)
+CVM_OP(LDX8U,    "ldx8u",  0x68, X, 1, "rA!, [rB+rC<<s+s10]",   CVM__LD)
+CVM_OP(LDX8S,    "ldx8s",  0x69, X, 1, "rA!, [rB+rC<<s+s10]",   CVM__LD)
+CVM_OP(LDX16U,   "ldx16u", 0x6A, X, 1, "rA!, [rB+rC<<s+s10]",   CVM__LD)
+CVM_OP(LDX16S,   "ldx16s", 0x6B, X, 1, "rA!, [rB+rC<<s+s10]",   CVM__LD)
+CVM_OP(LDX32U,   "ldx32u", 0x6C, X, 1, "rA!, [rB+rC<<s+s10]",   CVM__LD)
+CVM_OP(LDX32S,   "ldx32s", 0x6D, X, 1, "rA!, [rB+rC<<s+s10]",   CVM__LD)
+CVM_OP(LDX64,    "ldx64",  0x6E, X, 1, "rA!, [rB+rC<<s+s10]",   CVM__LD)
+CVM_OP(LEAX,     "leax",   0x6F, X, 1, "rA!, [rB+rC<<s+s10]",   0)
+#undef CVM__LD
+
+/* ───────────── Row 0x7: stores, memory utilities, addresses ───────────── */
+#define CVM__ST (CVM_F_STORE | CVM_F_MAYTRAP)
+CVM_OP(ST8,      "st8",      0x70, I,  1, "[rB+s16], rA",        CVM__ST)
+CVM_OP(ST16,     "st16",     0x71, I,  1, "[rB+s16], rA",        CVM__ST)
+CVM_OP(ST32,     "st32",     0x72, I,  1, "[rB+s16], rA",        CVM__ST)
+CVM_OP(ST64,     "st64",     0x73, I,  1, "[rB+s16], rA",        CVM__ST)
+CVM_OP(STX8,     "stx8",     0x74, X,  1, "[rB+rC<<s+s10], rA",  CVM__ST)
+CVM_OP(STX16,    "stx16",    0x75, X,  1, "[rB+rC<<s+s10], rA",  CVM__ST)
+CVM_OP(STX32,    "stx32",    0x76, X,  1, "[rB+rC<<s+s10], rA",  CVM__ST)
+CVM_OP(STX64,    "stx64",    0x77, X,  1, "[rB+rC<<s+s10], rA",  CVM__ST)
+CVM_OP(STP,      "stp",      0x78, R,  1, "[rB+s12*8], rA, rC",  CVM__ST)
+CVM_OP(PREFETCH, "prefetch", 0x79, I,  1, "[rB+s16]",            CVM_F_SUBOP)
+CVM_OP(MCOPY,    "mcopy",    0x7A, R,  1, "rA, rB, rC",          CVM_F_LOAD | CVM__ST)
+CVM_OP(MFILL,    "mfill",    0x7B, R,  1, "rA, rB, rC",          CVM__ST)
+CVM_OP(LFN,      "lfn",      0x7C, IL, 1, "rA!, fn20",           0)
+CVM_OP(LGA,      "lga",      0x7D, IL, 1, "rA!, sym20",          0)
+CVM_OP(ARGP,     "argp",     0x7E, I,  1, "rA!, s16",            0)
+CVM_RESERVED(0x7F)
+#undef CVM__ST
+
+/* ───────────── Row 0x8: atomics (size/order suffixes) ───────────── */
+#define CVM__AT (CVM_F_ATOMIC | CVM_F_LOAD | CVM_F_STORE | CVM_F_MAYTRAP)
+CVM_OP(ALD,      "ald",    0x80, M,  1, "rA!, [rB]",           CVM_F_ATOMIC | CVM_F_LOAD | CVM_F_MAYTRAP)
+CVM_OP(AST,      "ast",    0x81, M,  1, "[rB], rA",            CVM_F_ATOMIC | CVM_F_STORE | CVM_F_MAYTRAP)
+CVM_OP(AXCHG,    "axchg",  0x82, M,  1, "rA!, [rB], rC",       CVM__AT)
+CVM_OP(ACAS,     "acas",   0x83, M,  1, "rA^, [rB], rC",       CVM__AT)
+CVM_OP(AADD,     "aadd",   0x84, M,  1, "rA!, [rB], rC",       CVM__AT)
+CVM_OP(AAND,     "aand",   0x85, M,  1, "rA!, [rB], rC",       CVM__AT)
+CVM_OP(AOR,      "aor",    0x86, M,  1, "rA!, [rB], rC",       CVM__AT)
+CVM_OP(AXOR,     "axor",   0x87, M,  1, "rA!, [rB], rC",       CVM__AT)
+CVM_OP(FENCE,    "fence",  0x88, M,  1, "",                    CVM_F_ORDER)
+CVM_OP(WAIT,     "wait",   0x89, R4, 1, "rA!, [rB], rC, rD",   CVM_F_LOAD | CVM_F_MAYTRAP)
+CVM_OP(NOTIFY,   "notify", 0x8A, R,  1, "rA!, [rB], rC",       CVM_F_MAYTRAP)
+CVM_RESERVED(0x8B)
+CVM_RESERVED(0x8C)
+CVM_RESERVED(0x8D)
+CVM_RESERVED(0x8E)
+CVM_RESERVED(0x8F)
+#undef CVM__AT
+
+/* ───────────── Rows 0x9 / 0xA: scalar FP (.d / .s) ───────────── */
+#define CVM__FPROW(S, s, base) \
+CVM_OP(FADD_##S,   "fadd."   s, base + 0x0, R,  1, "vA!, vB, vC",     CVM_F_FP) \
+CVM_OP(FSUB_##S,   "fsub."   s, base + 0x1, R,  1, "vA!, vB, vC",     CVM_F_FP) \
+CVM_OP(FMUL_##S,   "fmul."   s, base + 0x2, R,  1, "vA!, vB, vC",     CVM_F_FP) \
+CVM_OP(FDIV_##S,   "fdiv."   s, base + 0x3, R,  1, "vA!, vB, vC",     CVM_F_FP) \
+CVM_OP(FSQRT_##S,  "fsqrt."  s, base + 0x4, R,  1, "vA!, vB",         CVM_F_FP) \
+CVM_OP(FMIN_##S,   "fmin."   s, base + 0x5, R,  1, "vA!, vB, vC",     CVM_F_FP) \
+CVM_OP(FMAX_##S,   "fmax."   s, base + 0x6, R,  1, "vA!, vB, vC",     CVM_F_FP) \
+CVM_OP(FMADD_##S,  "fmadd."  s, base + 0x7, R4, 1, "vA!, vB, vC, vD", CVM_F_FP) \
+CVM_OP(FNEG_##S,   "fneg."   s, base + 0x8, R,  1, "vA!, vB",         CVM_F_FP) \
+CVM_OP(FABS_##S,   "fabs."   s, base + 0x9, R,  1, "vA!, vB",         CVM_F_FP) \
+CVM_OP(FEQ_##S,    "feq."    s, base + 0xA, R,  1, "rA!, vB, vC",     CVM_F_FP) \
+CVM_OP(FLT_##S,    "flt."    s, base + 0xB, R,  1, "rA!, vB, vC",     CVM_F_FP) \
+CVM_OP(FLE_##S,    "fle."    s, base + 0xC, R,  1, "rA!, vB, vC",     CVM_F_FP) \
+CVM_OP(FMOV_##S,   "fmov."   s, base + 0xD, R,  1, "vA!, vB",         CVM_F_FP) \
+CVM_OP(FROUND_##S, "fround." s, base + 0xE, R,  1, "vA!, vB",         CVM_F_FP | CVM_F_SUBOP) \
+CVM_OP(FSGNJ_##S,  "fsgnj."  s, base + 0xF, R,  1, "vA!, vB, vC",     CVM_F_FP)
+CVM__FPROW(D, "d", 0x90)
+CVM__FPROW(S, "s", 0xA0)
+#undef CVM__FPROW
+
+/* ───────────── Row 0xB: FP/vector memory, conversion, constants ───────────── */
+CVM_OP(FLD_S,    "fld.s",  0xB0, I, 1, "vA!, [rB+s16]",        CVM_F_FP | CVM_F_LOAD | CVM_F_MAYTRAP)
+CVM_OP(FLD_D,    "fld.d",  0xB1, I, 1, "vA!, [rB+s16]",        CVM_F_FP | CVM_F_LOAD | CVM_F_MAYTRAP)
+CVM_OP(FST_S,    "fst.s",  0xB2, I, 1, "[rB+s16], vA",         CVM_F_FP | CVM_F_STORE | CVM_F_MAYTRAP)
+CVM_OP(FST_D,    "fst.d",  0xB3, I, 1, "[rB+s16], vA",         CVM_F_FP | CVM_F_STORE | CVM_F_MAYTRAP)
+CVM_OP(FLDX_S,   "fldx.s", 0xB4, X, 1, "vA!, [rB+rC<<s+s10]",  CVM_F_FP | CVM_F_LOAD | CVM_F_MAYTRAP)
+CVM_OP(FLDX_D,   "fldx.d", 0xB5, X, 1, "vA!, [rB+rC<<s+s10]",  CVM_F_FP | CVM_F_LOAD | CVM_F_MAYTRAP)
+CVM_OP(FSTX_S,   "fstx.s", 0xB6, X, 1, "[rB+rC<<s+s10], vA",   CVM_F_FP | CVM_F_STORE | CVM_F_MAYTRAP)
+CVM_OP(FSTX_D,   "fstx.d", 0xB7, X, 1, "[rB+rC<<s+s10], vA",   CVM_F_FP | CVM_F_STORE | CVM_F_MAYTRAP)
+CVM_OP(VLD,      "vld",    0xB8, I, 1, "vA!, [rB+s16]",        CVM_F_VEC | CVM_F_LOAD | CVM_F_MAYTRAP)
+CVM_OP(VST,      "vst",    0xB9, I, 1, "[rB+s16], vA",         CVM_F_VEC | CVM_F_STORE | CVM_F_MAYTRAP)
+CVM_OP(CVT,      "cvt",    0xBA, R, 1, "",                     CVM_F_FP | CVM_F_SUBOP)
+CVM_OP(FMVG,     "fmvg",   0xBB, R, 1, "rA!, vB",              CVM_F_FP | CVM_F_SUBOP)
+CVM_OP(FMVF,     "fmvf",   0xBC, R, 1, "vA!, rB",              CVM_F_FP | CVM_F_SUBOP)
+CVM_OP(FLI_D,    "fli.d",  0xBD, I, 3, "vA!, flit64",          CVM_F_FP | CVM_F_LITERAL)
+CVM_OP(FLI_S,    "fli.s",  0xBE, I, 2, "vA!, flit32",          CVM_F_FP | CVM_F_LITERAL)
+CVM_RESERVED(0xBF)
+
+/* ───────────── Row 0xC: vector lane-wise arithmetic ───────────── */
+#define CVM__V(lanes) (CVM_F_VEC | CVM_LANES(lanes))
+CVM_OP(VADD,     "vadd",    0xC0, R, 1, "vA!, vB, vC",  CVM__V(CVM_L_ALL))
+CVM_OP(VSUB,     "vsub",    0xC1, R, 1, "vA!, vB, vC",  CVM__V(CVM_L_ALL))
+CVM_OP(VMUL,     "vmul",    0xC2, R, 1, "vA!, vB, vC",  CVM__V(CVM_L_H | CVM_L_W | CVM_L_FP))
+CVM_OP(VAND,     "vand",    0xC3, R, 1, "vA!, vB, vC",  CVM_F_VEC)
+CVM_OP(VOR,      "vor",     0xC4, R, 1, "vA!, vB, vC",  CVM_F_VEC)
+CVM_OP(VXOR,     "vxor",    0xC5, R, 1, "vA!, vB, vC",  CVM_F_VEC)
+CVM_OP(VANDN,    "vandn",   0xC6, R, 1, "vA!, vB, vC",  CVM_F_VEC)
+CVM_OP(VMIN,     "vmin",    0xC7, R, 1, "vA!, vB, vC",  CVM__V(CVM_L_B | CVM_L_H | CVM_L_W | CVM_L_FP))
+CVM_OP(VMAX,     "vmax",    0xC8, R, 1, "vA!, vB, vC",  CVM__V(CVM_L_B | CVM_L_H | CVM_L_W | CVM_L_FP))
+CVM_OP(VMINU,    "vminu",   0xC9, R, 1, "vA!, vB, vC",  CVM__V(CVM_L_B | CVM_L_H | CVM_L_W))
+CVM_OP(VMAXU,    "vmaxu",   0xCA, R, 1, "vA!, vB, vC",  CVM__V(CVM_L_B | CVM_L_H | CVM_L_W))
+CVM_OP(VCMPEQ,   "vcmpeq",  0xCB, R, 1, "vA!, vB, vC",  CVM__V(CVM_L_ALL))
+CVM_OP(VCMPLT,   "vcmplt",  0xCC, R, 1, "vA!, vB, vC",  CVM__V(CVM_L_ALL))
+CVM_OP(VCMPLTU,  "vcmpltu", 0xCD, R, 1, "vA!, vB, vC",  CVM__V(CVM_L_INT))
+CVM_OP(VSHLI,    "vshli",   0xCE, R, 1, "vA!, vB, vsh", CVM__V(CVM_L_H | CVM_L_W | CVM_L_L))
+CVM_OP(VSHRI,    "vshri",   0xCF, R, 1, "vA!, vB, vsh", CVM__V(CVM_L_H | CVM_L_W | CVM_L_L))
+
+/* ───────────── Row 0xD: vector data movement and specials ───────────── */
+CVM_OP(VSPLAT,   "vsplat",   0xD0, R,  1, "vA!, rB",          CVM__V(CVM_L_ALL))
+CVM_OP(VEXTRACT, "vextract", 0xD1, R,  1, "rA!, vB, lane",    CVM__V(CVM_L_ALL))
+CVM_OP(VINSERT,  "vinsert",  0xD2, R,  1, "vA^, rB, lane",    CVM__V(CVM_L_ALL))
+CVM_OP(VPERM,    "vperm",    0xD3, R,  1, "vA!, vB, vC",      CVM_F_VEC)
+CVM_OP(VSEL,     "vsel",     0xD4, R4, 1, "vA!, vB, vC, vD",  CVM_F_VEC)
+CVM_OP(VFMA,     "vfma",     0xD5, R4, 1, "vA!, vB, vC, vD",  CVM__V(CVM_L_FP) | CVM_F_LANE_IMM8)
+CVM_OP(VDIV,     "vdiv",     0xD6, R,  1, "vA!, vB, vC",      CVM__V(CVM_L_FP))
+CVM_OP(VSQRT,    "vsqrt",    0xD7, R,  1, "vA!, vB",          CVM__V(CVM_L_FP))
+CVM_OP(VNEG,     "vneg",     0xD8, R,  1, "vA!, vB",          CVM__V(CVM_L_ALL))
+CVM_OP(VABS,     "vabs",     0xD9, R,  1, "vA!, vB",          CVM__V(CVM_L_ALL))
+CVM_OP(VREDUCE,  "vreduce",  0xDA, R,  1, "xA!, vB",          CVM__V(CVM_L_ALL) | CVM_F_SUBOP)
+CVM_OP(VMOVMSK,  "vmovmsk",  0xDB, R,  1, "rA!, vB",          CVM__V(CVM_L_ALL))
+CVM_OP(VCVT,     "vcvt",     0xDC, R,  1, "vA!, vB",          CVM__V(CVM_L_W | CVM_L_L | CVM_L_FP) | CVM_F_SUBOP)
+CVM_OP(VZIP,     "vzip",     0xDD, R,  1, "vA!, vB, vC",      CVM__V(CVM_L_INT) | CVM_F_SUBOP)
+CVM_OP(VLI,      "vli",      0xDE, I,  5, "vA!, lit128",      CVM_F_VEC | CVM_F_LITERAL)
+CVM_OP(VMOV,     "vmov",     0xDF, R,  1, "vA!, vB",          CVM_F_VEC)
+#undef CVM__V
+
+/* ───────────── Row 0xE: extra integer ops ───────────── */
+CVM_OP(SEQI,     "seqi",   0xE0, I,  1, "rA!, rB, s16",      0)
+CVM_OP(SNEI,     "snei",   0xE1, I,  1, "rA!, rB, s16",      0)
+CVM_OP(SLTI,     "slti",   0xE2, I,  1, "rA!, rB, s16",      0)
+CVM_OP(SLTUI,    "sltui",  0xE3, I,  1, "rA!, rB, s16",      0)
+CVM_OP(SGTI,     "sgti",   0xE4, I,  1, "rA!, rB, s16",      0)
+CVM_OP(SGTUI,    "sgtui",  0xE5, I,  1, "rA!, rB, s16",      0)
+CVM_OP(ANDN,     "andn",   0xE6, R,  1, "rA!, rB, rC",       0)
+CVM_OP(MADD,     "madd",   0xE7, R4, 1, "rA!, rB, rC, rD",   0)
+CVM_OP(MSUB,     "msub",   0xE8, R4, 1, "rA!, rB, rC, rD",   0)
+CVM_OP(ADDT,     "addt",   0xE9, R,  1, "rA!, rB, rC",       CVM_F_MAYTRAP)
+CVM_OP(SUBT,     "subt",   0xEA, R,  1, "rA!, rB, rC",       CVM_F_MAYTRAP)
+CVM_OP(MULT,     "mult",   0xEB, R,  1, "rA!, rB, rC",       CVM_F_MAYTRAP)
+CVM_OP(CHK,      "chk",    0xEC, R,  1, "rA, rB",            CVM_F_MAYTRAP)
+CVM_RESERVED(0xED)
+CVM_RESERVED(0xEE)
+CVM_RESERVED(0xEF)
+
+/* ───────────── Row 0xF: implementation-private ───────────── */
+CVM_PRIVATE(0xF0) CVM_PRIVATE(0xF1) CVM_PRIVATE(0xF2) CVM_PRIVATE(0xF3)
+CVM_PRIVATE(0xF4) CVM_PRIVATE(0xF5) CVM_PRIVATE(0xF6) CVM_PRIVATE(0xF7)
+CVM_PRIVATE(0xF8) CVM_PRIVATE(0xF9) CVM_PRIVATE(0xFA) CVM_PRIVATE(0xFB)
+CVM_PRIVATE(0xFC) CVM_PRIVATE(0xFD) CVM_PRIVATE(0xFE) CVM_PRIVATE(0xFF)
+
+/* ═════════════ Sub-ops (02-encoding.md §5) ═════════════ */
+
+/* EXT (02 §5.1) */
+CVM_SUBOP(EXT, SEXT8,  "sext8",  IMM12, 0, "rA!, rB")
+CVM_SUBOP(EXT, SEXT16, "sext16", IMM12, 1, "rA!, rB")
+CVM_SUBOP(EXT, SEXT32, "sext32", IMM12, 2, "rA!, rB")
+CVM_SUBOP(EXT, ZEXT8,  "zext8",  IMM12, 3, "rA!, rB")
+CVM_SUBOP(EXT, ZEXT16, "zext16", IMM12, 4, "rA!, rB")
+CVM_SUBOP(EXT, ZEXT32, "zext32", IMM12, 5, "rA!, rB")
+
+/* BITOP (02 §5.2) */
+CVM_SUBOP(BITOP, CLZ,     "clz",     IMM12, 0, "rA!, rB")
+CVM_SUBOP(BITOP, CTZ,     "ctz",     IMM12, 1, "rA!, rB")
+CVM_SUBOP(BITOP, POPCNT,  "popcnt",  IMM12, 2, "rA!, rB")
+CVM_SUBOP(BITOP, BSWAP,   "bswap",   IMM12, 3, "rA!, rB")
+CVM_SUBOP(BITOP, CLZW,    "clzw",    IMM12, 4, "rA!, rB")
+CVM_SUBOP(BITOP, CTZW,    "ctzw",    IMM12, 5, "rA!, rB")
+CVM_SUBOP(BITOP, POPCNTW, "popcntw", IMM12, 6, "rA!, rB")
+CVM_SUBOP(BITOP, BSWAPW,  "bswapw",  IMM12, 7, "rA!, rB")
+CVM_SUBOP(BITOP, BSWAPH,  "bswaph",  IMM12, 8, "rA!, rB")
+CVM_SUBOP(BITOP, BREV,    "brev",    IMM12, 9, "rA!, rB")
+
+/* CVT (02 §5.3). 0x800 = imm12 bit 11 = saturating form. */
+CVM_SUBOP(CVT, CVT_D_L,   "cvt.d.l",   IMM12, 0,  "vA!, rB")
+CVM_SUBOP(CVT, CVT_D_LU,  "cvt.d.lu",  IMM12, 1,  "vA!, rB")
+CVM_SUBOP(CVT, CVT_D_W,   "cvt.d.w",   IMM12, 2,  "vA!, rB")
+CVM_SUBOP(CVT, CVT_D_WU,  "cvt.d.wu",  IMM12, 3,  "vA!, rB")
+CVM_SUBOP(CVT, CVT_S_L,   "cvt.s.l",   IMM12, 4,  "vA!, rB")
+CVM_SUBOP(CVT, CVT_S_LU,  "cvt.s.lu",  IMM12, 5,  "vA!, rB")
+CVM_SUBOP(CVT, CVT_S_W,   "cvt.s.w",   IMM12, 6,  "vA!, rB")
+CVM_SUBOP(CVT, CVT_S_WU,  "cvt.s.wu",  IMM12, 7,  "vA!, rB")
+CVM_SUBOP(CVT, CVT_L_D,   "cvt.l.d",   IMM12, 8,  "rA!, vB")
+CVM_SUBOP(CVT, CVT_LU_D,  "cvt.lu.d",  IMM12, 9,  "rA!, vB")
+CVM_SUBOP(CVT, CVT_W_D,   "cvt.w.d",   IMM12, 10, "rA!, vB")
+CVM_SUBOP(CVT, CVT_WU_D,  "cvt.wu.d",  IMM12, 11, "rA!, vB")
+CVM_SUBOP(CVT, CVT_L_S,   "cvt.l.s",   IMM12, 12, "rA!, vB")
+CVM_SUBOP(CVT, CVT_LU_S,  "cvt.lu.s",  IMM12, 13, "rA!, vB")
+CVM_SUBOP(CVT, CVT_W_S,   "cvt.w.s",   IMM12, 14, "rA!, vB")
+CVM_SUBOP(CVT, CVT_WU_S,  "cvt.wu.s",  IMM12, 15, "rA!, vB")
+CVM_SUBOP(CVT, CVT_D_S,   "cvt.d.s",   IMM12, 16, "vA!, vB")
+CVM_SUBOP(CVT, CVT_S_D,   "cvt.s.d",   IMM12, 17, "vA!, vB")
+CVM_SUBOP(CVT, CVTS_L_D,  "cvts.l.d",  IMM12, 0x800 | 8,  "rA!, vB")
+CVM_SUBOP(CVT, CVTS_LU_D, "cvts.lu.d", IMM12, 0x800 | 9,  "rA!, vB")
+CVM_SUBOP(CVT, CVTS_W_D,  "cvts.w.d",  IMM12, 0x800 | 10, "rA!, vB")
+CVM_SUBOP(CVT, CVTS_WU_D, "cvts.wu.d", IMM12, 0x800 | 11, "rA!, vB")
+CVM_SUBOP(CVT, CVTS_L_S,  "cvts.l.s",  IMM12, 0x800 | 12, "rA!, vB")
+CVM_SUBOP(CVT, CVTS_LU_S, "cvts.lu.s", IMM12, 0x800 | 13, "rA!, vB")
+CVM_SUBOP(CVT, CVTS_W_S,  "cvts.w.s",  IMM12, 0x800 | 14, "rA!, vB")
+CVM_SUBOP(CVT, CVTS_WU_S, "cvts.wu.s", IMM12, 0x800 | 15, "rA!, vB")
+
+/* FMVG / FMVF (02 §5.4) */
+CVM_SUBOP(FMVG, FMVG_D, "fmvg.d", IMM12, 0, "rA!, vB")
+CVM_SUBOP(FMVG, FMVG_S, "fmvg.s", IMM12, 1, "rA!, vB")
+CVM_SUBOP(FMVF, FMVF_D, "fmvf.d", IMM12, 0, "vA!, rB")
+CVM_SUBOP(FMVF, FMVF_S, "fmvf.s", IMM12, 1, "vA!, rB")
+
+/* FROUND (02 §5.5) */
+CVM_SUBOP(FROUND_D, FROUND_D_NEAR,  "fround.d.near",  IMM12, 0, "vA!, vB")
+CVM_SUBOP(FROUND_D, FROUND_D_FLOOR, "fround.d.floor", IMM12, 1, "vA!, vB")
+CVM_SUBOP(FROUND_D, FROUND_D_CEIL,  "fround.d.ceil",  IMM12, 2, "vA!, vB")
+CVM_SUBOP(FROUND_D, FROUND_D_TRUNC, "fround.d.trunc", IMM12, 3, "vA!, vB")
+CVM_SUBOP(FROUND_S, FROUND_S_NEAR,  "fround.s.near",  IMM12, 0, "vA!, vB")
+CVM_SUBOP(FROUND_S, FROUND_S_FLOOR, "fround.s.floor", IMM12, 1, "vA!, vB")
+CVM_SUBOP(FROUND_S, FROUND_S_CEIL,  "fround.s.ceil",  IMM12, 2, "vA!, vB")
+CVM_SUBOP(FROUND_S, FROUND_S_TRUNC, "fround.s.trunc", IMM12, 3, "vA!, vB")
+
+/* PREFETCH: hint lives in register field A (03 §8.2) */
+CVM_SUBOP(PREFETCH, PREFETCH_R1, "prefetch.r1", A, 0, "[rB+s16]")
+CVM_SUBOP(PREFETCH, PREFETCH_R2, "prefetch.r2", A, 1, "[rB+s16]")
+CVM_SUBOP(PREFETCH, PREFETCH_W,  "prefetch.w",  A, 2, "[rB+s16]")
+CVM_SUBOP(PREFETCH, PREFETCH_NT, "prefetch.nt", A, 3, "[rB+s16]")
+
+/* VSHRI: imm12 bit 9 selects arithmetic shift ("vshri" itself is logical) */
+CVM_SUBOP(VSHRI, VSARI, "vsari", IMM12, 0x200, "vA!, vB, vsh")
+
+/* VREDUCE: op in imm12 bits 3..4 */
+CVM_SUBOP(VREDUCE, VREDUCE_ADD,  "vreduce.add",  IMM12, 0 << 3, "xA!, vB")
+CVM_SUBOP(VREDUCE, VREDUCE_MIN,  "vreduce.min",  IMM12, 1 << 3, "xA!, vB")
+CVM_SUBOP(VREDUCE, VREDUCE_MAX,  "vreduce.max",  IMM12, 2 << 3, "xA!, vB")
+CVM_SUBOP(VREDUCE, VREDUCE_MINU, "vreduce.minu", IMM12, 3 << 3, "xA!, vB")
+
+/* VCVT: direction in imm12 bits 3..4; lane type = SOURCE lane type.
+ *   itof : .w = i32->f32, .l = i64->f64
+ *   ftoi : .s = f32->i32, .d = f64->i64 (truncating; unspecified if out of range)
+ *   ftois: as ftoi, saturating (NaN -> 0) */
+CVM_SUBOP(VCVT, VCVT_ITOF,  "vcvt.itof",  IMM12, 0 << 3, "vA!, vB")
+CVM_SUBOP(VCVT, VCVT_FTOI,  "vcvt.ftoi",  IMM12, 1 << 3, "vA!, vB")
+CVM_SUBOP(VCVT, VCVT_FTOIS, "vcvt.ftois", IMM12, 2 << 3, "vA!, vB")
+
+/* VZIP: op in imm12 bits 3..4 */
+CVM_SUBOP(VZIP, VZIP_LO,     "vzip.lo",     IMM12, 0 << 3, "vA!, vB, vC")
+CVM_SUBOP(VZIP, VZIP_HI,     "vzip.hi",     IMM12, 1 << 3, "vA!, vB, vC")
+CVM_SUBOP(VZIP, VUNZIP_EVEN, "vunzip.even", IMM12, 2 << 3, "vA!, vB, vC")
+CVM_SUBOP(VZIP, VUNZIP_ODD,  "vunzip.odd",  IMM12, 3 << 3, "vA!, vB, vC")
+
+#undef CVM_OP
+#undef CVM_SUBOP
+#undef CVM_RESERVED
+#undef CVM_PRIVATE

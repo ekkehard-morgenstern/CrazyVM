@@ -1,0 +1,82 @@
+// Statements: scopes, loops, switch, labels, returns, flow warnings
+struct point { int32 x, y; };
+typedef int32 T;
+int32 global = 1;
+
+int32 scopes(int32 n) {
+    int32 a = n;
+    {
+        int32 a = 2;            // hides the outer a
+        a = a + 1;
+        T T = 3;                // a variable named like the type
+        T = T + 1;
+    }
+    {
+        typedef float32 F;
+        F f = 1.5;
+        a = (int32)f;
+    }
+    for (int32 i = 0; i < n; i++) a += i;
+    for (int32 i = 0, j = 10; i < j; i++, j--) a += i * j;
+    for (;;) { break; }
+    for (struct point p = { 1, 2 }; p.x < 5; p.x++) a += p.y;
+    return a;
+}
+
+int32 loops(int32 n, int32 *p) {
+    int32 total = 0;
+    while (n > 0) { n--; if (n == 3) continue; total += n; }
+    do { total++; } while (total < 10);
+    while (p) { p = null; }
+    while (1) { if (total > 100) break; total *= 2; }
+    for (;;) { if (total < 0) return 0; total--; if (total == 0) break; }
+    return total;
+}
+
+int32 switches(int32 x, uint8 b, int64 big, enum { LOW, HIGH } level) {
+    switch (x) {
+    case 1: case 2: x++; break;
+    case 3 + 4: x--;
+    case -1: x = 0; break;
+    default: x = 5;
+    }
+    switch (b) { case 255: return 1; case 'a': return 2; }
+    switch (big) { case 1: case 4294967296: break; }
+    switch (x) { }
+    switch (level) { case LOW: return 0; case HIGH: return 1; default: break; }
+    return x;
+}
+
+int32 labels(int32 n) {
+    int32 count = 0;
+again:
+    count++;
+    if (count < n) goto again;
+    goto done;
+    count = 100;
+done:
+    return count;
+}
+
+void nothing(void) { return; }
+int32 noreturn_call(void);
+[[noreturn]] void fatal(void);
+int32 uses_fatal(int32 x) { if (x) return 1; fatal(); }
+int32 infinite(void) { for (;;) { } }
+int32 loop_with_return(void) { while (1) { return 3; } }
+int32 all_paths(int32 x) { if (x) return 1; else return 2; }
+int32 switch_all(int32 x) { switch (x) { case 1: return 1; default: return 2; } }
+int32 dead_label(int32 x) { return x; out: return 0; }
+
+// Warnings: control reaches the end
+int32 missing_else(int32 x) { if (x) return 1; }
+int32 missing_default(int32 x) { switch (x) { case 1: return 1; } }
+int32 with_break(int32 x) { while (1) { if (x) break; } }
+int32 empty_body(void) { }
+
+void expressions(int32 a, int32 *p, struct point pt) {
+    a; a + 1; *p; pt.x; p[1]; (void)a; a = 1; a++; ;
+    {}
+    { { } }
+    static_assert(sizeof(int32) == 4);
+}

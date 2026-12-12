@@ -1,0 +1,197 @@
+UNIT tests/cz/parse/generic.cz
+├── GENERIC [1] @2:1
+│   ├── NAME T @2:9
+│   └── FUNC @2:12
+│       ├── NONE
+│       ├── SPECS @2:12
+│       │   └── TYPENAME T @2:12
+│       ├── DECLARATOR max @2:14
+│       │   └── FUNCTION @2:17
+│       │       ├── PARAM @2:18
+│       │       │   ├── NONE
+│       │       │   ├── SPECS @2:18
+│       │       │   │   └── TYPENAME T @2:18
+│       │       │   └── DECLARATOR a @2:20
+│       │       └── PARAM @2:23
+│       │           ├── NONE
+│       │           ├── SPECS @2:23
+│       │           │   └── TYPENAME T @2:23
+│       │           └── DECLARATOR b @2:25
+│       └── BLOCK @2:28
+│           └── RETURN @2:30
+│               └── COND @2:43
+│                   ├── BINARY(>) @2:39
+│                   │   ├── NAME a @2:37
+│                   │   └── NAME b @2:41
+│                   ├── NAME a @2:45
+│                   └── NAME b @2:49
+├── GENERIC [2] @3:1
+│   ├── NAME T @3:9
+│   ├── NAME U @3:12
+│   └── DECL @3:15
+│       ├── NONE
+│       └── SPECS @3:15
+│           └── STRUCT pair {} @3:15
+│               ├── FIELDS @3:29
+│               │   ├── SPECS @3:29
+│               │   │   └── TYPENAME T @3:29
+│               │   └── FIELD @3:31
+│               │       ├── DECLARATOR first @3:31
+│               │       └── NONE
+│               └── FIELDS @3:38
+│                   ├── SPECS @3:38
+│                   │   └── TYPENAME U @3:38
+│                   └── FIELD @3:40
+│                       ├── DECLARATOR second @3:40
+│                       └── NONE
+├── GENERIC [1] @4:1
+│   ├── NAME T @4:9
+│   └── DECL @4:12
+│       ├── NONE
+│       └── SPECS @4:12
+│           └── STRUCT list {} @4:12
+│               ├── FIELDS @4:26
+│               │   ├── SPECS @4:26
+│               │   │   └── TYPENAME T @4:26
+│               │   └── FIELD @4:28
+│               │       ├── DECLARATOR items @4:28
+│               │       │   └── PTR @4:28
+│               │       └── NONE
+│               ├── FIELDS @4:36
+│               │   ├── SPECS @4:36
+│               │   │   └── SPEC usize @4:36
+│               │   └── FIELD @4:42
+│               │       ├── DECLARATOR count @4:42
+│               │       └── NONE
+│               └── FIELDS @4:49
+│                   ├── SPECS @4:49
+│                   │   └── INSTANCE struct list @4:49
+│                   │       └── TYPE_NAME @4:61
+│                   │           ├── SPECS @4:61
+│                   │           │   └── TYPENAME T @4:61
+│                   │           └── DECLARATOR @4:62
+│                   └── FIELD @4:64
+│                       ├── DECLARATOR next @4:64
+│                       │   └── PTR @4:64
+│                       └── NONE
+├── DECL @5:1
+│   ├── NONE
+│   ├── SPECS @5:1
+│   │   ├── SPEC typedef @5:1
+│   │   └── INSTANCE struct pair @5:9
+│   │       ├── TYPE_NAME @5:21
+│   │       │   ├── SPECS @5:21
+│   │       │   │   └── SPEC int32 @5:21
+│   │       │   └── DECLARATOR @5:26
+│   │       └── TYPE_NAME @5:28
+│   │           ├── SPECS @5:28
+│   │           │   └── SPEC string @5:28
+│   │           └── DECLARATOR @5:34
+│   └── INIT_DECL @5:36
+│       ├── DECLARATOR entry @5:36
+│       └── NONE
+├── DECL @6:1
+│   ├── NONE
+│   ├── SPECS @6:1
+│   │   └── INSTANCE struct list @6:1
+│   │       └── TYPE_NAME @6:13
+│   │           ├── SPECS @6:13
+│   │           │   └── SPEC int32 @6:13
+│   │           └── DECLARATOR @6:18
+│   └── INIT_DECL @6:20
+│       ├── DECLARATOR global_list @6:20
+│       └── NONE
+└── FUNC @7:1
+    ├── NONE
+    ├── SPECS @7:1
+    │   └── SPEC int32 @7:1
+    ├── DECLARATOR use @7:7
+    │   └── FUNCTION @7:10
+    │       └── PARAM @7:11
+    │           ├── NONE
+    │           ├── SPECS @7:11
+    │           │   └── INSTANCE struct list @7:11
+    │           │       └── TYPE_NAME @7:23
+    │           │           ├── SPECS @7:23
+    │           │           │   └── SPEC float64 @7:23
+    │           │           └── DECLARATOR @7:30
+    │           └── DECLARATOR p @7:32
+    │               └── PTR @7:32
+    └── BLOCK @7:36
+        ├── DECL @8:5
+        │   ├── NONE
+        │   ├── SPECS @8:5
+        │   │   └── SPEC int32 @8:5
+        │   └── INIT_DECL @8:11
+        │       ├── DECLARATOR a @8:11
+        │       │   └── ARRAY @8:12
+        │       │       └── INT 3 @8:13
+        │       └── NONE
+        ├── DECL @9:5
+        │   ├── NONE
+        │   ├── SPECS @9:5
+        │   │   └── INSTANCE struct pair @9:5
+        │   │       ├── TYPE_NAME @9:17
+        │   │       │   ├── SPECS @9:17
+        │   │       │   │   └── SPEC int8 @9:17
+        │   │       │   └── DECLARATOR @9:21
+        │   │       └── TYPE_NAME @9:23
+        │   │           ├── SPECS @9:23
+        │   │           │   └── INSTANCE struct pair @9:23
+        │   │           │       ├── TYPE_NAME @9:35
+        │   │           │       │   ├── SPECS @9:35
+        │   │           │       │   │   └── SPEC bool @9:35
+        │   │           │       │   └── DECLARATOR @9:39
+        │   │           │       └── TYPE_NAME @9:41
+        │   │           │           ├── SPECS @9:41
+        │   │           │           │   └── SPEC char @9:41
+        │   │           │           └── DECLARATOR @9:45
+        │   │           └── DECLARATOR @9:46
+        │   └── INIT_DECL @9:48
+        │       ├── DECLARATOR x @9:48
+        │       └── NONE
+        └── RETURN @10:5
+            └── BINARY(+) @10:90
+                ├── BINARY(+) @10:36
+                │   ├── BINARY(+) @10:29
+                │   │   ├── CALL @10:22
+                │   │   │   ├── TARGS @10:15
+                │   │   │   │   ├── NAME max @10:12
+                │   │   │   │   └── TYPE_NAME @10:16
+                │   │   │   │       ├── SPECS @10:16
+                │   │   │   │       │   └── SPEC int32 @10:16
+                │   │   │   │       └── DECLARATOR @10:21
+                │   │   │   ├── INT 1 @10:23
+                │   │   │   └── INT 2 @10:26
+                │   │   └── INDEX @10:32
+                │   │       ├── NAME a @10:31
+                │   │       └── INT 1 @10:33
+                │   └── ARROW first @10:82
+                │       └── CALL @10:70
+                │           ├── TARGS @10:41
+                │           │   ├── NAME max @10:38
+                │           │   └── TYPE_NAME @10:42
+                │           │       ├── SPECS @10:42
+                │           │       │   └── INSTANCE struct pair @10:42
+                │           │       │       ├── TYPE_NAME @10:54
+                │           │       │       │   ├── SPECS @10:54
+                │           │       │       │   │   └── SPEC int32 @10:54
+                │           │       │       │   └── DECLARATOR @10:59
+                │           │       │       └── TYPE_NAME @10:61
+                │           │       │           ├── SPECS @10:61
+                │           │       │           │   └── SPEC int32 @10:61
+                │           │       │           └── DECLARATOR @10:66
+                │           │       └── DECLARATOR @10:68
+                │           │           └── PTR @10:68
+                │           ├── NULL @10:71
+                │           └── NULL @10:77
+                └── SIZEOF @10:92
+                    └── TYPE_NAME @10:99
+                        ├── SPECS @10:99
+                        │   └── INSTANCE struct list @10:99
+                        │       └── TYPE_NAME @10:111
+                        │           ├── SPECS @10:111
+                        │           │   └── SPEC int32 @10:111
+                        │           └── DECLARATOR @10:116
+                        └── DECLARATOR @10:117
+exit 0

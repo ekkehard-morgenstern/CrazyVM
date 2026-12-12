@@ -1,0 +1,85 @@
+// Variadic functions (milestone 8). Hand-computed expectations (C has no equivalent of this ABI).
+import "args.cz";
+
+enum color { RED, GREEN = 5, BLUE };
+
+// counts, and folds every argument into a number: kind * 1000 + value, summed with weights 1, 2, 3, ...
+static int64 fold(struct VArgs xs) {
+    int64 r = 0;
+    for (int64 i = 0; i < xs.count; i++) {
+        const struct VArg *x = va_at(xs, i);
+        int64 v = 0;
+        if (x->kind == VA_INT || x->kind == VA_UINT) v = va_int(x);
+        else if (x->kind == VA_FLOAT) v = (int64)(va_float(x) * 100);
+        else if (x->kind == VA_STRING) v = (int64)va_string(x).len * 7 + (int64)va_string(x)[0];
+        else if (x->kind == VA_PTR) v = va_ptr(x) == null ? 11 : 22;
+        r += (x->kind * 1000 + v) * (i + 1);
+    }
+    return r;
+}
+
+int64 count(struct VArgs xs...) { return xs.count; }
+int64 sum(int64 first, struct VArgs xs...) { return first * 100000 + fold(xs); }
+int64 fwd(int64 first, struct VArgs xs...) { return sum(first + 1, xs); }                // forwarding
+int64 fwd2(struct VArgs xs...) { return count(xs) * 1000 + count(xs.count, 9); }   // forwarded; then two new extras
+float64 fsum(float64 a, int32 n, struct VArgs xs...) { float64 s = a; for (int64 i = 0; i < xs.count; i++) s += va_float(va_at(xs, i)); return s * n; }
+string pick(string a, string b, struct VArgs xs...) { return xs.count ? a : b; }
+int32 g_calls;
+static int32 tick(void) { return ++g_calls; }
+
+[[export]] int64 t_count0() { return count(); }
+[[export]] int64 t_count3() { return count(1, "a", 2.5); }
+[[export]] int64 t_count20() { return count(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20); }
+[[export]] int64 t_fixed_only() { return sum(7); }
+[[export]] int64 t_ints(int32 k) {                     // widths and signs: sign or zero extended to 64 bits
+    int8 a = (int8)-3; uint8 b = (uint8)250; int16 c = (int16)-300; uint16 d = (uint16)60000;
+    int32 e = -70000; uint32 f = 4000000000u; int64 g = -5; uint64 h = 7;
+    return sum(k, a, b, c, d, e, f, g, h);
+}
+[[export]] int64 t_kinds() {                           // bool, char, rune and enums
+    return sum(1, true, 'A', (rune)0x20AC, GREEN, BLUE);
+}
+[[export]] int64 t_float() { float32 x = 1.5f; return sum(0, x, 2.25, (float32)0.5); }
+[[export]] int64 t_string() { string s = "hello"; return sum(0, s, "xy", s[1:3]); }
+[[export]] int64 t_ptr() { int32 v; return sum(0, &v, null, t_ptr, "p"); }
+[[export]] int64 t_mixed(int32 k) { return sum(k, 1, 2.0, "three", &k, (uint8)5, 6.5f); }
+[[export]] int64 t_order() { g_calls = 0; return sum(tick(), tick(), tick() * 10, tick() * 100); }   // left to right
+[[export]] int64 t_nested() { return sum(1, count(1, 2, 3), sum(2, sum(3, 4), 5), count()); }
+[[export]] int64 t_fwd() { return fwd(1, 2, "s", 3.5); }
+[[export]] int64 t_fwd2() { return fwd2(1, 2, 3); }
+[[export]] int64 t_float_fixed() { return (int64)(fsum(1.5, 2, 0.25, 0.75)); }               // (1.5 + 1) * 2 = 5
+[[export]] int64 t_strings_fixed() { return pick("a", "b", 1).len * 10 + pick("a", "bb").len; }
+
+int64 (*vptr)(int64, struct VArgs...) = sum;
+[[export]] int64 t_fnptr() { return vptr(2, 3, 4) + (*vptr)(1); }
+
+static int64 rec(int64 n, struct VArgs xs...) { return n == 0 ? xs.count : rec(n - 1, n, xs.count); }
+[[export]] int64 t_rec() { return rec(5); }
+
+[[export]] int64 t_loop(int32 n) {
+    int64 r = 0;
+    for (int32 i = 0; i < n; i++) r += sum(i, i, i * 2) + count(i);
+    return r;
+}
+[[export]] int64 t_exported(int64 first, struct VArgs xs...) { return first + xs.count; }
+//!v call t_count0() => 0
+//!v call t_count3() => 3
+//!v call t_count20() => 20
+//!v call t_fixed_only() => 700000
+//!v call t_kinds() => 146273
+//!v call t_float() => 18750
+//!v call t_string() => 24752
+//!v call t_ptr() => 46586
+//!v call t_order() => 107262
+//!v call t_nested() => 1114031
+//!v call t_fwd() => 219296
+//!v call t_fwd2() => 3002
+//!v call t_float_fixed() => 5
+//!v call t_strings_fixed() => 12
+//!v call t_fnptr() => 303011
+//!v call t_rec() => 2
+//!v call t_ints(4) => 24000345618
+//!v call t_mixed(4) => 471867
+//!v call t_loop(4) => 612034
+//!v call t_loop(0) => 0
+//!v call t_exported(10, 0, 3) => 13

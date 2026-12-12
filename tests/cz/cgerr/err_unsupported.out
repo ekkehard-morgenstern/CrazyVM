@@ -1,0 +1,2 @@
+tests/cz/cgerr/err_unsupported.cz:3:46: error: code generation does not support an unknown built-in or one called with the wrong arguments yet
+exit 1

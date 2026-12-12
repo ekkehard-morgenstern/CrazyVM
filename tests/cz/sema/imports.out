@@ -1,0 +1,2 @@
+tests/cz/sema/imports.cz:27:3: warning: unknown attribute 'noalias' ignored
+exit 0

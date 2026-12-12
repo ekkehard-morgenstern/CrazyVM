@@ -1,0 +1,19 @@
+// Variadic functions: what is rejected.
+struct VArg { int64 kind; uint64 a; uint64 b; };
+struct VArgs { const struct VArg *items; int64 count; };
+struct Other { int32 a; int32 b; };
+struct Small { const struct VArg *items; int32 count; };
+struct S { int32 a; };
+int64 f(int64 n, struct VArgs xs...);
+void bad1(int32 x...);
+void bad2(struct Other o...);
+void bad3(struct Small s...);
+void bad4(struct VArg *p...);
+int64 test(struct S s) {
+    int64 r = f();
+    r += f(1, s);
+    r += f(1, 2, s, 3);
+    r += f(1, 2, f);
+    int32 (*q)(int32) = f;
+    return r;
+}

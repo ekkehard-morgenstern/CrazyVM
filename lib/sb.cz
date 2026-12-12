@@ -1,0 +1,145 @@
+/*
+    CrazyVM - A VM that doesn't want to be a VM
+    Copyright (C) 2026  Ekkehard Morgenstern
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+    CONTACT INFO:
+        E-Mail: ekkehard@ekkehardmorgenstern.de
+        Mail: Ekkehard Morgenstern, Mozartstr. 1, D-76744 Woerth am Rhein,
+              Germany, Europe
+*/
+
+// Building strings in a buffer you provide. When the buffer is full the rest is dropped and
+// `overflow` is set; nothing is written beyond `cap`.
+import "str.cz";
+
+struct Builder {
+    char *buf;
+    usize len;
+    usize cap;
+    bool overflow;
+};
+
+void sb_init(struct Builder *b, char *buf, usize cap) {
+    b->buf = buf;
+    b->len = 0;
+    b->cap = cap;
+    b->overflow = false;
+}
+
+void sb_reset(struct Builder *b) { b->len = 0; b->overflow = false; }
+
+// What has been built so far, a view of the buffer.
+string sb_str(const struct Builder *b) { return (string){ b->buf, b->len }; }
+
+void sb_putc(struct Builder *b, char c) {
+    if (b->len < b->cap) b->buf[b->len++] = c;
+    else b->overflow = true;
+}
+
+void sb_put(struct Builder *b, string s) {
+    usize room = b->cap - b->len;
+    usize n = s.len < room ? s.len : room;
+    mem_copy(b->buf + b->len, s.ptr, n);
+    b->len += n;
+    if (n < s.len) b->overflow = true;
+}
+
+// Add n copies of c.
+void sb_fill(struct Builder *b, char c, usize n) {
+    while (n--) sb_putc(b, c);
+}
+
+void sb_put_rune(struct Builder *b, rune r) {
+    char tmp[4];
+    usize n = utf8_encode(r, tmp);
+    sb_put(b, (string){ tmp, n });
+}
+
+// An unsigned number in base 2..36 (lower-case digits, or upper-case if upper is set).
+void sb_put_u64(struct Builder *b, uint64 v, uint32 base, bool upper) {
+    char tmp[64];
+    usize n = 0;
+    if (base < 2 || base > 36) base = 10;
+    do {
+        uint32 d = (uint32)(v % base);
+        tmp[n++] = (char)(d < 10 ? '0' + d : (upper ? 'A' : 'a') + d - 10);
+        v /= base;
+    } while (v);
+    while (n) sb_putc(b, tmp[--n]);
+}
+
+void sb_put_i64(struct Builder *b, int64 v) {
+    if (v < 0) {
+        sb_putc(b, '-');
+        sb_put_u64(b, 0 - (uint64)v, 10, false);
+    } else sb_put_u64(b, (uint64)v, 10, false);
+}
+
+// a * b == *hi + *lo exactly (Dekker's product; no overflow for the sizes used here)
+static void two_prod(float64 a, float64 b, float64 *hi, float64 *lo) {
+    float64 c = 134217729.0;                              // 2^27 + 1
+    float64 ta = c * a, a1 = ta - (ta - a), a2 = a - a1;
+    float64 tb = c * b, b1 = tb - (tb - b), b2 = b - b1;
+    float64 p = a * b;
+    *hi = p;
+    *lo = ((a1 * b1 - p) + a1 * b2 + a2 * b1) + a2 * b2;
+}
+
+// A float with `decimals` digits after the point (at most 17), rounded to nearest, ties to even, exactly as printf does for up to 15 digits (the digits past
+// that are not exact). Values from 1e15 up, and nonzero
+// values below 1e-4, are written as d.ddde+X with about 15 significant digits. NaN is "nan", infinity "inf".
+void sb_put_f64(struct Builder *b, float64 v, uint32 decimals) {
+    if (v != v) { sb_put(b, "nan"); return; }
+    if (decimals > 17) decimals = 17;
+    if (v < 0 || (v == 0 && 1.0 / v < 0)) { sb_putc(b, '-'); v = -v; }      // also -0.0, as printf does
+    if (v > 1.7976931348623157e308) { sb_put(b, "inf"); return; }
+    int32 exp = 0;
+    bool sci = v >= 1e15 || (v != 0 && v < 1e-4);
+    if (sci) {
+        while (v >= 10) { v /= 10; exp++; }
+        while (v < 1) { v *= 10; exp--; }
+    }
+    float64 scale = 1;
+    for (uint32 i = 0; i < decimals; i++) scale *= 10;
+    uint64 ip = (uint64)v;
+    float64 t, err;
+    two_prod(v - (float64)ip, scale, &t, &err);          // the fraction times 10^decimals, exactly t + err
+    uint64 fr = (uint64)t;
+    float64 rem = t - (float64)fr;
+    // round to nearest; an exact tie goes to the even digit, as printf does
+    if (rem > 0.5 || (rem == 0.5 && (err > 0 || (err == 0 && ((decimals ? fr : ip) & 1))))) fr++;
+    if ((float64)fr >= scale) { ip++; fr = 0; }
+    if (sci && ip >= 10) { ip = 1; fr = 0; exp++; }
+    sb_put_u64(b, ip, 10, false);
+    if (decimals) {
+        sb_putc(b, '.');
+        char digits[20];
+        for (uint32 i = decimals; i > 0; i--) { digits[i - 1] = (char)('0' + fr % 10); fr /= 10; }
+        sb_put(b, (string){ digits, decimals });
+    }
+    if (sci) {
+        sb_putc(b, 'e');
+        sb_putc(b, (char)(exp < 0 ? '-' : '+'));
+        sb_put_u64(b, exp < 0 ? (uint64)(0 - exp) : (uint64)exp, 10, false);
+    }
+}
+
+// Terminate with a NUL (not counted in len) and return the buffer as a C string, or null if there is no room.
+const char *sb_cstr(struct Builder *b) {
+    if (b->len >= b->cap) { b->overflow = true; return null; }
+    b->buf[b->len] = 0;
+    return b->buf;
+}

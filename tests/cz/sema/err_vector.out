@@ -1,0 +1,20 @@
+tests/cz/sema/err_vector.cz:3:20: error: invalid operands to '+': 'int32x4' and 'uint8x16' (cast one of them)
+tests/cz/sema/err_vector.cz:4:20: error: invalid operands to '+': 'int32x4' and 'float32x4' (cast one of them)
+tests/cz/sema/err_vector.cz:5:20: error: '%' is not defined for vectors
+tests/cz/sema/err_vector.cz:6:20: error: '/' is only defined for float vectors, not 'int32x4'
+tests/cz/sema/err_vector.cz:7:20: error: '*' is not available for 'int8x16': the VM has no multiply for 8-bit and 64-bit lanes
+tests/cz/sema/err_vector.cz:8:20: error: '*' is not available for 'int64x2': the VM has no multiply for 8-bit and 64-bit lanes
+tests/cz/sema/err_vector.cz:9:22: error: '&' is not defined for 'float32x4': cast it to an integer vector first
+tests/cz/sema/err_vector.cz:10:20: error: '~' is not defined for 'float32x4': cast it to an integer vector first
+tests/cz/sema/err_vector.cz:11:20: error: '<<' is not available for 'int8x16' (16, 32 and 64-bit integer lanes only)
+tests/cz/sema/err_vector.cz:12:21: error: a vector is shifted by a constant number of bits ('int32x4' and 'int32x4')
+tests/cz/sema/err_vector.cz:13:24: error: a shift count of 32 is outside 0 to 31 for 'int32x4'
+tests/cz/sema/err_vector.cz:14:24: error: a shift count of -1 is outside 0 to 31 for 'int32x4'
+tests/cz/sema/err_vector.cz:15:17: error: incompatible types: cannot convert 'int32x4' to 'int32' when initializing
+tests/cz/sema/err_vector.cz:16:19: error: incompatible types: cannot convert 'int32' to 'int32x4' when initializing
+tests/cz/sema/err_vector.cz:17:30: error: invalid operands to '+': 'int32x4' and 'vec128' (cast one of them)
+tests/cz/sema/err_vector.cz:18:20: error: '+' is not defined for vec128 (only '&', '|', '^' and '~'); cast it to a vector type first
+tests/cz/sema/err_vector.cz:19:19: error: vec128 has no lanes: cast it to a vector type first
+tests/cz/sema/err_vector.cz:20:19: error: lane 4 is outside 'int32x4' (0 to 3)
+tests/cz/sema/err_vector.cz:21:19: error: lane -1 is outside 'int32x4' (0 to 3)
+exit 1

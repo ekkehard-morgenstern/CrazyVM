@@ -1,0 +1,16 @@
+// An arena over pages granted by the host (sandbox profile).
+#pragma cvm profile sandbox
+#pragma cvm memory 2, 16
+import "std.cz";
+
+[[entry]] void main(void) {
+    struct Arena a;
+    if (!arena_init_heap(&a, 3)) { println("no heap"); return; }
+    int64 *p = (int64 *)arena_alloc(&a, 8 * 20000, 8);
+    int64 sum = 0;
+    for (int32 i = 0; i < 20000; i++) p[i] = (int64)i * i;
+    for (int32 i = 0; i < 20000; i++) sum += p[i];
+    print_fmt("sum = {}, used = {}\n", (struct Arg[]){ arg_i(sum), arg_u(arena_mark(&a)) }, 2);
+    if (arena_alloc(&a, 3 * 65536, 1) == null) println("full");
+    if (!arena_init_heap(&a, 100000)) println("refused");
+}

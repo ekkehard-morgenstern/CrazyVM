@@ -1,0 +1,51 @@
+// Conversion warnings: narrowing is implicit but reported
+void warnings(int8 a, uint8 b, int16 c, int32 d, uint32 e, int64 f, uint64 g, float32 x, float64 y, rune r, char ch, bool t) {
+    a = d;          // int32 -> int8
+    b = e;          // uint32 -> uint8
+    c = f;          // int64 -> int16
+    d = g;          // uint64 -> int32
+    e = f;          // int64 -> uint32
+    d = e;          // same width, no warning
+    f = g;          // same width, no warning
+    ch = r;         // rune -> char
+    r = ch;         // widening
+    x = y;          // float64 -> float32
+    y = x;          // widening
+    d = x;          // float -> int
+    f = y;          // float -> int
+    x = f;          // int -> float: no warning
+    t = d;          // to bool: no warning
+    d = t;          // from bool: no warning
+    a = 100;        // fits
+    a = 200;        // does not fit
+    a = -200;
+    b = -1;         // negative constant to unsigned
+    b = 256;
+    e = -1;
+    c = 40000;
+    d = 4294967295;
+    d = 2147483648;
+    f = 18446744073709551615u;
+    x = 1.5;        // exactly representable
+    x = 0.1;        // not exactly representable
+    d = 3.0;        // exact integer value
+    d = 3.5;
+    d = 1e20;
+    ch = 'a';
+    ch = 'é';
+    ch = '€';
+    a += d;         // compound assignment: no warning
+    a++;
+    b = (uint8)d;   // a cast silences the warning
+    c = (int16)f;
+    a = d + 1;      // the sum is int32
+    b = b + 1;      // int32 -> uint8
+    b = (uint8)(b + 1);
+}
+void args(int8 a, uint8 b);
+int8 ret(int32 x) { return x; }
+void calls(int32 d, int64 f) { args(d, f); args(1, 300); }
+void shifts(int32 a) { a << 40; a >> -1; (int64)a << 40; a << 31; 1u << 32; }
+void slices(string s) { s[3:1]; s[2:2]; s[1:3]; }
+void indexes(void) { int32 arr[4]; arr[3]; arr[4]; arr[-1]; }
+void literals(const char *p) { p = "with\0nul"; p = "plain"; }

@@ -1,0 +1,16 @@
+// Hello world through host imports (the standard host library, 01 §10), and a float passed to the host.
+extern "libc" int64 write(int64 fd, const char *buf, usize n);
+extern "cvm" void print_i64(int64 x);
+extern "cvm" void print_f64(float64 x);
+
+static void say(string s) { write(1, s.ptr, s.len); }
+
+[[entry]] void main(void) {
+    string msg = "Hello, world!\n";
+    say(msg);
+    say("bytes: ");
+    say(msg[7:12]);
+    say("\n");
+    print_i64(msg.len);
+    print_f64(2.5 * msg.len);
+}

@@ -1,0 +1,220 @@
+// Memory: globals, locals, pointers, arrays, structs, strings, initializers.
+int32 g_int = 42;
+int64 g_big = -5000000000;
+uint8 g_byte = 200;
+int16 g_short = -300;
+int32 g_zero;
+int32 g_arr[5] = { 10, 20, 30, 40, 50 };
+int32 g_arr2[2][3] = { { 1, 2, 3 }, { 4, 5, 6 } };
+const int32 g_const = 7;
+static int32 g_static = 9;
+int32 *g_ptr = &g_int;
+int32 *g_elem = &g_arr[2];
+int32 *g_arrptr = g_arr;
+const char *g_msg = "hello, world";
+char g_chars[8] = "abc";
+uint8 g_bytes[6] = { 1, 2, 3, 4, 5, 6 };
+struct pt { int32 x, y; };
+struct rec { int8 a; int32 b; int16 c; int64 d; uint8 e; };
+struct pt g_pt = { 3, 4 };
+struct pt g_pts[3] = { { 1, 2 }, { 3, 4 }, { 5, 6 } };
+struct rec g_rec = { -1, 100000, -2, 1234567890123, 255 };
+struct nest { struct pt p; struct pt q[2]; int32 tail; };
+struct nest g_nest = { { 1, 2 }, { { 3, 4 }, { 5, 6 } }, 7 };
+union u { int32 i; uint8 b[4]; };
+union u g_u = { 0x04030201 };
+struct pt *g_pp = &g_pts[1];
+int32 (*g_fp)(int32);
+
+int32 get_int(void) { return g_int; }
+int64 get_big(void) { return g_big; }
+int32 get_byte(void) { return g_byte; }
+int32 get_short(void) { return g_short; }
+void set_int(int32 v) { g_int = v; }
+int32 set_get(int32 v) { g_int = v; return g_int + g_zero; }
+int32 get_arr(int32 i) { return g_arr[i]; }
+int32 sum_arr(void) { int32 s = 0; for (int32 i = 0; i < 5; i++) s += g_arr[i]; return s; }
+int32 get2(int32 i, int32 j) { return g_arr2[i][j]; }
+int32 get_const(void) { return g_const + g_static; }
+int32 via_ptr(void) { return *g_ptr; }
+int32 via_elem(void) { return *g_elem + g_elem[1]; }
+int32 via_arrptr(int32 i) { return g_arrptr[i]; }
+int32 msg_len(void) { int32 n = 0; while (g_msg[n]) n++; return n; }
+int32 msg_char(int32 i) { return g_msg[i]; }
+int32 chars(int32 i) { return g_chars[i]; }
+int32 bytes_sum(void) { int32 s = 0; for (int32 i = 0; i < 6; i++) s += g_bytes[i] * (i + 1); return s; }
+int32 pt_sum(void) { return g_pt.x * 10 + g_pt.y; }
+int32 pts_sum(void) { int32 s = 0; for (int32 i = 0; i < 3; i++) s += g_pts[i].x * 100 + g_pts[i].y; return s; }
+int32 rec_b(void) { return g_rec.b; }
+int32 rec_a(void) { return g_rec.a; }
+int32 rec_c(void) { return g_rec.c; }
+int64 rec_d(void) { return g_rec.d; }
+int32 rec_e(void) { return g_rec.e; }
+int32 rec_sizes(void) { return sizeof(struct rec) * 100 + sizeof(struct pt); }
+int32 nest_get(void) { return g_nest.p.y * 1000 + g_nest.q[1].x * 100 + g_nest.q[0].y * 10 + g_nest.tail; }
+int32 union_get(int32 i) { return g_u.b[i]; }
+int32 union_set(void) { g_u.i = 0x0A0B0C0D; return g_u.b[0] * 1000 + g_u.b[3]; }
+int32 pp_get(void) { return g_pp->x * 10 + g_pp->y; }
+int32 pp_set(int32 v) { g_pp->y = v; return g_pts[1].y; }
+
+int32 swap_test(int32 a, int32 b) { int32 x = a, y = b; int32 *p = &x, *q = &y; int32 t = *p; *p = *q; *q = t; return x * 1000 + y; }
+void swap(int32 *p, int32 *q) { int32 t = *p; *p = *q; *q = t; }
+int32 swap_call(int32 a, int32 b) { swap(&a, &b); return a * 1000 + b; }
+int32 swap_arr(void) { int32 v[3] = { 1, 2, 3 }; swap(&v[0], &v[2]); return v[0] * 100 + v[1] * 10 + v[2]; }
+int32 local_arr(int32 n) { int32 a[10]; for (int32 i = 0; i < 10; i++) a[i] = i * n; int32 s = 0; for (int32 i = 0; i < 10; i++) s += a[i]; return s; }
+int32 local_init(int32 n) { int32 a[5] = { 1, 2, 3 }; return a[0] + a[1] + a[2] + a[3] + a[4] + n; }
+int32 local_2d(void) { int32 m[3][4]; for (int32 i = 0; i < 3; i++) for (int32 j = 0; j < 4; j++) m[i][j] = i * 10 + j; return m[2][3] * 100 + m[1][2]; }
+int32 local_struct(int32 a, int32 b) { struct pt p = { a, b }; p.x += 5; p.y *= 2; return p.x * 1000 + p.y; }
+int32 struct_copy(void) { struct pt a = { 1, 2 }; struct pt b = { 9, 9 }; b = a; a.x = 100; return b.x * 10 + b.y; }
+int32 struct_ptr(struct pt *p) { return p->x + p->y * 10; }
+int32 struct_ptr_call(void) { struct pt p = { 7, 8 }; return struct_ptr(&p) + struct_ptr(&g_pts[2]); }
+void fill(int32 *a, int32 n, int32 v) { for (int32 i = 0; i < n; i++) a[i] = v + i; }
+int32 fill_call(void) { int32 a[4]; fill(a, 4, 10); return a[0] + a[1] * 10 + a[2] * 100 + a[3] * 1000; }
+int32 ptr_walk(void) { int32 s = 0; for (int32 *p = g_arr; p < g_arr + 5; p++) s += *p; return s; }
+int32 ptr_diff(void) { return &g_arr[4] - &g_arr[1]; }
+int32 ptr_diff2(void) { struct pt *a = &g_pts[2]; struct pt *b = &g_pts[0]; return a - b; }
+int32 ptr_cmp(void) { return (&g_arr[1] < &g_arr[2]) + (&g_arr[3] > &g_arr[2]) * 2 + (&g_arr[1] == &g_arr[1]) * 4; }
+int32 ptr_back(void) { int32 *p = &g_arr[4]; p -= 2; return *p; }
+int32 ptr_pre(void) { int32 *p = g_arr; int32 a = *p++; int32 b = *++p; return a * 100 + b; }
+int32 ptr_null(int32 *p) { return p == null; }
+int32 ptr_not(int32 *p) { return !p; }
+int32 ptr_ternary(int32 *p) { return p ? *p : -1; }
+int32 compound_mem(void) {
+    int32 a[3] = { 1, 2, 3 };
+    a[0] += 10; a[1] *= 5; a[2] -= 1; a[0] <<= 2; a[1] ^= 3; a[2] |= 8;
+    return a[0] * 10000 + a[1] * 100 + a[2];
+}
+int32 incdec_mem(void) {
+    int32 a[2] = { 5, 10 };
+    int32 x = a[0]++; int32 y = ++a[1]; int32 z = a[0]--; int32 w = --a[1];
+    return x * 1000 + y * 100 + z * 10 + w + a[0] + a[1];
+}
+int32 field_ops(void) { struct pt p = { 3, 4 }; p.x++; ++p.y; p.x += p.y; p.y <<= 1; return p.x * 100 + p.y; }
+int32 narrow_mem(int32 v) {
+    int8 a = v; uint8 b = v; int16 c = v; uint16 d = v;
+    a++; b++; c++; d++;
+    return a + b * 1000 + c * 100000 + d;
+}
+int32 narrow_store(void) {
+    uint8 b[4] = { 250, 251, 252, 253 };
+    for (int32 i = 0; i < 4; i++) b[i] += 10;
+    return b[0] * 1000000 + b[1] * 10000 + b[2] * 100 + b[3];
+}
+int32 static_counter(void) { static int32 n = 100; n++; return n; }
+int32 static_arr(int32 i) { static int32 t[4] = { 5, 6, 7, 8 }; t[i]++; return t[i]; }
+int32 static_ptr(void) { static const char *s = "xyz"; return s[1]; }
+int32 compound_lit(int32 a) { struct pt *p = &(struct pt){ a, a * 2 }; return p->x + p->y; }
+int32 str_local(void) { char s[6] = "hey"; return s[0] + s[1] + s[2] + s[3] + s[4]; }
+int32 str_lit(int32 i) { const char *p = "abcdef"; return p[i]; }
+int32 str_same(void) { const char *a = "dup"; const char *b = "dup"; return a == b; }
+int32 init_expr(int32 a, int32 b) { int32 v[3] = { a + b, a * b, a - b }; return v[0] * 10000 + v[1] * 100 + v[2]; }
+int32 init_nested(void) { struct nest n = { { 1, 2 }, { { 3, 4 }, { 5, 6 } }, 7 }; return n.p.x + n.q[0].x * 10 + n.q[1].y * 100 + n.tail * 1000; }
+int32 init_desig(void) { struct pt p = { .y = 5, .x = 6 }; int32 a[4] = { [2] = 9, [0] = 1 }; return p.x * 1000 + p.y * 100 + a[0] * 10 + a[2] + a[1] + a[3]; }
+int32 zero_init(void) { struct rec r = { 0 }; int32 a[8] = { 0 }; return r.a + r.b + r.c + r.d + r.e + a[0] + a[7]; }
+int32 ptr_ptr(void) { int32 x = 5; int32 *p = &x; int32 **q = &p; **q = 77; return x; }
+int32 arr_of_ptr(void) { int32 a = 1, b = 2, c = 3; int32 *v[3] = { &a, &b, &c }; *v[1] = 20; return a + b * 10 + c * 100 + *v[2]; }
+int32 call_fp_global(int32 x) { g_fp = null; return g_fp == null ? x : -1; }
+int32 sizes(void) { return sizeof(int8) + sizeof(int16) * 10 + sizeof(int32) * 100 + sizeof(int64) * 1000 + sizeof(int32 *) * 10000; }
+int32 byte_arith(void) { uint8 a = 200, b = 100; return a + b; }
+int32 big_frame(int32 n) { int32 a[1000]; for (int32 i = 0; i < 1000; i++) a[i] = i; return a[n] + a[999]; }
+
+int32 big[100000];
+int64 bigw[40000];
+struct bigs { int32 pad[20000]; int32 tail; int64 last; };
+struct bigs gb;
+int32 bigget(int32 i) { return big[i]; }
+int32 bigset(int32 i, int32 v) { big[i] = v; return big[i]; }
+int32 bigconst(void) { big[50000] = 7; big[99999] = 9; big[0] = 1; return big[50000] * 100 + big[99999] * 10 + big[0] + big[1]; }
+int64 bigw_sum(void) { bigw[0] = 1; bigw[39999] = 2; bigw[20000] = 4; return bigw[0] + bigw[39999] + bigw[20000]; }
+int64 bigs_fields(void) { gb.tail = 5; gb.last = 6; gb.pad[19999] = 7; struct bigs *p = &gb; p->tail += 1; p->pad[10] = 1; return gb.tail * 100 + gb.last * 10 + gb.pad[19999] + p->pad[10]; }
+int32 bigptr(int32 i) { int32 *p = &big[60000]; p[i] = 3; return big[60000 + i]; }
+int32 medium_frame(int32 n) { int32 a[6000]; for (int32 i = 0; i < 6000; i++) a[i] = i; return a[n] + a[5999]; }
+
+//! call get_int() => 42
+//! call get_big() => -5000000000
+//! call get_byte() => 200
+//! call get_short() => -300
+//! call set_get(55) => 55
+//! call get_int() => 55
+//! call get_arr(0) => 10
+//! call get_arr(4) => 50
+//! call sum_arr() => 150
+//! call get2(0, 0) => 1
+//! call get2(1, 2) => 6
+//! call get2(1, 0) => 4
+//! call get_const() => 16
+//! call via_ptr() => 55
+//! call via_elem() => 70
+//! call via_arrptr(3) => 40
+//! call msg_len() => 12
+//! call msg_char(4) => 111
+//! call chars(0) => 97
+//! call chars(2) => 99
+//! call chars(3) => 0
+//! call bytes_sum() => 91
+//! call pt_sum() => 34
+//! call pts_sum() => 912
+//! call rec_a() => -1
+//! call rec_b() => 100000
+//! call rec_c() => -2
+//! call rec_d() => 1234567890123
+//! call rec_e() => 255
+//! call rec_sizes() => 3208
+//! call nest_get() => 2547
+//! call union_get(0) => 1
+//! call union_get(3) => 4
+//! call union_set() => 13010
+//! call pp_get() => 34
+//! call pp_set(99) => 99
+//! call swap_test(3, 4) => 4003
+//! call swap_call(3, 4) => 4003
+//! call swap_arr() => 321
+//! call local_arr(3) => 135
+//! call local_init(100) => 106
+//! call local_2d() => 2312
+//! call local_struct(1, 2) => 6004
+//! call struct_copy() => 12
+//! call struct_ptr_call() => 152
+//! call fill_call() => 14320
+//! call ptr_walk() => 150
+//! call ptr_diff() => 3
+//! call ptr_diff2() => 2
+//! call ptr_cmp() => 7
+//! call ptr_back() => 30
+//! call ptr_pre() => 1030
+//! call compound_mem() => 440910
+//! call incdec_mem() => 6185
+//! call field_ops() => 910
+//! call narrow_mem(255) => 25600256
+//! call narrow_mem(32767) => 1018200064
+//! call narrow_mem(-1) => 0
+//! call narrow_store() => 4050607
+//! call static_counter() => 101
+//! call static_counter() => 102
+//! call static_counter() => 103
+//! call static_arr(2) => 8
+//! call static_arr(2) => 9
+//! call static_ptr() => 121
+//! call compound_lit(5) => 15
+//! call str_local() => 326
+//! call str_lit(3) => 100
+//! call init_expr(7, 3) => 102104
+//! call init_nested() => 7631
+//! call init_desig() => 6519
+//! call zero_init() => 0
+//! call ptr_ptr() => 77
+//! call arr_of_ptr() => 504
+//! call call_fp_global(9) => 9
+//! call sizes() => 88421
+//! call byte_arith() => 300
+//! call big_frame(500) => 1499
+//!v call ptr_null(0) => 1
+//!v call ptr_not(0) => 1
+//!v call ptr_ternary(0) => -1
+//! call bigget(77) => 0
+//! call bigset(1234, -5) => -5
+//! call bigconst() => 791
+//! call bigw_sum() => 7
+//! call bigs_fields() => 668
+//! call bigptr(5) => 3
+//! call medium_frame(4000) => 9999

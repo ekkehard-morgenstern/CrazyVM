@@ -1,0 +1,12 @@
+// Variadic functions: the checker wraps the extra arguments in one VARARGS node.
+struct VArg { int64 kind; uint64 a; uint64 b; };
+struct VArgs { const struct VArg *items; int64 count; };
+int64 f(int64 n, struct VArgs xs...);
+int64 g(struct VArgs xs...);
+enum e { A };
+int64 use(struct VArgs fw...) {
+    float32 x = 1.0f;
+    int32 v;
+    return f(1) + f(1, 2, x, "s", &v, null, A, true, 'c') + g(fw) + f(2, fw) + g();
+}
+int64 (*fp)(int64, struct VArgs...) = f;

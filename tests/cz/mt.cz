@@ -1,0 +1,25 @@
+// Run on several host threads at once by tests/test_czmt.c (atomics across real threads).
+import "atomic.cz";
+
+int64 counter;
+uint32 lock;
+int64 guarded;       // protected by lock, updated non-atomically
+int64 mask;
+
+[[export]] void t_add(int64 n) { for (int64 i = 0; i < n; i++) atomic_add64(&counter, 1); }
+
+[[export]] void t_locked(int64 n) {
+    for (int64 i = 0; i < n; i++) {
+        while (atomic_cas32(&lock, 0, 1) != 0) { }
+        guarded = guarded + 1;                      // not atomic; the lock must serialize it
+        atomic_store32(&lock, 0);
+    }
+}
+
+[[export]] void t_bits(int64 thread) {               // each thread owns one bit
+    for (int64 i = 0; i < 1000; i++) { atomic_or64(&mask, (int64)1 << thread); atomic_and64(&mask, ~((int64)1 << thread)); atomic_xor64(&mask, (int64)1 << thread); }
+}
+
+[[export]] int64 t_counter() { return atomic_load64(&counter); }
+[[export]] int64 t_guarded() { return atomic_load64(&guarded); }
+[[export]] int64 t_mask() { return atomic_load64(&mask); }

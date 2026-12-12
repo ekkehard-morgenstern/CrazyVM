@@ -1,0 +1,171 @@
+UNIT tests/cz/parse/vector.cz
+├── DECL @2:1
+│   ├── NONE
+│   ├── SPECS @2:1
+│   │   └── TYPENAME int32x4 @2:1
+│   └── INIT_DECL @2:9
+│       ├── DECLARATOR g @2:9
+│       └── INIT_LIST @2:13
+│           ├── INT 1 @2:15
+│           ├── INT 2 @2:18
+│           ├── INT 3 @2:21
+│           └── INT 4 @2:24
+├── DECL @3:1
+│   ├── NONE
+│   ├── SPECS @3:1
+│   │   └── TYPENAME float32x4 @3:1
+│   └── INIT_DECL @3:11
+│       ├── DECLARATOR fp @3:11
+│       │   ├── PTR @3:12
+│       │   └── FUNCTION @3:16
+│       │       ├── PARAM @3:17
+│       │       │   ├── NONE
+│       │       │   ├── SPECS @3:17
+│       │       │   │   └── TYPENAME float32x4 @3:17
+│       │       │   └── DECLARATOR @3:26
+│       │       └── PARAM @3:28
+│       │           ├── NONE
+│       │           ├── SPECS @3:28
+│       │           │   └── TYPENAME vec128 @3:28
+│       │           └── DECLARATOR @3:34
+│       └── NONE
+├── DECL @4:1
+│   ├── NONE
+│   ├── SPECS @4:1
+│   │   └── TYPENAME uint8x16 @4:1
+│   └── INIT_DECL @4:10
+│       ├── DECLARATOR tab @4:10
+│       │   └── ARRAY @4:13
+│       │       └── INT 2 @4:14
+│       └── NONE
+├── DECL @5:1
+│   ├── NONE
+│   └── SPECS @5:1
+│       └── STRUCT S {} @5:1
+│           ├── FIELDS @5:12
+│           │   ├── SPECS @5:12
+│           │   │   └── TYPENAME int64x2 @5:12
+│           │   └── FIELD @5:20
+│           │       ├── DECLARATOR q @5:20
+│           │       └── NONE
+│           └── FIELDS @5:23
+│               ├── SPECS @5:23
+│               │   └── TYPENAME float64x2 @5:23
+│               └── FIELD @5:33
+│                   ├── DECLARATOR d @5:33
+│                   └── NONE
+├── DECL @6:1
+│   ├── NONE
+│   ├── SPECS @6:1
+│   │   └── SPEC uint64 @6:1
+│   └── INIT_DECL @6:8
+│       ├── DECLARATOR size @6:8
+│       └── BINARY(+) @6:31
+│           ├── SIZEOF @6:15
+│           │   └── TYPE_NAME @6:22
+│           │       ├── SPECS @6:22
+│           │       │   └── TYPENAME int16x8 @6:22
+│           │       └── DECLARATOR @6:29
+│           └── SIZEOF @6:33
+│               └── TYPE_NAME @6:40
+│                   ├── SPECS @6:40
+│                   │   └── TYPENAME vec128 @6:40
+│                   └── DECLARATOR @6:46
+└── FUNC @7:1
+    ├── NONE
+    ├── SPECS @7:1
+    │   └── SPEC int32 @7:1
+    ├── DECLARATOR f @7:7
+    │   └── FUNCTION @7:8
+    │       ├── PARAM @7:9
+    │       │   ├── NONE
+    │       │   ├── SPECS @7:9
+    │       │   │   └── TYPENAME int32x4 @7:9
+    │       │   └── DECLARATOR a @7:17
+    │       └── PARAM @7:20
+    │           ├── NONE
+    │           ├── SPECS @7:20
+    │           │   └── TYPENAME uint32x4 @7:20
+    │           └── DECLARATOR b @7:29
+    └── BLOCK @7:32
+        ├── DECL @8:5
+        │   ├── NONE
+        │   ├── SPECS @8:5
+        │   │   └── TYPENAME int32x4 @8:5
+        │   └── INIT_DECL @8:13
+        │       ├── DECLARATOR x @8:13
+        │       └── COMPOUND_LIT @8:17
+        │           ├── TYPE_NAME @8:18
+        │           │   ├── SPECS @8:18
+        │           │   │   └── TYPENAME int32x4 @8:18
+        │           │   └── DECLARATOR @8:25
+        │           └── INIT_LIST @8:26
+        │               ├── INT 1 @8:28
+        │               ├── INT 2 @8:31
+        │               ├── INT 3 @8:34
+        │               └── INT 4 @8:37
+        ├── DECL @9:5
+        │   ├── NONE
+        │   ├── SPECS @9:5
+        │   │   └── TYPENAME float32x4 @9:5
+        │   └── INIT_DECL @9:15
+        │       ├── DECLARATOR y @9:15
+        │       └── CAST @9:19
+        │           ├── TYPE_NAME @9:20
+        │           │   ├── SPECS @9:20
+        │           │   │   └── TYPENAME float32x4 @9:20
+        │           │   └── DECLARATOR @9:29
+        │           └── NAME x @9:30
+        ├── DECL @10:5
+        │   ├── NONE
+        │   ├── SPECS @10:5
+        │   │   └── SPEC int32 @10:5
+        │   └── INIT_DECL @10:11
+        │       ├── DECLARATOR lane @10:11
+        │       └── BINARY(+) @10:23
+        │           ├── INDEX @10:19
+        │           │   ├── NAME x @10:18
+        │           │   └── INT 1 @10:20
+        │           └── CAST @10:25
+        │               ├── TYPE_NAME @10:26
+        │               │   ├── SPECS @10:26
+        │               │   │   └── SPEC int32 @10:26
+        │               │   └── DECLARATOR @10:31
+        │               └── INDEX @10:33
+        │                   ├── NAME y @10:32
+        │                   └── INT 0 @10:34
+        ├── DECL @11:5
+        │   ├── NONE
+        │   ├── SPECS @11:5
+        │   │   └── TYPENAME int16x8 @11:5
+        │   └── INIT_DECL @11:13
+        │       ├── DECLARATOR z @11:13
+        │       └── NONE
+        ├── ASSIGN(=) @12:7
+        │   ├── NAME z @12:5
+        │   └── BINARY(*) @12:20
+        │       ├── CAST @12:9
+        │       │   ├── TYPE_NAME @12:10
+        │       │   │   ├── SPECS @12:10
+        │       │   │   │   └── TYPENAME int16x8 @12:10
+        │       │   │   └── DECLARATOR @12:17
+        │       │   └── NAME x @12:18
+        │       └── CAST @12:22
+        │           ├── TYPE_NAME @12:23
+        │           │   ├── SPECS @12:23
+        │           │   │   └── TYPENAME int16x8 @12:23
+        │           │   └── DECLARATOR @12:30
+        │           └── NAME b @12:31
+        ├── DECL @13:5
+        │   ├── NONE
+        │   ├── SPECS @13:5
+        │   │   └── TYPENAME int32x4 @13:5
+        │   └── INIT_DECL @13:13
+        │       ├── DECLARATOR q @13:13
+        │       │   ├── PTR @13:14
+        │       │   └── ARRAY @13:17
+        │       │       └── INT 3 @13:18
+        │       └── NONE
+        └── RETURN @14:5
+            └── NAME lane @14:12
+exit 0

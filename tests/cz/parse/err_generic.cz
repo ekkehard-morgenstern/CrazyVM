@@ -1,0 +1,5 @@
+// Generic declarations: syntax errors.
+generic T max(T a, T b);
+generic[] T f(T a);
+generic[T max(T a);
+generic[1] void g(void);

@@ -1,0 +1,22 @@
+tests/cz/sema/err_decl.cz:2:6: error: variable 'v' has type void
+tests/cz/sema/err_decl.cz:3:10: error: an array size must be positive, not 0
+tests/cz/sema/err_decl.cz:4:12: error: an array size must be positive, not -1
+tests/cz/sema/err_decl.cz:5:12: error: an array size must be an integer, not 'float64'
+tests/cz/sema/err_decl.cz:6:7: error: the array 'aunk' needs a size or an initializer
+tests/cz/sema/err_decl.cz:7:11: error: 'not_declared' is not declared
+tests/cz/sema/err_decl.cz:8:28: error: duplicate member 'x'
+tests/cz/sema/err_decl.cz:9:18: error: member 'v' has incomplete type 'void'
+tests/cz/sema/err_decl.cz:10:23: error: member 'self' has incomplete type 'struct s3'
+tests/cz/sema/err_decl.cz:11:18: error: member 'a' has incomplete type 'int32[]'
+tests/cz/sema/err_decl.cz:12:23: error: the width 40 does not fit 'int32'
+tests/cz/sema/err_decl.cz:13:21: error: a bit-field must have an integer type, not 'float32'
+tests/cz/sema/err_decl.cz:14:27: error: a named bit-field cannot have width 0
+tests/cz/sema/err_decl.cz:15:24: warning: this declaration declares no member
+tests/cz/sema/err_decl.cz:16:1: error: a struct needs at least one member
+tests/cz/sema/err_decl.cz:17:14: error: redeclaration of 'A'
+tests/cz/sema/err_decl.cz:18:15: error: an enumerator value must be an integer, not 'float64'
+tests/cz/sema/err_decl.cz:19:15: error: 'not_declared' is not declared
+tests/cz/sema/err_decl.cz:20:1: error: redefinition of 'enum e1'
+tests/cz/sema/err_decl.cz:21:27: error: 's1' is a struct, not a union
+tests/cz/sema/err_decl.cz:23:7: error: redefinition of 'dup'
+exit 1

@@ -1,0 +1,32 @@
+file tests/cz/lex/strings.cz
+2:1 string "plaintab\x09herequotes \" and \\ and '" (33 bytes)
+3:1 punct ;
+4:1 string "\x0A\x09\x0D\x0C\x0B\x07\x08\x1B" (8 bytes)
+4:20 punct ;
+5:1 string "nul\x00inside\x00" (11 bytes)
+5:17 punct ;
+6:1 string "\x00\x7F\x80\xFF" (4 bytes)
+6:20 punct ;
+7:1 string "h\xC3\xA9llo w\xF0\x9F\x98\x80rld" (15 bytes)
+7:24 punct ;
+8:1 string "h\xC3\xA9llo \xF0\x9F\x98\x80 \xE6\x97\xA5\xE6\x9C\xAC" (18 bytes)
+8:14 punct ;
+9:1 string "joined acrossthree literals" (27 bytes)
+12:15 punct ;
+13:1 string "\x007" (2 bytes)
+13:10 punct ;
+15:1 char 'a' = U+0061
+15:5 char '\'' = U+0027
+15:10 char '"' = U+0022
+15:14 char '\\' = U+005C
+15:19 char '\n' = U+000A
+15:24 char '\0' = U+0000
+15:29 char '\x41' = U+0041
+15:36 char '\xff' = U+00FF
+15:43 char '\u20AC' = U+20AC
+15:52 char '\U0010FFFF' = U+10FFFF
+15:65 char 'é' = U+00E9
+15:69 char '€' = U+20AC
+15:73 char '😀' = U+1F600
+16:1 eof
+exit 0

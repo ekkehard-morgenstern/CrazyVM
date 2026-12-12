@@ -1,0 +1,4 @@
+tests/cz/lex/utf8_err.cz:3:9: error: invalid UTF-8 (byte 0xFF)
+file tests/cz/lex/utf8_err.cz
+3:9 eof
+exit 1

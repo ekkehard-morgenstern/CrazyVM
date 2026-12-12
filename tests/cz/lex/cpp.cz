@@ -1,0 +1,11 @@
+// cpp: run through "cpp -undef -nostdinc" first
+#include "cpp_inc.h"
+#define SQUARE(x) ((x) * (x))
+#define GREETING "hello from " "cpp"
+int main(void) {
+    return SQUARE(LIMIT)
+        + sizeof GREETING;
+}
+#if defined(__CZ__)
+not_taken
+#endif

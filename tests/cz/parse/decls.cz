@@ -1,0 +1,58 @@
+// Declarations: specifiers, declarators, type names, struct/union/enum,
+// attributes, initializers, imports, and which identifiers name types.
+#pragma cvm profile sandbox
+import "inc/types.cz";
+import "inc/types.cz";                     // the second import does nothing
+;
+static_assert(sizeof(int32) == 4, "int32 is 4 bytes");
+static_assert(1);
+
+typedef int32 T;
+typedef struct point { float64 x, y; } point, *point_ptr;
+typedef union { uint32 u; float32 f; } bits;
+typedef enum colour { RED, GREEN = 2, BLUE, } colour;
+enum { ONE = 1 };
+struct list;
+struct list { struct list *next; T value; u64 big; pair both; };
+
+struct flags {
+    uint32 a : 1, b : 3;
+    uint32 : 4;
+    union { int32 i; float32 f; };
+    static_assert(sizeof(int32) == 4);
+    const volatile char *restrict name;
+};
+
+extern "env" int64 write(int32 fd, const char *buf, usize n);
+extern int counter;
+static const unsigned long limit = 10, *plimit = &limit;
+[[export("cz_main"), entry]] [[may_trap]] int main(void);
+inline static int square(int x) { return x * x; }
+
+int (*handler)(int, char *);
+int *(*table[4])(void);
+void (*signal(int sig, void (*fn)(int)))(int);
+char *const *argv_like;
+int matrix[3][4];
+int open_array[];
+void unnamed([[noalias]] int, T *, int [8], int (*)(void), point);
+void shadow(T T);
+void nested(int ((x)), int (*(y))[2]);
+
+int32 primes[] = { 2, 3, 5, 7, };
+point origin = { .x = 0, .y = 0 };
+int grid[2][2] = { [0][1] = 1, [1] = { 2, 3 } };
+point corners[2] = { [1].x = 1.5, {} };
+string greeting = "hello";
+[[align(16)]] uint8 buffer[64];
+
+void scopes(void) {
+    T T;
+    T = 1;
+    {
+        typedef float32 F;
+        F value = 1.5f;
+    }
+    int F = 2;
+    F = F * 2;
+}

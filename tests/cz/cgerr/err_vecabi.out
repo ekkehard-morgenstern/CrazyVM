@@ -1,0 +1,4 @@
+tests/cz/cgerr/err_vecabi.cz:2:22: error: the import 'hv' has a vector in its signature: the host's calling interface has no 128-bit values
+tests/cz/cgerr/err_vecabi.cz:4:20: error: 'ex' is exported and has a vector in its signature: the host's calling interface has no 128-bit values
+tests/cz/cgerr/err_vecabi.cz:5:18: error: 'ex2' is exported and has a vector in its signature: the host's calling interface has no 128-bit values
+exit 1

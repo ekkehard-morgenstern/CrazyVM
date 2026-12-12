@@ -1,0 +1,6 @@
+// imported by imports.cz
+typedef struct vec { float64 x, y; } vec;
+enum { SHAPE_MAX = 16 };
+float64 dot(vec a, vec b);
+static int32 hidden_counter = 3;
+const int32 shared_limit = 100;

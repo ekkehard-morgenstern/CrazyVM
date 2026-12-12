@@ -1,0 +1,100 @@
+tests/cz/parse/err_decl.cz:1:9: error: expected an expression, found ';'
+tests/cz/parse/err_decl.cz:3:1: error: expected ';' after the declaration, found 'int'
+tests/cz/parse/err_decl.cz:4:16: error: expected ';' after the member declaration, found '}'
+tests/cz/parse/err_decl.cz:5:7: error: an enum needs at least one enumerator
+tests/cz/parse/err_decl.cz:6:1: error: unknown type name 'unknown_t'
+tests/cz/parse/err_decl.cz:7:8: error: unknown type name 'mystery'
+tests/cz/parse/err_decl.cz:8:14: error: expected a type, found identifier 'b'
+tests/cz/parse/err_decl.cz:10:11: error: expected ';' after the declaration, found 'int'
+tests/cz/parse/err_decl.cz:11:1: error: unexpected '}'
+UNIT tests/cz/parse/err_decl.cz
+├── DECL @1:1
+│   ├── NONE
+│   ├── SPECS @1:1
+│   │   └── SPEC int @1:1
+│   └── INIT_DECL @1:5
+│       ├── DECLARATOR x @1:5
+│       └── ERROR @1:9
+├── DECL @2:1
+│   ├── NONE
+│   ├── SPECS @2:1
+│   │   └── SPEC int @2:1
+│   └── INIT_DECL @2:5
+│       ├── DECLARATOR y @2:5
+│       └── NONE
+├── DECL @4:1
+│   ├── NONE
+│   ├── SPECS @4:1
+│   │   └── STRUCT {} @4:1
+│   │       └── FIELDS @4:10
+│   │           ├── SPECS @4:10
+│   │           │   └── SPEC int @4:10
+│   │           └── FIELD @4:14
+│   │               ├── DECLARATOR a @4:14
+│   │               └── NONE
+│   └── INIT_DECL @4:18
+│       ├── DECLARATOR s @4:18
+│       └── NONE
+├── DECL @5:1
+│   ├── NONE
+│   ├── SPECS @5:1
+│   │   └── ENUM {} @5:1
+│   └── INIT_DECL @5:9
+│       ├── DECLARATOR e @5:9
+│       └── NONE
+├── DECL @6:1
+│   ├── NONE
+│   ├── SPECS @6:1
+│   │   └── TYPENAME unknown_t @6:1
+│   └── INIT_DECL @6:11
+│       ├── DECLARATOR w @6:11
+│       └── NONE
+├── DECL @7:1
+│   ├── NONE
+│   ├── SPECS @7:1
+│   │   ├── SPEC static @7:1
+│   │   └── TYPENAME mystery @7:8
+│   └── INIT_DECL @7:16
+│       ├── DECLARATOR v @7:16
+│       └── NONE
+├── DECL @8:1
+│   ├── NONE
+│   ├── SPECS @8:1
+│   │   └── SPEC int @8:1
+│   └── INIT_DECL @8:5
+│       ├── DECLARATOR f @8:5
+│       │   └── FUNCTION @8:6
+│       │       ├── PARAM @8:7
+│       │       │   ├── NONE
+│       │       │   ├── SPECS @8:7
+│       │       │   │   └── SPEC int @8:7
+│       │       │   └── DECLARATOR a @8:11
+│       │       └── PARAM @8:14
+│       │           ├── NONE
+│       │           ├── SPECS @8:14
+│       │           └── DECLARATOR b @8:14
+│       └── NONE
+├── FUNC @9:1
+│   ├── NONE
+│   ├── SPECS @9:1
+│   │   └── SPEC int @9:1
+│   ├── DECLARATOR g @9:5
+│   │   └── FUNCTION @9:6
+│   └── BLOCK @9:13
+│       └── RETURN @9:15
+│           └── INT 1 @9:22
+├── DECL @10:1
+│   ├── NONE
+│   ├── SPECS @10:1
+│   │   └── SPEC int @10:1
+│   └── INIT_DECL @10:5
+│       ├── DECLARATOR h @10:5
+│       └── INT 1 @10:9
+└── DECL @12:1
+    ├── NONE
+    ├── SPECS @12:1
+    │   └── SPEC int @12:1
+    └── INIT_DECL @12:5
+        ├── DECLARATOR ok @12:5
+        └── INT 1 @12:10
+exit 1

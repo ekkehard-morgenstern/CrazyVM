@@ -1,0 +1,3 @@
+// imported by decls.cz; imports a file next to itself
+import "more.cz";
+typedef uint64 u64;

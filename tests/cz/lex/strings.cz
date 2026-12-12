@@ -1,0 +1,15 @@
+// string literals: escapes, UTF-8, binary-safe, joining
+"" "plain" "tab\there" "quotes \" and \\ and \'"
+;
+"\n\t\r\f\v\a\b\e" ;
+"nul\0inside\0" ;
+"\x00\x7f\x80\xFF" ;
+"héllo w\U0001F600rld" ;
+"héllo 😀 日本" ;
+"joined " "across"
+  /* a comment between */ "three"
+  // and a line comment
+  " literals" ;
+"\0" "7" ;
+// character constants: one code point each
+'a' '\'' '"' '\\' '\n' '\0' '\x41' '\xff' '\u20AC' '\U0010FFFF' 'é' '€' '😀'

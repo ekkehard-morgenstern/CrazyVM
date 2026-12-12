@@ -1,0 +1,22 @@
+file tests/cz/lex/directives.cz
+1:1 pragma "cvm memory 16, 256"
+2:3 pragma "cvm flags deterministic auto_poll"
+3:1 pragma ""
+4:1 ident a
+file other.cz
+100:1 ident b
+200:1 ident c
+file esc\aped "name".cz
+7:1 ident d
+7:3 string "joined across a line marker, as in C" (36 bytes)
+file directives.cz
+20:1 ident e
+20:3 string "before" (6 bytes)
+21:1 pragma "between"
+22:1 string "after" (5 bytes)
+23:1 pragma "cvm stack 256"
+24:1 pragma "a   b  c"
+25:1 pragma "note \"a // in quotes\" and \"\\\"/*\\\"\" stay"
+26:1 pragma "don't hide"
+27:1 eof
+exit 0

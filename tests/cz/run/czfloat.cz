@@ -1,0 +1,276 @@
+// Floating point: arithmetic, conversions, comparisons, memory, calls (milestone 5).
+// Results are integers (float values are scaled and truncated) so the host compiler can check them.
+
+float64 g_d = 2.5;
+float32 g_f = 1.25;
+float64 g_arr[4] = { 1.5, 2.5, 3.5, 4.5 };
+struct V { float64 x; float32 y; int32 n; };
+struct V g_v = { 0.5, 0.25, 7 };
+
+static int64 q(float64 x) { return (int64)(x * 1024.0); }
+static int64 qf(float32 x) { return (int64)(x * 1024.0f); }
+
+[[export]] int64 arith(int32 a, int32 b) {
+    float64 x = a, y = b;
+    return q(x + y) * 3 + q(x - y) + q(x * y) + q(x / (y + 0.5)) + q(-x);
+}
+
+[[export]] int64 arith32(int32 a, int32 b) {
+    float32 x = (float32)a, y = (float32)b;
+    float32 z = x * y + x / (y + 1.0f) - 2.0f;
+    return qf(z) + qf(-z) * 2 + qf(x + y);
+}
+
+[[export]] int64 mixed(int32 a, int64 b, uint8 c, int8 d) {
+    float64 x = a;
+    x += b;
+    x -= c;
+    x *= d;
+    float32 f = (float32)x;
+    f /= 3;
+    return q(x) + qf(f);
+}
+
+[[export]] int64 conv_from_int(int64 v) {
+    float64 a = (int8)v, b = (uint8)v, c = (int16)v, d = (uint16)v, e = (int32)v, f = (uint32)v, g = v, h = (uint64)v;
+    return q(a) + q(b) * 3 + q(c) * 5 + q(d) * 7 + q(e) * 11 + (int64)(f / 4096.0) + (int64)(g / 8192.0) + (int64)(h / 16384.0);
+}
+
+[[export]] int64 conv_to_int(int32 a, int32 b) {
+    float64 x = a / 7.0 + b;
+    float64 n = -x;
+    return (int64)x + (int64)n * 3 + (int32)x * 5 + (uint32)x * 7 + (int8)(x / 100.0) * 11 + (uint8)(x / 300.0) * 13;
+}
+
+[[export]] int32 cmp(int32 a, int32 b) {
+    float64 x = a, y = b;
+    int32 r = 0;
+    if (x < y) r |= 1;
+    if (x <= y) r |= 2;
+    if (x > y) r |= 4;
+    if (x >= y) r |= 8;
+    if (x == y) r |= 16;
+    if (x != y) r |= 32;
+    float64 nan = 0.0 / (x - x);
+    if (nan == nan) r |= 64;
+    if (nan != nan) r |= 128;
+    if (nan < y) r |= 256;
+    if (!(nan >= y)) r |= 512;
+    r |= (x < y) << 10;
+    r |= (x != y) << 11;
+    return r;
+}
+
+[[export]] int32 truth(int32 a) {
+    float64 x = a * 0.5, z = 0.0;
+    int32 r = 0;
+    if (x) r |= 1;
+    if (!x) r |= 2;
+    if (x && a) r |= 4;
+    if (z || x) r |= 8;
+    if (z && x) r |= 16;
+    r |= (bool)x << 5;
+    r |= !x << 6;
+    r |= (x ? 3 : 4) << 7;
+    return r;
+}
+
+[[export]] int64 incdec(int32 n) {
+    float64 x = 1.0;
+    float32 y = 10.0f;
+    int64 r = 0;
+    for (int32 i = 0; i < n; i++) {
+        r += q(x++) + q(++x) + qf(y--) + qf(--y);
+        x += 0.25;
+        y *= 1.5f;
+    }
+    return r + q(x) + qf(y);
+}
+
+[[export]] int64 intcompound(int32 a) {
+    int32 i = a;
+    int64 l = a * 3;
+    uint8 u = 200;
+    i += 2.7;
+    l *= 1.5;
+    u += 10.9;
+    i -= 0.4;
+    return i * 1000 + l + u;
+}
+
+[[export]] int64 cond(int32 a) {
+    float64 x = a > 5 ? a * 0.5 : a * 2.5;
+    float32 y = a & 1 ? 1.5f : 2.5f;
+    return q(x) + qf(y) + q(a < 0 ? -1.0 : 1.0);
+}
+
+[[export]] int64 memory(int32 i) {
+    float64 loc[3] = { 0.25, 0.5, 0.75 };
+    float64 s = 0;
+    for (int32 k = 0; k < 4; k++) s += g_arr[k] * (k + 1);
+    loc[i % 3] += g_d;
+    g_d += 1.0;
+    g_f *= 2;
+    g_v.x += g_v.n;
+    g_v.y -= 0.125f;
+    g_v.n++;
+    struct V *p = &g_v;
+    p->x *= 2.0;
+    return q(s) + q(loc[0]) + q(loc[1]) * 3 + q(loc[2]) * 5 + q(g_d) + qf(g_f) + q(g_v.x) + qf(g_v.y) + g_v.n;
+}
+
+static float64 half(float64 x) { return x / 2; }
+static float32 inc32(float32 x) { return x + 1; }
+static float64 sum9(float64 a, float64 b, float64 c, float64 d, float64 e, float64 f, float64 g, float64 h, float64 i, float64 j) {
+    return a + b * 2 + c * 3 + d * 4 + e * 5 + f * 6 + g * 7 + h * 8 + i * 9 + j * 10;
+}
+static float64 mix(int32 a, float64 b, int64 c, float64 d, int8 e, float32 f, int32 g, int32 h, int32 i, int32 j, float64 k) {
+    return a + b * 2 + c * 3 + d * 4 + e * 5 + f * 6 + g * 7 + h * 8 + i * 9 + j * 10 + k * 11;
+}
+static int64 fact_rec(int32 n, float64 acc) { return n <= 1 ? q(acc) : fact_rec(n - 1, acc * n); }
+
+[[export]] int64 calls(int32 a) {
+    float64 x = a;
+    int64 r = q(half(x)) + qf(inc32((float32)x));
+    r += q(sum9(x, x + 1, x + 2, x + 3, x + 4, x + 5, x + 6, x + 7, x + 8, x + 9)) / 16;
+    r += q(mix(a, x, a + 1, x + 1, (int8)a, (float32)x, 7, 8, 9, 10, x + 2)) / 16;
+    r += q(half(half(x) + half(x + 2)) + sum9(1, 2, 3, 4, 5, 6, 7, 8, 9, x));
+    r += fact_rec(a & 7, 1.0);
+    return r;
+}
+
+[[export]] int64 spill(int32 a) {
+    float64 v0 = a, v1 = a + 1, v2 = a + 2, v3 = a + 3, v4 = a + 4, v5 = a + 5, v6 = a + 6, v7 = a + 7, v8 = a + 8, v9 = a + 9;
+    float64 r = ((v0 * v1 + v2 * v3) * (v4 * v5 + v6 * v7)) / ((v8 + v9) * (v0 + v1 + v2 + half(v3 + v4 + v5 + v6 + v7)) + 1.0);
+    r += (v0 + (v1 + (v2 + (v3 + (v4 + (v5 + (v6 + (v7 + (v8 + (v9 + half(v0))))))))))) * half(half(v9));
+    return q(r);
+}
+
+typedef float64 (*fn1)(float64);
+static float64 twice(float64 x) { return x * 2; }
+static float64 neg(float64 x) { return -x; }
+
+[[export]] int64 fptr(int32 a) {
+    fn1 t[2] = { twice, neg };
+    float64 x = a;
+    for (int32 i = 0; i < 3; i++) x = t[i & 1](x) + 0.5;
+    return q(x);
+}
+
+[[export]] int64 loops(int32 n) {
+    float64 s = 0, p = 1;
+    for (float64 x = 0; x < n; x += 0.5) { s += x; p *= 1.01; }
+    int32 k = 0;
+    while (s > 1.0) { s /= 2; k++; }
+    return q(s) + q(p) + k;
+}
+
+[[export]] int64 constants(int32 a) {
+    float64 big = 1e10, small = 1e-5, third = 1.0 / 3.0;
+    return (int64)(big / 1e5) + (int64)(small * 1e9) + q(third) + q(a * 0.1) + (int64)(2.0 * 3.5 + 1.0);
+}
+//! call arith(3, 4) => 30378
+//! call arith32(3, 4) => -3686
+//! call cmp(3, 4) => 3747
+//! call arith(-5, 7) => -37546
+//! call arith32(-5, 7) => 40576
+//! call cmp(-5, 7) => 3747
+//! call arith(100, -3) => -47104
+//! call arith32(100, -3) => 459776
+//! call cmp(100, -3) => 2732
+//! call arith(2147483647, 2) => 11874725578547
+//! call arith32(2147483647, 2) => -2932030832640
+//! call cmp(2147483647, 2) => 2732
+//! call arith(-2147483647, 1) => -10262108519082
+//! call arith32(-2147483647, 1) => 1099511627776
+//! call cmp(-2147483647, 1) => 3747
+//! call arith(7, 7) => 86971
+//! call arith32(7, 7) => -34688
+//! call cmp(7, 7) => 666
+//! call arith(1, -1) => -2048
+//! call cmp(1, -1) => 2732
+//! call conv_to_int(0, 0) => 0
+//! call conv_to_int(0, 1) => 10
+//! call conv_to_int(0, -77) => -231
+//! call conv_to_int(1, 0) => 0
+//! call conv_to_int(1, 1) => 10
+//! call conv_to_int(1, -77) => -228
+//! call conv_to_int(-1, 0) => 0
+//! call conv_to_int(-1, 1) => 0
+//! call conv_to_int(-1, -77) => -231
+//! call conv_to_int(5, 0) => 0
+//! call conv_to_int(5, 1) => 10
+//! call conv_to_int(5, -77) => -228
+//! call conv_to_int(-9, 0) => -3
+//! call conv_to_int(-9, 1) => 0
+//! call conv_to_int(-9, -77) => -234
+//! call conv_to_int(100, 0) => 140
+//! call conv_to_int(100, 1) => 150
+//! call conv_to_int(100, -77) => -186
+//! call conv_to_int(12345, 0) => 17882
+//! call conv_to_int(12345, 1) => 17892
+//! call conv_to_int(12345, -77) => 17101
+//! call mixed(1, 2, 3, 4) => 0
+//! call mixed(-5, 1000000000000, 255, -128) => -174762666453630976
+//! call mixed(0, 0, 0, 0) => 0
+//! call mixed(17, -3, 200, 127) => -32251904
+//! call conv_from_int(0) => 0
+//! call conv_from_int(1) => 27648
+//! call conv_from_int(-1) => 1125900378412031
+//! call conv_from_int(127) => 3511296
+//! call conv_from_int(128) => 3276800
+//! call conv_from_int(255) => 6788096
+//! call conv_from_int(256) => 6029312
+//! call conv_from_int(65535) => 1208718361
+//! call conv_from_int(65536) => 738197532
+//! call conv_from_int(-32768) => 1125899605901298
+//! call conv_from_int(2147483647) => 24189727249405
+//! call conv_from_int(-2147483648) => 1101710651162624
+//! call conv_from_int(4294967295) => 472355837
+//! call conv_from_int(1234567890123) => 21540120959860
+//! call conv_from_int(-1234567890123) => 1104360257479818
+//! call truth(0) => 578
+//! call truth(1) => 429
+//! call truth(2) => 429
+//! call truth(-3) => 429
+//! call truth(10) => 429
+//! call incdec(0) => 11264
+//! call incdec(1) => 38144
+//! call incdec(2) => 74752
+//! call incdec(5) => 275584
+//! call incdec(9) => 1093752
+//! call intcompound(0) => 1210
+//! call intcompound(1) => 2214
+//! call intcompound(-4) => -808
+//! call intcompound(7) => 8241
+//! call intcompound(100) => 101660
+//! call cond(-3) => -7168
+//! call cond(0) => 3584
+//! call cond(5) => 15360
+//! call cond(6) => 6656
+//! call cond(9) => 7168
+//! call memory(0) => 65672
+//! call memory(1) => 109065
+//! call memory(2) => 192906
+//! call calls(0) => 336192
+//! call spill(0) => 105120
+//! call fptr(0) => 512
+//! call calls(1) => 354048
+//! call spill(1) => 145162
+//! call fptr(1) => -3584
+//! call calls(3) => 394880
+//! call spill(3) => 243527
+//! call fptr(3) => -11776
+//! call calls(9) => 496896
+//! call spill(9) => 684965
+//! call fptr(9) => -36352
+//! call calls(25) => 782592
+//! call spill(25) => 2937970
+//! call fptr(25) => -101888
+//! call loops(0) => 1024
+//! call loops(1) => 1556
+//! call loops(3) => 2049
+//! call loops(10) => 2016
+//! call loops(40) => 3070
+//! call constants(7) => 111065
+//! call constants(-1) => 110247

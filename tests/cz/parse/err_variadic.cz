@@ -1,0 +1,4 @@
+// "..." belongs to the last parameter and needs a parameter before it.
+void a(int32 x..., int32 y);
+void b(...);
+void c(int32 x ... ...);

@@ -1,0 +1,572 @@
+UNIT tests/cz/parse/decls.cz
+├── PRAGMA "cvm profile sandbox" @3:1
+├── IMPORT "inc/types.cz" @4:1
+│   └── UNIT tests/cz/parse/inc/types.cz
+│       ├── IMPORT "more.cz" @2:1
+│       │   └── UNIT tests/cz/parse/inc/more.cz
+│       │       └── DECL @1:1
+│       │           ├── NONE
+│       │           ├── SPECS @1:1
+│       │           │   ├── SPEC typedef @1:1
+│       │           │   └── STRUCT pair {} @1:9
+│       │           │       └── FIELDS @1:23
+│       │           │           ├── SPECS @1:23
+│       │           │           │   └── SPEC int64 @1:23
+│       │           │           ├── FIELD @1:29
+│       │           │           │   ├── DECLARATOR a @1:29
+│       │           │           │   └── NONE
+│       │           │           └── FIELD @1:32
+│       │           │               ├── DECLARATOR b @1:32
+│       │           │               └── NONE
+│       │           └── INIT_DECL @1:37
+│       │               ├── DECLARATOR pair @1:37
+│       │               └── NONE
+│       └── DECL @3:1
+│           ├── NONE
+│           ├── SPECS @3:1
+│           │   ├── SPEC typedef @3:1
+│           │   └── SPEC uint64 @3:9
+│           └── INIT_DECL @3:16
+│               ├── DECLARATOR u64 @3:16
+│               └── NONE
+├── IMPORT "inc/types.cz" @5:1
+│   └── NONE
+├── STATIC_ASSERT @7:1
+│   ├── BINARY(==) @7:29
+│   │   ├── SIZEOF @7:15
+│   │   │   └── TYPE_NAME @7:22
+│   │   │       ├── SPECS @7:22
+│   │   │       │   └── SPEC int32 @7:22
+│   │   │       └── DECLARATOR @7:27
+│   │   └── INT 4 @7:32
+│   └── STRING "int32 is 4 bytes" @7:35
+├── STATIC_ASSERT @8:1
+│   ├── INT 1 @8:15
+│   └── NONE
+├── DECL @10:1
+│   ├── NONE
+│   ├── SPECS @10:1
+│   │   ├── SPEC typedef @10:1
+│   │   └── SPEC int32 @10:9
+│   └── INIT_DECL @10:15
+│       ├── DECLARATOR T @10:15
+│       └── NONE
+├── DECL @11:1
+│   ├── NONE
+│   ├── SPECS @11:1
+│   │   ├── SPEC typedef @11:1
+│   │   └── STRUCT point {} @11:9
+│   │       └── FIELDS @11:24
+│   │           ├── SPECS @11:24
+│   │           │   └── SPEC float64 @11:24
+│   │           ├── FIELD @11:32
+│   │           │   ├── DECLARATOR x @11:32
+│   │           │   └── NONE
+│   │           └── FIELD @11:35
+│   │               ├── DECLARATOR y @11:35
+│   │               └── NONE
+│   ├── INIT_DECL @11:40
+│   │   ├── DECLARATOR point @11:40
+│   │   └── NONE
+│   └── INIT_DECL @11:47
+│       ├── DECLARATOR point_ptr @11:47
+│       │   └── PTR @11:47
+│       └── NONE
+├── DECL @12:1
+│   ├── NONE
+│   ├── SPECS @12:1
+│   │   ├── SPEC typedef @12:1
+│   │   └── UNION {} @12:9
+│   │       ├── FIELDS @12:17
+│   │       │   ├── SPECS @12:17
+│   │       │   │   └── SPEC uint32 @12:17
+│   │       │   └── FIELD @12:24
+│   │       │       ├── DECLARATOR u @12:24
+│   │       │       └── NONE
+│   │       └── FIELDS @12:27
+│   │           ├── SPECS @12:27
+│   │           │   └── SPEC float32 @12:27
+│   │           └── FIELD @12:35
+│   │               ├── DECLARATOR f @12:35
+│   │               └── NONE
+│   └── INIT_DECL @12:40
+│       ├── DECLARATOR bits @12:40
+│       └── NONE
+├── DECL @13:1
+│   ├── NONE
+│   ├── SPECS @13:1
+│   │   ├── SPEC typedef @13:1
+│   │   └── ENUM colour {} @13:9
+│   │       ├── ENUMERATOR RED @13:23
+│   │       │   └── NONE
+│   │       ├── ENUMERATOR GREEN @13:28
+│   │       │   └── INT 2 @13:36
+│   │       └── ENUMERATOR BLUE @13:39
+│   │           └── NONE
+│   └── INIT_DECL @13:47
+│       ├── DECLARATOR colour @13:47
+│       └── NONE
+├── DECL @14:1
+│   ├── NONE
+│   └── SPECS @14:1
+│       └── ENUM {} @14:1
+│           └── ENUMERATOR ONE @14:8
+│               └── INT 1 @14:14
+├── DECL @15:1
+│   ├── NONE
+│   └── SPECS @15:1
+│       └── STRUCT list @15:1
+├── DECL @16:1
+│   ├── NONE
+│   └── SPECS @16:1
+│       └── STRUCT list {} @16:1
+│           ├── FIELDS @16:15
+│           │   ├── SPECS @16:15
+│           │   │   └── STRUCT list @16:15
+│           │   └── FIELD @16:27
+│           │       ├── DECLARATOR next @16:27
+│           │       │   └── PTR @16:27
+│           │       └── NONE
+│           ├── FIELDS @16:34
+│           │   ├── SPECS @16:34
+│           │   │   └── TYPENAME T @16:34
+│           │   └── FIELD @16:36
+│           │       ├── DECLARATOR value @16:36
+│           │       └── NONE
+│           ├── FIELDS @16:43
+│           │   ├── SPECS @16:43
+│           │   │   └── TYPENAME u64 @16:43
+│           │   └── FIELD @16:47
+│           │       ├── DECLARATOR big @16:47
+│           │       └── NONE
+│           └── FIELDS @16:52
+│               ├── SPECS @16:52
+│               │   └── TYPENAME pair @16:52
+│               └── FIELD @16:57
+│                   ├── DECLARATOR both @16:57
+│                   └── NONE
+├── DECL @18:1
+│   ├── NONE
+│   └── SPECS @18:1
+│       └── STRUCT flags {} @18:1
+│           ├── FIELDS @19:5
+│           │   ├── SPECS @19:5
+│           │   │   └── SPEC uint32 @19:5
+│           │   ├── FIELD @19:12
+│           │   │   ├── DECLARATOR a @19:12
+│           │   │   └── INT 1 @19:16
+│           │   └── FIELD @19:19
+│           │       ├── DECLARATOR b @19:19
+│           │       └── INT 3 @19:23
+│           ├── FIELDS @20:5
+│           │   ├── SPECS @20:5
+│           │   │   └── SPEC uint32 @20:5
+│           │   └── FIELD @20:12
+│           │       ├── NONE
+│           │       └── INT 4 @20:14
+│           ├── FIELDS @21:5
+│           │   └── SPECS @21:5
+│           │       └── UNION {} @21:5
+│           │           ├── FIELDS @21:13
+│           │           │   ├── SPECS @21:13
+│           │           │   │   └── SPEC int32 @21:13
+│           │           │   └── FIELD @21:19
+│           │           │       ├── DECLARATOR i @21:19
+│           │           │       └── NONE
+│           │           └── FIELDS @21:22
+│           │               ├── SPECS @21:22
+│           │               │   └── SPEC float32 @21:22
+│           │               └── FIELD @21:30
+│           │                   ├── DECLARATOR f @21:30
+│           │                   └── NONE
+│           ├── STATIC_ASSERT @22:5
+│           │   ├── BINARY(==) @22:33
+│           │   │   ├── SIZEOF @22:19
+│           │   │   │   └── TYPE_NAME @22:26
+│           │   │   │       ├── SPECS @22:26
+│           │   │   │       │   └── SPEC int32 @22:26
+│           │   │   │       └── DECLARATOR @22:31
+│           │   │   └── INT 4 @22:36
+│           │   └── NONE
+│           └── FIELDS @23:5
+│               ├── SPECS @23:5
+│               │   ├── SPEC const @23:5
+│               │   ├── SPEC volatile @23:11
+│               │   └── SPEC char @23:20
+│               └── FIELD @23:25
+│                   ├── DECLARATOR name @23:25
+│                   │   └── PTR restrict @23:25
+│                   └── NONE
+├── DECL @26:1
+│   ├── NONE
+│   ├── SPECS @26:1
+│   │   ├── SPEC extern "env" @26:1
+│   │   └── SPEC int64 @26:14
+│   └── INIT_DECL @26:20
+│       ├── DECLARATOR write @26:20
+│       │   └── FUNCTION @26:25
+│       │       ├── PARAM @26:26
+│       │       │   ├── NONE
+│       │       │   ├── SPECS @26:26
+│       │       │   │   └── SPEC int32 @26:26
+│       │       │   └── DECLARATOR fd @26:32
+│       │       ├── PARAM @26:36
+│       │       │   ├── NONE
+│       │       │   ├── SPECS @26:36
+│       │       │   │   ├── SPEC const @26:36
+│       │       │   │   └── SPEC char @26:42
+│       │       │   └── DECLARATOR buf @26:47
+│       │       │       └── PTR @26:47
+│       │       └── PARAM @26:53
+│       │           ├── NONE
+│       │           ├── SPECS @26:53
+│       │           │   └── SPEC usize @26:53
+│       │           └── DECLARATOR n @26:59
+│       └── NONE
+├── DECL @27:1
+│   ├── NONE
+│   ├── SPECS @27:1
+│   │   ├── SPEC extern @27:1
+│   │   └── SPEC int @27:8
+│   └── INIT_DECL @27:12
+│       ├── DECLARATOR counter @27:12
+│       └── NONE
+├── DECL @28:1
+│   ├── NONE
+│   ├── SPECS @28:1
+│   │   ├── SPEC static @28:1
+│   │   ├── SPEC const @28:8
+│   │   ├── SPEC unsigned @28:14
+│   │   └── SPEC long @28:23
+│   ├── INIT_DECL @28:28
+│   │   ├── DECLARATOR limit @28:28
+│   │   └── INT 10 @28:36
+│   └── INIT_DECL @28:40
+│       ├── DECLARATOR plimit @28:40
+│       │   └── PTR @28:40
+│       └── UNARY(&) @28:50
+│           └── NAME limit @28:51
+├── DECL @29:1
+│   ├── ATTRS @29:1
+│   │   ├── ATTR export @29:3
+│   │   │   └── STRING "cz_main" @29:10
+│   │   ├── ATTR entry @29:22
+│   │   └── ATTR may_trap @29:32
+│   ├── SPECS @29:43
+│   │   └── SPEC int @29:43
+│   └── INIT_DECL @29:47
+│       ├── DECLARATOR main @29:47
+│       │   └── FUNCTION @29:51
+│       └── NONE
+├── FUNC @30:1
+│   ├── NONE
+│   ├── SPECS @30:1
+│   │   ├── SPEC inline @30:1
+│   │   ├── SPEC static @30:8
+│   │   └── SPEC int @30:15
+│   ├── DECLARATOR square @30:19
+│   │   └── FUNCTION @30:25
+│   │       └── PARAM @30:26
+│   │           ├── NONE
+│   │           ├── SPECS @30:26
+│   │           │   └── SPEC int @30:26
+│   │           └── DECLARATOR x @30:30
+│   └── BLOCK @30:33
+│       └── RETURN @30:35
+│           └── BINARY(*) @30:44
+│               ├── NAME x @30:42
+│               └── NAME x @30:46
+├── DECL @32:1
+│   ├── NONE
+│   ├── SPECS @32:1
+│   │   └── SPEC int @32:1
+│   └── INIT_DECL @32:5
+│       ├── DECLARATOR handler @32:5
+│       │   ├── PTR @32:6
+│       │   └── FUNCTION @32:15
+│       │       ├── PARAM @32:16
+│       │       │   ├── NONE
+│       │       │   ├── SPECS @32:16
+│       │       │   │   └── SPEC int @32:16
+│       │       │   └── DECLARATOR @32:19
+│       │       └── PARAM @32:21
+│       │           ├── NONE
+│       │           ├── SPECS @32:21
+│       │           │   └── SPEC char @32:21
+│       │           └── DECLARATOR @32:26
+│       │               └── PTR @32:26
+│       └── NONE
+├── DECL @33:1
+│   ├── NONE
+│   ├── SPECS @33:1
+│   │   └── SPEC int @33:1
+│   └── INIT_DECL @33:5
+│       ├── DECLARATOR table @33:5
+│       │   ├── ARRAY @33:13
+│       │   │   └── INT 4 @33:14
+│       │   ├── PTR @33:7
+│       │   ├── FUNCTION @33:17
+│       │   └── PTR @33:5
+│       └── NONE
+├── DECL @34:1
+│   ├── NONE
+│   ├── SPECS @34:1
+│   │   └── SPEC void @34:1
+│   └── INIT_DECL @34:6
+│       ├── DECLARATOR signal @34:6
+│       │   ├── FUNCTION @34:14
+│       │   │   ├── PARAM @34:15
+│       │   │   │   ├── NONE
+│       │   │   │   ├── SPECS @34:15
+│       │   │   │   │   └── SPEC int @34:15
+│       │   │   │   └── DECLARATOR sig @34:19
+│       │   │   └── PARAM @34:24
+│       │   │       ├── NONE
+│       │   │       ├── SPECS @34:24
+│       │   │       │   └── SPEC void @34:24
+│       │   │       └── DECLARATOR fn @34:29
+│       │   │           ├── PTR @34:30
+│       │   │           └── FUNCTION @34:34
+│       │   │               └── PARAM @34:35
+│       │   │                   ├── NONE
+│       │   │                   ├── SPECS @34:35
+│       │   │                   │   └── SPEC int @34:35
+│       │   │                   └── DECLARATOR @34:38
+│       │   ├── PTR @34:7
+│       │   └── FUNCTION @34:41
+│       │       └── PARAM @34:42
+│       │           ├── NONE
+│       │           ├── SPECS @34:42
+│       │           │   └── SPEC int @34:42
+│       │           └── DECLARATOR @34:45
+│       └── NONE
+├── DECL @35:1
+│   ├── NONE
+│   ├── SPECS @35:1
+│   │   └── SPEC char @35:1
+│   └── INIT_DECL @35:6
+│       ├── DECLARATOR argv_like @35:6
+│       │   ├── PTR @35:13
+│       │   └── PTR const @35:6
+│       └── NONE
+├── DECL @36:1
+│   ├── NONE
+│   ├── SPECS @36:1
+│   │   └── SPEC int @36:1
+│   └── INIT_DECL @36:5
+│       ├── DECLARATOR matrix @36:5
+│       │   ├── ARRAY @36:11
+│       │   │   └── INT 3 @36:12
+│       │   └── ARRAY @36:14
+│       │       └── INT 4 @36:15
+│       └── NONE
+├── DECL @37:1
+│   ├── NONE
+│   ├── SPECS @37:1
+│   │   └── SPEC int @37:1
+│   └── INIT_DECL @37:5
+│       ├── DECLARATOR open_array @37:5
+│       │   └── ARRAY @37:15
+│       │       └── NONE
+│       └── NONE
+├── DECL @38:1
+│   ├── NONE
+│   ├── SPECS @38:1
+│   │   └── SPEC void @38:1
+│   └── INIT_DECL @38:6
+│       ├── DECLARATOR unnamed @38:6
+│       │   └── FUNCTION @38:13
+│       │       ├── PARAM @38:14
+│       │       │   ├── ATTRS @38:14
+│       │       │   │   └── ATTR noalias @38:16
+│       │       │   ├── SPECS @38:26
+│       │       │   │   └── SPEC int @38:26
+│       │       │   └── DECLARATOR @38:29
+│       │       ├── PARAM @38:31
+│       │       │   ├── NONE
+│       │       │   ├── SPECS @38:31
+│       │       │   │   └── TYPENAME T @38:31
+│       │       │   └── DECLARATOR @38:33
+│       │       │       └── PTR @38:33
+│       │       ├── PARAM @38:36
+│       │       │   ├── NONE
+│       │       │   ├── SPECS @38:36
+│       │       │   │   └── SPEC int @38:36
+│       │       │   └── DECLARATOR @38:40
+│       │       │       └── ARRAY @38:40
+│       │       │           └── INT 8 @38:41
+│       │       ├── PARAM @38:45
+│       │       │   ├── NONE
+│       │       │   ├── SPECS @38:45
+│       │       │   │   └── SPEC int @38:45
+│       │       │   └── DECLARATOR @38:49
+│       │       │       ├── PTR @38:50
+│       │       │       └── FUNCTION @38:52
+│       │       └── PARAM @38:60
+│       │           ├── NONE
+│       │           ├── SPECS @38:60
+│       │           │   └── TYPENAME point @38:60
+│       │           └── DECLARATOR @38:65
+│       └── NONE
+├── DECL @39:1
+│   ├── NONE
+│   ├── SPECS @39:1
+│   │   └── SPEC void @39:1
+│   └── INIT_DECL @39:6
+│       ├── DECLARATOR shadow @39:6
+│       │   └── FUNCTION @39:12
+│       │       └── PARAM @39:13
+│       │           ├── NONE
+│       │           ├── SPECS @39:13
+│       │           │   └── TYPENAME T @39:13
+│       │           └── DECLARATOR T @39:15
+│       └── NONE
+├── DECL @40:1
+│   ├── NONE
+│   ├── SPECS @40:1
+│   │   └── SPEC void @40:1
+│   └── INIT_DECL @40:6
+│       ├── DECLARATOR nested @40:6
+│       │   └── FUNCTION @40:12
+│       │       ├── PARAM @40:13
+│       │       │   ├── NONE
+│       │       │   ├── SPECS @40:13
+│       │       │   │   └── SPEC int @40:13
+│       │       │   └── DECLARATOR x @40:17
+│       │       └── PARAM @40:24
+│       │           ├── NONE
+│       │           ├── SPECS @40:24
+│       │           │   └── SPEC int @40:24
+│       │           └── DECLARATOR y @40:28
+│       │               ├── PTR @40:29
+│       │               └── ARRAY @40:34
+│       │                   └── INT 2 @40:35
+│       └── NONE
+├── DECL @42:1
+│   ├── NONE
+│   ├── SPECS @42:1
+│   │   └── SPEC int32 @42:1
+│   └── INIT_DECL @42:7
+│       ├── DECLARATOR primes @42:7
+│       │   └── ARRAY @42:13
+│       │       └── NONE
+│       └── INIT_LIST @42:18
+│           ├── INT 2 @42:20
+│           ├── INT 3 @42:23
+│           ├── INT 5 @42:26
+│           └── INT 7 @42:29
+├── DECL @43:1
+│   ├── NONE
+│   ├── SPECS @43:1
+│   │   └── TYPENAME point @43:1
+│   └── INIT_DECL @43:7
+│       ├── DECLARATOR origin @43:7
+│       └── INIT_LIST @43:16
+│           ├── DESIG_INIT @43:18
+│           │   ├── DESIG_FIELD x @43:19
+│           │   └── INT 0 @43:23
+│           └── DESIG_INIT @43:26
+│               ├── DESIG_FIELD y @43:27
+│               └── INT 0 @43:31
+├── DECL @44:1
+│   ├── NONE
+│   ├── SPECS @44:1
+│   │   └── SPEC int @44:1
+│   └── INIT_DECL @44:5
+│       ├── DECLARATOR grid @44:5
+│       │   ├── ARRAY @44:9
+│       │   │   └── INT 2 @44:10
+│       │   └── ARRAY @44:12
+│       │       └── INT 2 @44:13
+│       └── INIT_LIST @44:18
+│           ├── DESIG_INIT @44:20
+│           │   ├── DESIG_INDEX @44:20
+│           │   │   └── INT 0 @44:21
+│           │   ├── DESIG_INDEX @44:23
+│           │   │   └── INT 1 @44:24
+│           │   └── INT 1 @44:29
+│           └── DESIG_INIT @44:32
+│               ├── DESIG_INDEX @44:32
+│               │   └── INT 1 @44:33
+│               └── INIT_LIST @44:38
+│                   ├── INT 2 @44:40
+│                   └── INT 3 @44:43
+├── DECL @45:1
+│   ├── NONE
+│   ├── SPECS @45:1
+│   │   └── TYPENAME point @45:1
+│   └── INIT_DECL @45:7
+│       ├── DECLARATOR corners @45:7
+│       │   └── ARRAY @45:14
+│       │       └── INT 2 @45:15
+│       └── INIT_LIST @45:20
+│           ├── DESIG_INIT @45:22
+│           │   ├── DESIG_INDEX @45:22
+│           │   │   └── INT 1 @45:23
+│           │   ├── DESIG_FIELD x @45:26
+│           │   └── FLOAT 1.5 @45:30
+│           └── INIT_LIST @45:35
+├── DECL @46:1
+│   ├── NONE
+│   ├── SPECS @46:1
+│   │   └── SPEC string @46:1
+│   └── INIT_DECL @46:8
+│       ├── DECLARATOR greeting @46:8
+│       └── STRING "hello" @46:19
+├── DECL @47:1
+│   ├── ATTRS @47:1
+│   │   └── ATTR align @47:3
+│   │       └── INT 16 @47:9
+│   ├── SPECS @47:15
+│   │   └── SPEC uint8 @47:15
+│   └── INIT_DECL @47:21
+│       ├── DECLARATOR buffer @47:21
+│       │   └── ARRAY @47:27
+│       │       └── INT 64 @47:28
+│       └── NONE
+└── FUNC @49:1
+    ├── NONE
+    ├── SPECS @49:1
+    │   └── SPEC void @49:1
+    ├── DECLARATOR scopes @49:6
+    │   └── FUNCTION @49:12
+    └── BLOCK @49:19
+        ├── DECL @50:5
+        │   ├── NONE
+        │   ├── SPECS @50:5
+        │   │   └── TYPENAME T @50:5
+        │   └── INIT_DECL @50:7
+        │       ├── DECLARATOR T @50:7
+        │       └── NONE
+        ├── ASSIGN(=) @51:7
+        │   ├── NAME T @51:5
+        │   └── INT 1 @51:9
+        ├── BLOCK @52:5
+        │   ├── DECL @53:9
+        │   │   ├── NONE
+        │   │   ├── SPECS @53:9
+        │   │   │   ├── SPEC typedef @53:9
+        │   │   │   └── SPEC float32 @53:17
+        │   │   └── INIT_DECL @53:25
+        │   │       ├── DECLARATOR F @53:25
+        │   │       └── NONE
+        │   └── DECL @54:9
+        │       ├── NONE
+        │       ├── SPECS @54:9
+        │       │   └── TYPENAME F @54:9
+        │       └── INIT_DECL @54:11
+        │           ├── DECLARATOR value @54:11
+        │           └── FLOAT 1.5f @54:19
+        ├── DECL @56:5
+        │   ├── NONE
+        │   ├── SPECS @56:5
+        │   │   └── SPEC int @56:5
+        │   └── INIT_DECL @56:9
+        │       ├── DECLARATOR F @56:9
+        │       └── INT 2 @56:13
+        └── ASSIGN(=) @57:7
+            ├── NAME F @57:5
+            └── BINARY(*) @57:11
+                ├── NAME F @57:9
+                └── INT 2 @57:13
+exit 0

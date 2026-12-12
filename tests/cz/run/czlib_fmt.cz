@@ -1,0 +1,121 @@
+// Standard library: building and formatting strings (milestone 6). 0 means every check passed. VM-only.
+import "std.cz";
+
+static char buf[256];
+
+static bool is(string got, string want) { return got == want; }
+
+// format f with the arguments into buf
+static string fm(string f, const struct Arg *args, usize n) {
+    struct Builder b;
+    sb_init(&b, buf, sizeof buf);
+    sb_format(&b, f, args, n);
+    return sb_str(&b);
+}
+
+[[export]] int32 t_sb(int32 k) {
+    char small[4];
+    struct Builder b;
+    sb_init(&b, small, sizeof small);
+    sb_put(&b, "ab");
+    sb_putc(&b, 'c');
+    if (!is(sb_str(&b), "abc") || b.overflow) return 1;
+    sb_put(&b, "defg");
+    if (!is(sb_str(&b), "abcd") || !b.overflow) return 2;
+    if (sb_cstr(&b) != null) return 3;
+    sb_reset(&b);
+    if (b.len != 0 || b.overflow) return 4;
+    sb_put(&b, "xy");
+    const char *c = sb_cstr(&b);
+    if (!c || c[0] != 'x' || c[2] != 0) return 5;
+    sb_init(&b, buf, sizeof buf);
+    sb_put_i64(&b, -9223372036854775807 - 1);
+    sb_putc(&b, ' ');
+    sb_put_u64(&b, 0xFFFFFFFFFFFFFFFF, 10, false);
+    sb_putc(&b, ' ');
+    sb_put_u64(&b, 0xDEADBEEF, 16, true);
+    sb_putc(&b, ' ');
+    sb_put_u64(&b, 0, 2, false);
+    sb_putc(&b, ' ');
+    sb_put_u64(&b, 35, 36, false);
+    if (!is(sb_str(&b), "-9223372036854775808 18446744073709551615 DEADBEEF 0 z")) return 6;
+    sb_reset(&b);
+    sb_put_rune(&b, 0x20AC);
+    sb_put_rune(&b, 'a');
+    sb_fill(&b, '-', 3);
+    if (!is(sb_str(&b), "€a---") || b.len != 7) return 7;
+    return k * 0;
+}
+// sb_printf takes the values as extra arguments (milestone 8)
+[[export]] int32 t_printf(int32 k) {
+    struct Builder b;
+    sb_init(&b, buf, sizeof buf);
+    sb_printf(&b, "x = {}, y = {.2}, name = {}, h = {x}, c = {c}, u = {}, none = {}", k, 2.5f, "bob", 255, 'z', (uint64)18446744073709551615u);
+    if (!is(sb_str(&b), "x = 7, y = 2.50, name = bob, h = ff, c = z, u = 18446744073709551615, none = {?}")) return 1;
+    sb_reset(&b);
+    sb_printf(&b, "no values {{}}");
+    if (!is(sb_str(&b), "no values {}")) return 2;
+    sb_reset(&b);
+    sb_printf(&b, "{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}", 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2);
+    if (!is(sb_str(&b), "12345678901234567890123456789012{?}{?}")) return 3;     // only 32 values are used
+    int32 v;
+    sb_reset(&b);
+    sb_printf(&b, "{}", &v);                                                       // a pointer prints as an unsigned number
+    if (b.len == 0 || b.len > 20) return 4;
+    return 0;
+}
+
+//!v call t_sb(0) => 0
+
+[[export]] int32 t_float(int32 k) {
+    float64 zero = 0, one = 1;
+    struct Arg a[1];
+    a[0] = arg_f(2.5);
+    if (!is(fm("{}", a, 1), "2.500000")) return 1;
+    if (!is(fm("{.2}", (struct Arg[]){ arg_f(3.14159) }, 1), "3.14")) return 2;
+    if (!is(fm("{.0}", (struct Arg[]){ arg_f(2.4) }, 1), "2")) return 3;
+    if (!is(fm("{.0}", (struct Arg[]){ arg_f(2.5) }, 1), "2")) return 4;                // ties go to the even digit
+    if (!is(fm("{.0} {.0} {.1} {.1}", (struct Arg[]){ arg_f(3.5), arg_f(0.5), arg_f(0.25), arg_f(0.75) }, 4), "4 0 0.2 0.8")) return 19;
+    if (!is(fm("{.1}", (struct Arg[]){ arg_f(9.96) }, 1), "10.0")) return 5;           // carries into the integer part
+    if (!is(fm("{.3}", (struct Arg[]){ arg_f(-0.25) }, 1), "-0.250")) return 6;
+    if (!is(fm("{.2}", (struct Arg[]){ arg_f(0) }, 1), "0.00")) return 7;
+    if (!is(fm("{.2}", (struct Arg[]){ arg_f(1e15) }, 1), "1.00e+15")) return 8;
+    if (!is(fm("{.2}", (struct Arg[]){ arg_f(2.5e20) }, 1), "2.50e+20")) return 9;
+    if (!is(fm("{}", (struct Arg[]){ arg_f(zero / zero) }, 1), "nan")) return 10;
+    if (!is(fm("{}", (struct Arg[]){ arg_f(one / zero) }, 1), "inf")) return 11;
+    if (!is(fm("{}", (struct Arg[]){ arg_f(-one / zero) }, 1), "-inf")) return 12;
+    if (!is(fm("{>8.1}|{<8.1}|{08.1}", (struct Arg[]){ arg_f(-2.5), arg_f(2.5), arg_f(-2.5) }, 3), "    -2.5|2.5     |-00002.5")) return 13;
+    string e = fm("{.1}", (struct Arg[]){ arg_f(0.00005) }, 1);
+    if (!str_ends_with(e, "e-5") || !str_starts_with(e, "5.0") && !str_starts_with(e, "4.9")) return 14;
+    return k * 0;
+}
+//!v call t_float(0) => 0
+
+[[export]] int32 t_fmt(int32 k) {
+    if (!is(fm("plain", null, 0), "plain")) return 1;
+    if (!is(fm("{} and {}", (struct Arg[]){ arg_i(-5), arg_i(7) }, 2), "-5 and 7")) return 2;
+    if (!is(fm("{}", (struct Arg[]){ arg_u(0xFFFFFFFFFFFFFFFF) }, 1), "18446744073709551615")) return 3;
+    if (!is(fm("{}", (struct Arg[]){ arg_i(-9223372036854775807 - 1) }, 1), "-9223372036854775808")) return 4;
+    if (!is(fm("{x} {X} {b} {o}", (struct Arg[]){ arg_u(255), arg_u(255), arg_u(5), arg_u(8) }, 4), "ff FF 101 10")) return 5;
+    if (!is(fm("{x}", (struct Arg[]){ arg_i(-255) }, 1), "-ff")) return 6;
+    if (!is(fm("{>5}|{<5}|{05}|{08x}", (struct Arg[]){ arg_i(42), arg_i(42), arg_i(-42), arg_u(255) }, 4), "   42|42   |-0042|000000ff")) return 7;
+    if (!is(fm("{}|{>6}|{<6}|{3}", (struct Arg[]){ arg_s("ab"), arg_s("ab"), arg_s("ab"), arg_s("abcdef") }, 4), "ab|    ab|ab    |abcdef")) return 8;
+    if (!is(fm("{c}{c}{}", (struct Arg[]){ arg_c(0x20AC), arg_i(65), arg_c('z') }, 3), "€Az")) return 9;
+    if (!is(fm("{{}} {{{}}}", (struct Arg[]){ arg_i(1) }, 1), "{} {1}")) return 10;
+    if (!is(fm("{} {}", (struct Arg[]){ arg_i(1) }, 1), "1 {?}")) return 11;                // too few arguments
+    if (!is(fm("{q}", (struct Arg[]){ arg_i(1) }, 1), "{?}")) return 12;                    // bad type letter
+    if (!is(fm("{.2x}", (struct Arg[]){ arg_f(1) }, 1), "{?}")) return 13;                  // a letter with a float
+    if (!is(fm("a{", (struct Arg[]){ arg_i(1) }, 1), "a{?}")) return 14;                    // not closed
+    if (!is(fm("{}", (struct Arg[]){ arg_s("a\0b") }, 1), "a\0b")) return 15;               // binary-safe
+    if (!is(fm("x={} y={.2} s={>6}| h={08x} n={}", (struct Arg[]){ arg_i(-5), arg_f(2.5), arg_s("ab"), arg_u(255), arg_i(7) }, 5), "x=-5 y=2.50 s=    ab| h=000000ff n=7")) return 16;
+    // the output is cut when the buffer is full
+    char tiny[6];
+    struct Builder b;
+    sb_init(&b, tiny, sizeof tiny);
+    sb_format(&b, "{}-{}", (struct Arg[]){ arg_i(123456), arg_i(789) }, 2);
+    if (!is(sb_str(&b), "123456") || !b.overflow) return 17;
+    return k * 0;
+}
+//!v call t_fmt(0) => 0
+
+//!v call t_printf(7) => 0

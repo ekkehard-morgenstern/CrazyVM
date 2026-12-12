@@ -1,0 +1,4 @@
+﻿int bom;
+#pragma crlf
+int b; // crlf
+"x"

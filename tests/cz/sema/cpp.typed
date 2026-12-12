@@ -1,0 +1,113 @@
+tests/cz/sema/cpp.cz:9:57: warning: conversion from 'uint64' to 'int32' may lose information
+UNIT <stdin>
+├── DECL @tests/cz/sema/inc/cpp_defs.h:2:1
+│   ├── NONE
+│   ├── SPECS @2:1
+│   │   ├── SPEC typedef @2:1
+│   │   └── SPEC uint32 @2:9
+│   └── INIT_DECL : uint32 @2:16
+│       ├── DECLARATOR u32 : uint32 @2:16
+│       └── NONE
+├── DECL @tests/cz/sema/inc/cpp_defs.h:4:1
+│   ├── NONE
+│   ├── SPECS @4:1
+│   │   ├── SPEC static @4:1
+│   │   ├── SPEC const @4:8
+│   │   └── TYPENAME u32 @4:14
+│   └── INIT_DECL : const uint32 @4:18
+│       ├── DECLARATOR limit : const uint32 @4:18
+│       └── CONV : uint32 = 100 @4:26
+│           └── INT 100 : int32 = 100 @4:26
+├── DECL @tests/cz/sema/cpp.cz:5:1
+│   ├── NONE
+│   └── SPECS @5:1
+│       └── STRUCT record {} @5:1
+│           ├── FIELDS @5:17
+│           │   ├── SPECS @5:17
+│           │   │   └── TYPENAME u32 @5:17
+│           │   └── FIELD @5:21
+│           │       ├── DECLARATOR id @5:21
+│           │       └── NONE
+│           └── FIELDS @5:25
+│               ├── SPECS @5:25
+│               │   └── SPEC string @5:25
+│               └── FIELD @5:32
+│                   ├── DECLARATOR name @5:32
+│                   └── NONE
+├── FUNC : uint32 (uint32, uint32) @tests/cz/sema/cpp.cz:6:1
+│   ├── NONE
+│   ├── SPECS @6:1
+│   │   ├── SPEC static @6:1
+│   │   ├── SPEC inline @6:8
+│   │   └── TYPENAME u32 @6:15
+│   ├── DECLARATOR bigger : uint32 (uint32, uint32) @6:19
+│   │   └── FUNCTION @6:25
+│   │       ├── PARAM @6:26
+│   │       │   ├── NONE
+│   │       │   ├── SPECS @6:26
+│   │       │   │   └── TYPENAME u32 @6:26
+│   │       │   └── DECLARATOR x : uint32 @6:30
+│   │       └── PARAM @6:33
+│   │           ├── NONE
+│   │           ├── SPECS @6:33
+│   │           │   └── TYPENAME u32 @6:33
+│   │           └── DECLARATOR y : uint32 @6:37
+│   └── BLOCK @6:40
+│       └── RETURN @6:42
+│           └── COND : uint32 @6:60
+│               ├── BINARY(>) : bool @6:54
+│               │   ├── NAME x : uint32 lv @6:51
+│               │   └── NAME y : uint32 lv @6:57
+│               ├── NAME x : uint32 lv @6:63
+│               └── NAME y : uint32 lv @6:69
+├── STATIC_ASSERT @tests/cz/sema/cpp.cz:7:1
+│   ├── LOGICAL(&&) : bool = true @7:43
+│   │   ├── BINARY(==) : bool = true @7:37
+│   │   │   ├── SIZEOF : uint64 = 24 @7:15
+│   │   │   │   └── TYPE_NAME : struct record @7:22
+│   │   │   │       ├── SPECS @7:22
+│   │   │   │       │   └── STRUCT record @7:22
+│   │   │   │       └── DECLARATOR @7:35
+│   │   │   └── CONV : uint64 = 24 @7:40
+│   │   │       └── INT 24 : int32 = 24 @7:40
+│   │   └── BINARY(==) : bool = true @7:50
+│   │       ├── INT 100 : int32 = 100 @7:46
+│   │       └── INT 100 : int32 = 100 @7:53
+│   └── NONE
+├── DECL @tests/cz/sema/cpp.cz:8:1
+│   ├── NONE
+│   ├── SPECS @8:1
+│   │   └── TYPENAME u32 @8:1
+│   └── INIT_DECL : uint32[100] @8:5
+│       ├── DECLARATOR table : uint32[100] @8:5
+│       │   └── ARRAY @8:10
+│       │       └── NAME limit : const uint32 = 100 lv @8:11
+│       └── NONE
+└── FUNC : int32 (struct record *) @tests/cz/sema/cpp.cz:9:1
+    ├── NONE
+    ├── SPECS @9:1
+    │   └── SPEC int32 @9:1
+    ├── DECLARATOR use : int32 (struct record *) @9:7
+    │   └── FUNCTION @9:10
+    │       └── PARAM @9:11
+    │           ├── NONE
+    │           ├── SPECS @9:11
+    │           │   └── STRUCT record @9:11
+    │           └── DECLARATOR r : struct record * @9:25
+    │               └── PTR @9:25
+    └── BLOCK @9:29
+        └── RETURN @9:31
+            └── CONV : int32 @9:57
+                └── BINARY(+) : uint64 @9:57
+                    ├── CONV : uint64 @9:44
+                    │   └── CALL : uint32 @9:44
+                    │       ├── CONV : uint32 (*)(uint32, uint32) @9:38
+                    │       │   └── NAME bigger : uint32 (uint32, uint32) @9:38
+                    │       ├── ARROW id : uint32 lv @9:46
+                    │       │   └── NAME r : struct record * lv @9:45
+                    │       └── CONV : uint32 = 100 @9:52
+                    │           └── INT 100 : int32 = 100 @9:52
+                    └── MEMBER len : uint64 @9:66
+                        └── ARROW name : string lv @9:60
+                            └── NAME r : struct record * lv @9:59
+exit 0

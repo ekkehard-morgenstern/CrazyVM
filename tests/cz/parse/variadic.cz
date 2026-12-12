@@ -1,0 +1,5 @@
+// A parameter followed by "..." collects the extra arguments.
+struct A { int32 x; };
+void f(struct A a...);
+void g(int32 n, struct A a...);
+int32 (*h)(int32, struct A...);

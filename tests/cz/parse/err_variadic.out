@@ -1,0 +1,43 @@
+tests/cz/parse/err_variadic.cz:2:18: error: expected ')' to close the parameter list, found ','
+tests/cz/parse/err_variadic.cz:3:8: error: expected a type, found '...'
+tests/cz/parse/err_variadic.cz:4:20: error: expected ')' to close the parameter list, found '...'
+UNIT tests/cz/parse/err_variadic.cz
+├── DECL @2:1
+│   ├── NONE
+│   ├── SPECS @2:1
+│   │   └── SPEC void @2:1
+│   └── INIT_DECL @2:6
+│       ├── DECLARATOR a @2:6
+│       │   └── FUNCTION @2:7
+│       │       └── PARAM ... @2:8
+│       │           ├── NONE
+│       │           ├── SPECS @2:8
+│       │           │   └── SPEC int32 @2:8
+│       │           └── DECLARATOR x @2:14
+│       └── NONE
+├── DECL @3:1
+│   ├── NONE
+│   ├── SPECS @3:1
+│   │   └── SPEC void @3:1
+│   └── INIT_DECL @3:6
+│       ├── DECLARATOR b @3:6
+│       │   └── FUNCTION @3:7
+│       │       └── PARAM ... @3:8
+│       │           ├── NONE
+│       │           ├── SPECS @3:8
+│       │           └── DECLARATOR @3:8
+│       └── NONE
+└── DECL @4:1
+    ├── NONE
+    ├── SPECS @4:1
+    │   └── SPEC void @4:1
+    └── INIT_DECL @4:6
+        ├── DECLARATOR c @4:6
+        │   └── FUNCTION @4:7
+        │       └── PARAM ... @4:8
+        │           ├── NONE
+        │           ├── SPECS @4:8
+        │           │   └── SPEC int32 @4:8
+        │           └── DECLARATOR x @4:14
+        └── NONE
+exit 1

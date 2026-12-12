@@ -1,0 +1,156 @@
+/*
+    CrazyVM - A VM that doesn't want to be a VM
+    Copyright (C) 2026  Ekkehard Morgenstern
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+    CONTACT INFO:
+        E-Mail: ekkehard@ekkehardmorgenstern.de
+        Mail: Ekkehard Morgenstern, Mozartstr. 1, D-76744 Woerth am Rhein,
+              Germany, Europe
+*/
+
+// Formatting with "{}" placeholders. Cz has no variadic functions yet, so the values are an array of
+// tagged arguments:
+//
+//     sb_format(&b, "x = {}, y = {.2}, name = {}", (struct Arg[]){ arg_i(5), arg_f(2.5), arg_s("bob") }, 3);
+//
+// Placeholder:  {[<|>][0][width][.digits][type]}
+//   <  >   left or right alignment within width (numbers and runes default to right, strings to left)
+//   0      pad numbers with zeros (after the sign)
+//   .N     digits after the point for a float (default 6)
+//   type   x X b o   a number in base 16 (lower or upper case), 2 or 8;  c   a rune
+// "{{" and "}}" are braces. A placeholder without a value, or a bad one, is written as "{?}".
+import "sb.cz";
+import "args.cz";
+
+enum { ARG_I, ARG_U, ARG_F, ARG_S, ARG_C };
+
+struct Arg {
+    int32 kind;
+    int64 i;
+    float64 f;
+    string s;
+};
+
+struct Arg arg_i(int64 v) { struct Arg a = { ARG_I, v, 0, "" }; return a; }
+struct Arg arg_u(uint64 v) { struct Arg a = { ARG_U, (int64)v, 0, "" }; return a; }
+struct Arg arg_f(float64 v) { struct Arg a = { ARG_F, 0, v, "" }; return a; }
+struct Arg arg_s(string v) { struct Arg a = { ARG_S, 0, 0, v }; return a; }
+struct Arg arg_c(rune v) { struct Arg a = { ARG_C, v, 0, "" }; return a; }
+
+static void put_padded(struct Builder *b, string body, usize width, char align, bool zero, bool numeric) {
+    usize pad = width > body.len ? width - body.len : 0;
+    if (pad == 0) { sb_put(b, body); return; }
+    if (align == '<') { sb_put(b, body); sb_fill(b, ' ', pad); return; }
+    if (zero && numeric) {
+        usize sign = body.len && (body[0] == '-' || body[0] == '+') ? 1 : 0;
+        sb_put(b, body[:sign]);
+        sb_fill(b, '0', pad);
+        sb_put(b, body[sign:]);
+        return;
+    }
+    sb_fill(b, ' ', pad);
+    sb_put(b, body);
+}
+
+static bool format_one(struct Builder *b, string spec, const struct Arg *a) {
+    usize i = 0, width = 0, digits = 6;
+    char align = 0, type = 0;
+    bool zero = false;
+    if (i < spec.len && (spec[i] == '<' || spec[i] == '>')) align = spec[i++];
+    if (i < spec.len && spec[i] == '0') { zero = true; i++; }
+    while (i < spec.len && spec[i] >= '0' && spec[i] <= '9') width = width * 10 + (usize)(spec[i++] - '0');
+    if (i < spec.len && spec[i] == '.') {
+        i++;
+        digits = 0;
+        while (i < spec.len && spec[i] >= '0' && spec[i] <= '9') digits = digits * 10 + (usize)(spec[i++] - '0');
+    }
+    if (i < spec.len) type = spec[i++];
+    if (i != spec.len || width > 4096) return false;
+    char tmp[96];
+    struct Builder t;
+    sb_init(&t, tmp, sizeof tmp);
+    bool numeric = true;
+    uint32 base = 10;
+    bool upper = false;
+    if (type == 'x') base = 16;
+    else if (type == 'X') { base = 16; upper = true; }
+    else if (type == 'b') base = 2;
+    else if (type == 'o') base = 8;
+    else if (type == 'c' && a->kind != ARG_C && a->kind != ARG_I && a->kind != ARG_U) return false;
+    else if (type != 0 && type != 'c') return false;
+    switch (a->kind) {
+    case ARG_I:
+        if (type == 'c') { sb_put_rune(&t, (rune)a->i); numeric = false; }
+        else if (base == 10) sb_put_i64(&t, a->i);
+        else { if (a->i < 0) sb_putc(&t, '-'); sb_put_u64(&t, a->i < 0 ? 0 - (uint64)a->i : (uint64)a->i, base, upper); }
+        break;
+    case ARG_U:
+        if (type == 'c') { sb_put_rune(&t, (rune)a->i); numeric = false; }
+        else sb_put_u64(&t, (uint64)a->i, base, upper);
+        break;
+    case ARG_C:
+        sb_put_rune(&t, (rune)a->i);
+        numeric = false;
+        break;
+    case ARG_F:
+        if (type != 0) return false;
+        sb_put_f64(&t, a->f, (uint32)digits);
+        break;
+    default:
+        if (type != 0) return false;
+        numeric = false;
+        put_padded(b, a->s, width, (char)(align ? align : '<'), false, false);
+        return true;
+    }
+    put_padded(b, sb_str(&t), width, (char)(align ? align : (numeric ? '>' : '<')), zero, numeric);
+    return true;
+}
+
+// Append f to b, replacing each placeholder with the next of the n arguments.
+void sb_format(struct Builder *b, string f, const struct Arg *args, usize n) {
+    usize next = 0, i = 0;
+    while (i < f.len) {
+        char c = f[i];
+        if (c == '}') {
+            sb_putc(b, '}');
+            i += (i + 1 < f.len && f[i + 1] == '}') ? 2 : 1;
+            continue;
+        }
+        if (c != '{') { sb_putc(b, c); i++; continue; }
+        if (i + 1 < f.len && f[i + 1] == '{') { sb_putc(b, '{'); i += 2; continue; }
+        isize close = str_find_byte(f[i + 1:], '}');
+        if (close < 0) { sb_put(b, "{?}"); return; }
+        string spec = f[i + 1:i + 1 + (usize)close];
+        if (next >= n || !format_one(b, spec, &args[next])) sb_put(b, "{?}");
+        next++;
+        i += (usize)close + 2;
+    }
+}
+
+// The same with the values as extra arguments:  sb_printf(&b, "x = {}, y = {.2}", 5, 2.5);
+// At most 32 values are used; a pointer is formatted as an unsigned number.
+void sb_printf(struct Builder *b, string f, struct VArgs xs...) {
+    struct Arg a[32];
+    usize n = 0;
+    for (int64 i = 0; i < xs.count && n < 32; i++) {
+        const struct VArg *x = va_at(xs, i);
+        if (x->kind == VA_INT) a[n++] = arg_i(va_int(x));
+        else if (x->kind == VA_FLOAT) a[n++] = arg_f(va_float(x));
+        else if (x->kind == VA_STRING) a[n++] = arg_s(va_string(x));
+        else a[n++] = arg_u(va_uint(x));
+    }
+    sb_format(b, f, a, n);
+}
